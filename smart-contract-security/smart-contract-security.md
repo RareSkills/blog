@@ -3,7 +3,7 @@ description: "A reference to the vulnerabilities that keep recurring in Solidity
 ---
 # Smart Contract Security: Common Solidity Vulnerabilities
 
-![smart contract security](https://static.wixstatic.com/media/935a00_92be309e8215492bbde95fd355d5d19a~mv2.jpg/v1/fill/w_740,h_317,al_c,q_80,usm_0.66_1.00_0.01,enc_auto/935a00_92be309e8215492bbde95fd355d5d19a~mv2.jpg)
+![smart contract security](https://cdn.rareskills.io/github-images/b03d3e8ebef8b43c-935a00_92be309e8215492bbde95fd355d5d19a_mv2.jpg)
 
 This article serves as a mini course on smart contract security and provides an extensive list of the issues and vulnerabilities that tend to recur in Solidity smart contracts.
 
@@ -103,7 +103,7 @@ The contract above does check that you aren't withdrawing more than you have in 
 
 [Sushiswap](https://www.sushi.com/) experienced a hack of this type due to one of the parameters of an external function not being sanitized.
 
-![Sushiswap hack](https://static.wixstatic.com/media/935a00_d911babd98864e0f94170d5ec688fe26~mv2.png/v1/fill/w_740,h_492,al_c,q_90,usm_0.66_1.00_0.01,enc_auto/935a00_d911babd98864e0f94170d5ec688fe26~mv2.png)
+![Sushiswap hack](https://cdn.rareskills.io/github-images/f3fbb8bedca250db-935a00_d911babd98864e0f94170d5ec688fe26_mv2.png)
 [https://twitter.com/peckshield/status/1644907207530774530](https://twitter.com/peckshield/status/1644907207530774530)
 
 ### What is the difference between improper access control and improper input validation?
@@ -120,7 +120,7 @@ One of the most high-profile incidents was the Akutars NFT which ended up with 3
 
 The contract had a well-intentioned mechanism to prevent the owner of the contract from withdrawing until all refunds from paying above the dutch auction price had been given. But due to a bug documented in the Twitter thread linked below, the owner was unable to withdraw the funds.
 
-![Akutars NFT vulnerability](https://static.wixstatic.com/media/935a00_48d4c4da5e874a5cafe657d51b035cde~mv2.png/v1/fill/w_740,h_490,al_c,q_90,usm_0.66_1.00_0.01,enc_auto/935a00_48d4c4da5e874a5cafe657d51b035cde~mv2.png)
+![Akutars NFT vulnerability](https://cdn.rareskills.io/github-images/6e9c1093809cb54b-935a00_48d4c4da5e874a5cafe657d51b035cde_mv2.png)
 [https://twitter.com/0xInuarashi/status/1517674505975394304](https://twitter.com/0xInuarashi/status/1517674505975394304)
 
 ### Getting the balance right
@@ -1401,7 +1401,7 @@ contract ProportionalRewards {
 
 Although the code above doesn't show all the function implementations, even if the functions behave as their names describe, there is still a bug. Can you spot it? Here is a picture to give you some space to not see the answer before you scroll down.
 
-![Humorous image for distraction](https://static.wixstatic.com/media/935a00_ab1a5dba074a4fc19f3da012745f7f6e~mv2.png/v1/fill/w_600,h_600,al_c,lg_1,q_85,enc_auto/935a00_ab1a5dba074a4fc19f3da012745f7f6e~mv2.png)
+![Humorous image for distraction](https://cdn.rareskills.io/github-images/6b978b0d1471d9a6-935a00_ab1a5dba074a4fc19f3da012745f7f6e_mv2.png)
 Stop Scrolling
 
 The `removeFromArray` and `sendRewards` function are in the wrong order. If there is only one user in the stakers array, there will be a divide by zero error, and the user won't be able to withdraw their NFT. Furthermore, the rewards are probably not divided the way the author intends. If there were original four stakers, and one person withdraws, he will get a third of the rewards since the array length is 3 at the time of withdrawal.
@@ -1596,7 +1596,7 @@ There are 1171 names on the board, yet
 
 Also consider this, when OpenZeppelin opened up an application for a security research fellowship (not a job, a pre-job screening and training), they received over 300 applications only to select fewer than 10 candidates, of which even fewer would get a full time job.
 
-![OpenZeppelin Smart contract auditor job application](https://static.wixstatic.com/media/935a00_9f026febd58442959d5ae0b3f86a2467~mv2.png/v1/fill/w_740,h_350,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_9f026febd58442959d5ae0b3f86a2467~mv2.png)
+![OpenZeppelin Smart contract auditor job application](https://cdn.rareskills.io/github-images/1e8327bba4e1cce3-935a00_9f026febd58442959d5ae0b3f86a2467_mv2.png)
 [https://twitter.com/David_Bessin/status/1625167906328944640](https://twitter.com/David_Bessin/status/1625167906328944640)
 
 That's a lower admission rate than Harvard.

@@ -64,7 +64,7 @@ import "@openzeppelin/contracts@4.9.3/token/ERC20/ERC20.sol";
 You can get the latest version by clicking the branch dropdown on the left side of github and clicking tags, then picking the latest release. Use the latest clean (non-rc, i.e. non-release-candidate) version.
 
 
-![github screenshot showing the version](https://static.wixstatic.com/media/935a00_7651aedbefaa49749a7aff5dd2a750e2~mv2.png/v1/fill/w_1480,h_788,al_c,q_90,usm_0.66_1.00_0.01,enc_auto/935a00_7651aedbefaa49749a7aff5dd2a750e2~mv2.png)
+![github screenshot showing the version](https://cdn.rareskills.io/github-images/2eb3121d48890544-935a00_7651aedbefaa49749a7aff5dd2a750e2_mv2.png)
 
 
 
@@ -372,13 +372,13 @@ For the dev parameters, it’s good to notify what kind of state changes it can 
 
 The notice and param NatSpec are read by Etherscan.
 
-![etherscan screenshot showing NatSpec](https://static.wixstatic.com/media/935a00_1d2d183903ae4fef94eee1672b2a843e~mv2.png/v1/fill/w_1348,h_659,al_c,q_90,enc_auto/935a00_1d2d183903ae4fef94eee1672b2a843e~mv2.png)
+![etherscan screenshot showing NatSpec](https://cdn.rareskills.io/github-images/13686478463f65b3-935a00_1d2d183903ae4fef94eee1672b2a843e_mv2.png)
 
 
 You can see where Etherscan got that information from in the following screenshot of the [code](https://etherscan.io/token/0xc00e94cb662c3520282e6f5717214004a7f26888?a=0x3d9819210a31b4961b30ef54be2aed79b9c9cd3b#code).
 
 
-![screenshot of approve() with NatSpec on etherscan](https://static.wixstatic.com/media/935a00_43675ce1341e4858aab1b843864f945c~mv2.png/v1/fill/w_1437,h_604,al_c,q_90,enc_auto/935a00_43675ce1341e4858aab1b843864f945c~mv2.png)
+![screenshot of approve() with NatSpec on etherscan](https://cdn.rareskills.io/github-images/4db34a13bce8b23d-935a00_43675ce1341e4858aab1b843864f945c_mv2.png)
 
 
 

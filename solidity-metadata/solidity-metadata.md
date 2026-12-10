@@ -66,7 +66,7 @@ contract Empty {
 
 The following screenshot is a before and after.
 
-![Solidity compiler metadata](https://static.wixstatic.com/media/935a00_d1bce3ed1fc943c88f39ea2cabaebbce~mv2.png/v1/fill/w_740,h_305,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_d1bce3ed1fc943c88f39ea2cabaebbce~mv2.png)
+![Solidity compiler metadata](https://cdn.rareskills.io/github-images/4b755c65459a5f5e-935a00_d1bce3ed1fc943c88f39ea2cabaebbce_mv2.png)
 You can see the underlined sections have changed even though the code functionality has not changed. We will explain the code in the boxes in the next section.
 
 ## Decoding the metadata
@@ -106,7 +106,7 @@ The `Qm...RTEa` is the IPFS hash of the metadata file produced by the compiler. 
 
 This is the IPFS hash you would get if you put the JSON file from the Solidity compiler onto IPFS. Here is the JSON file in question.
 
-![Solidity json metadata](https://static.wixstatic.com/media/935a00_80e6f02f714f482e9b43af7b1ec9d761~mv2.png/v1/fill/w_740,h_256,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_80e6f02f714f482e9b43af7b1ec9d761~mv2.png)
+![Solidity json metadata](https://cdn.rareskills.io/github-images/f6c167af1ea65b38-935a00_80e6f02f714f482e9b43af7b1ec9d761_mv2.png)
 We can store the JSON file as an actual file and then validate the hash matches the one we produced in python above. You will need the ipfs commandline tool installed ([how to install](https://docs.ipfs.tech/install/command-line/#install-official-binary-distributions)).
 
 ```shell

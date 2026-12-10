@@ -15,7 +15,7 @@ However, Solidity and Ethereum development can be full of surprises. Here are ju
 
 ## Seemingly minor changes can result in very large differences in gas cost
 
-![Solidity code demonstrating efficient and inefficient functions](https://static.wixstatic.com/media/935a00_50edf803a62f4ead8010289c19823786~mv2.png/v1/fill/w_666,h_555,al_c,q_90,usm_0.66_1.00_0.01,enc_auto/935a00_50edf803a62f4ead8010289c19823786~mv2.png)
+![Solidity code demonstrating efficient and inefficient functions](https://cdn.rareskills.io/github-images/e44ecd9aea4c8d14-935a00_50edf803a62f4ead8010289c19823786_mv2.png)
 
 What this contract does is very simple. It transfers tokens away from another contract to itself, then it transfers it to the caller in the same transaction.
 
@@ -29,7 +29,7 @@ How would you know this? Well, there is no straightforward way to know. That's w
 
 ## I/O operations can be undone
 
-![Solidity code showing revert after I/O write](https://static.wixstatic.com/media/935a00_393e8f2679bc4f859b5e4c3f026ac6e6~mv2.png/v1/fill/w_666,h_550,al_c,q_90,usm_0.66_1.00_0.01,enc_auto/935a00_393e8f2679bc4f859b5e4c3f026ac6e6~mv2.png)
+![Solidity code showing revert after I/O write](https://cdn.rareskills.io/github-images/c3023ec7e23f7d85-935a00_393e8f2679bc4f859b5e4c3f026ac6e6_mv2.png)
 
 Both x and y are storage variables, and you can think of them as being stored on persistent disk. They keep their values between transactions.
 
@@ -41,7 +41,7 @@ This is very counter-intuitive for developers, because most I/O operations donâ€
 
 ## Innocuous functions can lead to re-entrancy attacks
 
-![Solidity code with re-entrancy vulnerability](https://static.wixstatic.com/media/935a00_92f9abb91e964e36b593785942662bb4~mv2.png/v1/fill/w_666,h_322,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_92f9abb91e964e36b593785942662bb4~mv2.png)
+![Solidity code with re-entrancy vulnerability](https://cdn.rareskills.io/github-images/8114a0ca60aca39b-935a00_92f9abb91e964e36b593785942662bb4_mv2.png)
 
 The code above appears to send people an ERC20 token and an ERC1155 token when they call mintTokens. Ostensibly, each address can only mint one time because of the alreadyClaimed check.
 

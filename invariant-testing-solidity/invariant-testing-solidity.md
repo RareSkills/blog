@@ -708,7 +708,7 @@ Even with a high run, the test couldn’t break the invariant, passing a number 
 
 To confirm that a number exists, the [desmos graph](https://www.desmos.com/calculator) shows this number when the equation is inputted, as shown in the blue circled part in the image below.
 
-![image](https://static.wixstatic.com/media/935a00_28425732877b42618382308f3f6da496~mv2.png/v1/fill/w_740,h_393,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_28425732877b42618382308f3f6da496~mv2.png)
+![image](https://cdn.rareskills.io/github-images/2a376142f2c03eb5-935a00_28425732877b42618382308f3f6da496_mv2.png)
 
 The image shows that the number we need is `11112`.
 

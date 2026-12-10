@@ -61,7 +61,7 @@ In our example above, we only looked at prices for the last 24 hours, but what i
 
 The solution is that Uniswap only stores the numerator of values — every time a change in the liquidity ratio happens (mint, burn, swap, or sync are called), it records the new price and **how long the previous price lasted.**
 
-![twap code with notes](https://static.wixstatic.com/media/935a00_db5fb7c3ed5b4e37ae3550b1f779af85~mv2.jpg/v1/fill/w_1480,h_536,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_db5fb7c3ed5b4e37ae3550b1f779af85~mv2.jpg)
+![twap code with notes](https://cdn.rareskills.io/github-images/5befb127d4a6feb8-935a00_db5fb7c3ed5b4e37ae3550b1f779af85_mv2.jpg)
 
 The variables `price0Cumulativelast` and `price1CumulativeLast` are public, so an interested party needs to snapshot them.
 
@@ -91,7 +91,7 @@ If we snapshot the price at the end of $T_3$, we get the value `UpToTime3`. If w
 
 Graphically, this is what is what we are doing with the price accumulator.
 
-![graph of twap window](https://static.wixstatic.com/media/935a00_558498fb35a24fdb97b9034071fb8390~mv2.jpg/v1/fill/w_1480,h_1110,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_558498fb35a24fdb97b9034071fb8390~mv2.jpg)
+![graph of twap window](https://cdn.rareskills.io/github-images/c10fa333d3571320-935a00_558498fb35a24fdb97b9034071fb8390_mv2.jpg)
 
 ## Only calculating the last 1 hour TWAP in Solidity
 
@@ -159,7 +159,7 @@ Astute readers may note that the above contract will not be able to snapshot if 
 
 The sync function is screenshotted below.
 
-![screenshot of sync function](https://static.wixstatic.com/media/935a00_095d53e5f9cd42dead2b8369b03cbf2f~mv2.jpg/v1/fill/w_1480,h_202,al_c,q_80,usm_0.66_1.00_0.01,enc_auto/935a00_095d53e5f9cd42dead2b8369b03cbf2f~mv2.jpg)
+![screenshot of sync function](https://cdn.rareskills.io/github-images/1d023f5fb330fee2-935a00_095d53e5f9cd42dead2b8369b03cbf2f_mv2.jpg)
 
 ## Why TWAP must track two ratios
 

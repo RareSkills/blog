@@ -72,7 +72,7 @@ Whatever you do, don't try to learn blockchain and Rust simultaneously. You'll h
 
 Moreover, you will feel like this iconic dog:
 
-![A dog at a computer](https://static.wixstatic.com/media/935a00_0b3a46d207454b1397ca7a8d54842f28~mv2.png/v1/fill/w_637,h_406,al_c,lg_1,q_85/935a00_0b3a46d207454b1397ca7a8d54842f28~mv2.png)
+![A dog at a computer](https://cdn.rareskills.io/github-images/f435851149be7bfa-935a00_0b3a46d207454b1397ca7a8d54842f28_mv2.png)
 
 
 ## Caveat

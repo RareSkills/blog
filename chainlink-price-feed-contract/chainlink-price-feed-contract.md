@@ -8,7 +8,7 @@ Here is the smart contract for getting the price of ETH / USD: [https://ethersca
 
 When we call the function `latestAnswer()` we get the price of Ether. When we query `decimals()` we get the number of decimals to interpret the answer with.
 
-![chainlink latestAnswer() function return](https://static.wixstatic.com/media/935a00_7ceef569b4014c48b09ce40b993ab905~mv2.png/v1/fill/w_740,h_146,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_7ceef569b4014c48b09ce40b993ab905~mv2.png)
+![chainlink latestAnswer() function return](https://cdn.rareskills.io/github-images/e07ea4e9bd629ec2-935a00_7ceef569b4014c48b09ce40b993ab905_mv2.png)
 
 Therefore, the current price of Ether is $2053.05552675 according to the oracle (true at the time of writing).
 
@@ -24,7 +24,7 @@ This function `latestAnswer()` does not tell us the last time the price updated.
 
 In the <span style="color:Green">green box</span> below, we see the same price we got from latestAnswer() and in the <span style="color:#008aff">blue box</span> we see when it was last updated as a Unix timestamp.
 
-![latestRoundData() function return on Etherscan](https://static.wixstatic.com/media/935a00_be306db643fe4f89b18b590f3b24a006~mv2.png/v1/fill/w_740,h_430,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_be306db643fe4f89b18b590f3b24a006~mv2.png)
+![latestRoundData() function return on Etherscan](https://cdn.rareskills.io/github-images/fd77192e82f89ac1-935a00_be306db643fe4f89b18b590f3b24a006_mv2.png)
 
 Smart contracts may want to set a threshold such that they use an alternative oracle or suspend critical decisions until the `updatedAt` field is sufficiently recent.
 
@@ -36,13 +36,13 @@ The [suppliers of the ETH / USD price feed](https://data.chain.link/ethereum/mai
 
 The range of prices they supply at a given time can be seen in the small variation in reported price. Note that the “cents” portion of the price varies from 26 cents (top row) to 73 cents (bottom row).
 
-![list of Chainlink price feed providers](https://static.wixstatic.com/media/935a00_9180889c6ed243d8a81d3ab4f51b1ece~mv2.png/v1/fill/w_740,h_586,al_c,q_90,usm_0.66_1.00_0.01,enc_auto/935a00_9180889c6ed243d8a81d3ab4f51b1ece~mv2.png)
+![list of Chainlink price feed providers](https://cdn.rareskills.io/github-images/bf70340d870f8e99-935a00_9180889c6ed243d8a81d3ab4f51b1ece_mv2.png)
 
 ## transmit()
 
 The off-chain prices enter the smart contract ecosystem via the [transmit function](https://etherscan.io/address/0xE62B71cf983019BFf55bC83B48601ce8419650CC#writeContract). The function takes a list of (sorted) prices and a list of signatures from the nodes. The price reported on the oracle is the median of the prices. Below we show the relevant line of code from Etherscan.
 
-![median computation in the transmit() function](https://static.wixstatic.com/media/935a00_be0c1532d9fa413b931b36a1902abe8c~mv2.png/v1/fill/w_740,h_281,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_be0c1532d9fa413b931b36a1902abe8c~mv2.png)
+![median computation in the transmit() function](https://cdn.rareskills.io/github-images/9775d0abbcf4049f-935a00_be0c1532d9fa413b931b36a1902abe8c_mv2.png)
 
 ## Smart contract Architecture
 
@@ -58,11 +58,11 @@ The reader may have noticed that the `latestRoundData()` function is not in the 
 
 During a price update, the signatures and prices of the nodes are batched together and sent to `transmit()` in the aggregator contract. The aggregator contract then calls the [validate function](https://etherscan.io/address/0x264BDDFD9D93D48d759FBDB0670bE1C6fDd50236/advanced#writeContract) in the validator contract. Subject to the rules there, the price update might be rejected. The [tenderly trace](https://dashboard.tenderly.co/tx/mainnet/0x536c5be15489ac91a283aaeaaadd9f7fdce178aafbfc47d939674f6b5ab8248e?trace=0) of such a transaction is screenshotted below. The <span style="color:#8d28a4">purple call codes</span> show the cross contract calls.
 
-![tenderly trace of price update](https://static.wixstatic.com/media/935a00_2cc72b4f4f6a4d6e8ea4933677e472f4~mv2.png/v1/fill/w_740,h_142,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_2cc72b4f4f6a4d6e8ea4933677e472f4~mv2.png)
+![tenderly trace of price update](https://cdn.rareskills.io/github-images/cb32d206a32b6757-935a00_2cc72b4f4f6a4d6e8ea4933677e472f4_mv2.png)
 
 ## Viewing the price
 
-![aggregator address](https://static.wixstatic.com/media/935a00_305954dd6bc84bb1acbbb47ea7316b27~mv2.png/v1/fill/w_350,h_115,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_305954dd6bc84bb1acbbb47ea7316b27~mv2.png)
+![aggregator address](https://cdn.rareskills.io/github-images/d07bf2e4897dd0da-935a00_305954dd6bc84bb1acbbb47ea7316b27_mv2.png)
 
 ### Improving the gas efficiency of reading price oracles
 
@@ -77,7 +77,7 @@ It isn’t practical to keep sending state-updating transactions to the blockcha
 
 These parameters are highlighted in a screenshot of the chainlink ETH / USD dashboard below
 
-![ETH / USD trigger parameters for price update](https://static.wixstatic.com/media/935a00_0208ee9e5dbf4341aec76feaf2af6eb0~mv2.png/v1/fill/w_350,h_554,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_0208ee9e5dbf4341aec76feaf2af6eb0~mv2.png)
+![ETH / USD trigger parameters for price update](https://cdn.rareskills.io/github-images/9b2db76816f541e5-935a00_0208ee9e5dbf4341aec76feaf2af6eb0_mv2.png)
 
 ## Security considerations
 

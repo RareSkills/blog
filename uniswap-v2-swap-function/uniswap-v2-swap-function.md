@@ -4,7 +4,7 @@ Uniswap V2’s swap function is cleverly designed, but many devs find its logic 
 
 Here is the code reproduced below:
 
-![uniswap v2 swap function](https://static.wixstatic.com/media/935a00_3c6633164b96444ebf6861c42e8dbb5b~mv2.png/v1/fill/w_740,h_461,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_3c6633164b96444ebf6861c42e8dbb5b~mv2.png)
+![uniswap v2 swap function](https://cdn.rareskills.io/github-images/5d2531c76cdf8c3b-935a00_3c6633164b96444ebf6861c42e8dbb5b_mv2.png)
 
 Admittedly, this is a wall of code, but let’s break it down.
 
@@ -28,7 +28,7 @@ Using these observations, we will make sense of this function one feature at a t
 
 Users do not have to use the swap function for trading tokens, it can be used purely as a flash loan.
 
-![uniswap v2 flash borrowing](https://static.wixstatic.com/media/935a00_a54daf3d2a764e2d83cf4f2db18c6c1e~mv2.png/v1/fill/w_740,h_460,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_a54daf3d2a764e2d83cf4f2db18c6c1e~mv2.png)
+![uniswap v2 flash borrowing](https://cdn.rareskills.io/github-images/30aa3180c8d1fc1c-935a00_a54daf3d2a764e2d83cf4f2db18c6c1e_mv2.png)
 
 The borrowing contract simply requests the amount of tokens they wish to borrow <span style="color:#8d28a4">(A)</span> without collateral and they will be transferred to the contract <span style="color:#8d28a4">(B)</span>.  
 
@@ -46,7 +46,7 @@ It should be clear that **only a smart contract is able to interact with a swap 
 
 The way Uniswap V2 “measures” the amount of tokens sent in is done on line 176 and 177, marked with the <span style="color:#c1c146">yellow box</span> below.
 
-![swap measure reserves and balances](https://static.wixstatic.com/media/935a00_0b98b9ec5b0f46318c83353606b54f32~mv2.png/v1/fill/w_740,h_324,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_0b98b9ec5b0f46318c83353606b54f32~mv2.png)
+![swap measure reserves and balances](https://cdn.rareskills.io/github-images/f71ac64ba8a53310-935a00_0b98b9ec5b0f46318c83353606b54f32_mv2.png)
 
 Remember, _reserve0 and _reserve1 are not updated inside this function. They reflect the balance of the contract before the new set of tokens were sent in as part of the swap.
 
@@ -74,7 +74,7 @@ amountXIn = balanceX - (_reserveX - amountXOut)
 
 It is always the case that _reserveX > amountXOut because of the require statement on line 162.
 
-![An image of the require statement](https://static.wixstatic.com/media/935a00_66290d79a547494282218b32b751005c~mv2.png/v1/fill/w_740,h_19,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_66290d79a547494282218b32b751005c~mv2.png)
+![An image of the require statement](https://cdn.rareskills.io/github-images/d3be96eadcd173f3-935a00_66290d79a547494282218b32b751005c_mv2.png)
 
 Some examples.
 
@@ -94,7 +94,7 @@ Now that we know how many tokens the user sent in, let’s see how to enforce XY
 
 The code again is
 
-![An image of code](https://static.wixstatic.com/media/935a00_b7e8d0adcb204f4b9d41a0a297aab8b0~mv2.png/v1/fill/w_740,h_47,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_b7e8d0adcb204f4b9d41a0a297aab8b0~mv2.png)
+![An image of code](https://cdn.rareskills.io/github-images/f918db829c6aa8c2-935a00_b7e8d0adcb204f4b9d41a0a297aab8b0_mv2.png)
 
 Uniswap V2 charges a hardcoded 0.3% per swap, which is why we see the numbers 1000 and 3 at play, but lets simplify this by changing it to the case where Uniswap V2 charged no fees. This means we can remove the .sub(amountXIn.mul(3)) term and not multiply by 1000 on lines 180 to 181 or 1000**2 on line 182.
 
@@ -139,7 +139,7 @@ Remember, reserve0 and reserve1 represent the old balances, and balance0 and bal
 
 With that in mind, let’s write the code below should be self-explanatory. The multiplying by 1000 and 3 is to simply accomplish “fractional” multiplication since it cancels out in the end.
 
-![An image of fractional multiplication](https://static.wixstatic.com/media/935a00_2f3123e5591b44359ad9eb70393e71e6~mv2.png/v1/fill/w_740,h_47,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_2f3123e5591b44359ad9eb70393e71e6~mv2.png)
+![An image of fractional multiplication](https://cdn.rareskills.io/github-images/a1f30aa970ae1096-935a00_2f3123e5591b44359ad9eb70393e71e6_mv2.png)
 
 The code is accomplishing the following formula:
 
@@ -160,11 +160,11 @@ That is, the new balance must increase by 0.3% of the amount in. In the code, th
 
 Now that the trade is completed, then the “previous balance” must be replaced with the current balance. This happens in the call to the _update() function at the end of swap().
 
-![update reserves function call](https://static.wixstatic.com/media/935a00_5193907a21a44de0bb29396c6f9e51ca~mv2.png/v1/fill/w_740,h_454,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_5193907a21a44de0bb29396c6f9e51ca~mv2.png)
+![update reserves function call](https://cdn.rareskills.io/github-images/7fc7cbff6f48770a-935a00_5193907a21a44de0bb29396c6f9e51ca_mv2.png)
 
 ### The _update() function
 
-![update reserves in _update function](https://static.wixstatic.com/media/935a00_02048778d249465daee1f467f739199a~mv2.png/v1/fill/w_740,h_277,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_02048778d249465daee1f467f739199a~mv2.png)
+![update reserves in _update function](https://cdn.rareskills.io/github-images/b03fa3d4854a507d-935a00_02048778d249465daee1f467f739199a_mv2.png)
 
 There is a lot of logic here to handle the TWAP oracle, but all we care about for now is lines 82 an 83 where the storage variables reserve0 and reserve1 are updated to reflect the changed balances. The arguments _reserve0 and _reserve1 are used to update the oracle, but they are not stored.
 

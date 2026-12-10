@@ -20,17 +20,17 @@ The `totalBorrow`, as the name implies, is the total amount of USDC borrowed. Th
 
 Below we show a screenshot of the Compound V3 UI showing this value and Etherscan returning the result of the `totalBorrow()` function.
 
-![total borrowing screenshot compound v3](https://static.wixstatic.com/media/935a00_36c539af3e6d492bb8ada32131daebdd~mv2.png/v1/fill/w_666,h_170,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_36c539af3e6d492bb8ada32131daebdd~mv2.png)
+![total borrowing screenshot compound v3](https://cdn.rareskills.io/github-images/081852f1b7f74127-935a00_36c539af3e6d492bb8ada32131daebdd_mv2.png)
 
 Similarly, the totalSupply() is not the amount of USDC lenders deposited into Compound — it is the _present value_ of the total deposits.
 
 The [totalSupply and totalBorrow code](https://github.com/compound-finance/comet/blob/main/contracts/Comet.sol#L1267C1-L1285C6) screenshotted below should make the relationship to the present value clear.
 
-![totalSupply() and totalBorrow() functions](https://static.wixstatic.com/media/935a00_1daf2c3dffb24611aaf6de16b6554213~mv2.png/v1/fill/w_666,h_352,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_1daf2c3dffb24611aaf6de16b6554213~mv2.png)
+![totalSupply() and totalBorrow() functions](https://cdn.rareskills.io/github-images/6745e0b883b3dbb1-935a00_1daf2c3dffb24611aaf6de16b6554213_mv2.png)
 
 Below we have screenshotted two queries of totalSupply. Note that the `totalSupply` has increased in the second screenshot on the right.
 
-![totalSupply() increasing](https://static.wixstatic.com/media/935a00_c208f71cb0d942129f825de5a37d9689~mv2.png/v1/fill/w_666,h_251,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_c208f71cb0d942129f825de5a37d9689~mv2.png)
+![totalSupply() increasing](https://cdn.rareskills.io/github-images/fcf409520fe430bf-935a00_c208f71cb0d942129f825de5a37d9689_mv2.png)
 
 **The totalSupply() function behaves as totalSupply() from ERC-20.**
 
@@ -44,11 +44,11 @@ BalanceOf was already covered in our discussion about principal and present valu
 
 Both transfer and transferFrom will transfer the present value of the lender. The amount parameter is measured in present value.
 
-![transfer() and transferFrom()](https://static.wixstatic.com/media/935a00_084e592a61c24a2f96c90b17f2b2d2c3~mv2.png/v1/fill/w_666,h_394,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_084e592a61c24a2f96c90b17f2b2d2c3~mv2.png)
+![transfer() and transferFrom()](https://cdn.rareskills.io/github-images/a2cee95888a41361-935a00_084e592a61c24a2f96c90b17f2b2d2c3_mv2.png)
 
 Both these functions call `transferInternal` under the hood. The right way to transfer the entire balance in Compound V3 is to transfer uint256 max value. Specifying the entire balance can be a bit tricky because it increases every second.
 
-![transferInternal()](https://static.wixstatic.com/media/935a00_fe5751fa0f65435ebb84452e1e0cf3c3~mv2.png/v1/fill/w_666,h_291,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_fe5751fa0f65435ebb84452e1e0cf3c3~mv2.png)
+![transferInternal()](https://cdn.rareskills.io/github-images/8ad8df234f1dca8f-935a00_fe5751fa0f65435ebb84452e1e0cf3c3_mv2.png)
 
 Note that there is no mechanism for borrowers to transfer collateral to other addresses, as `transferCollateral` is only internal. This function is used for liquidations.
 
@@ -60,7 +60,7 @@ Because of the 24 KB deployment limit, Comet splits off some of its functionalit
 
 The approve() functionality for cUSDCv3 is non-standard in that it only accepts [type(uint256).max](https://rareskills.io/post/uint-max-value-solidity) or zero. Since the balance of an account is constantly changing due to the rebasing, it isn’t possible to give someone an allowance for exactly the entire balance, since the balance keeps increasing as interest accumulates.
 
-![approve()](https://static.wixstatic.com/media/935a00_b5a2f63e5d84476eb21b2c428bebbff6~mv2.png/v1/fill/w_666,h_356,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_b5a2f63e5d84476eb21b2c428bebbff6~mv2.png)
+![approve()](https://cdn.rareskills.io/github-images/82daa6dfac157951-935a00_b5a2f63e5d84476eb21b2c428bebbff6_mv2.png)
 
 `approve()` calls allowInternal under the hood which is worth examining separately
 
@@ -70,11 +70,11 @@ The function allow() not part of ERC-20, but it behaves the same as approve() 
 
 Because approve is essentially binary, allow behaves like approve except it takes a boolean argument to give approval for the full value instead of a uint256.
 
-![allow() and allowInternal() functions](https://static.wixstatic.com/media/935a00_63a4f631ea0c4d7997e0cca4a736f711~mv2.png/v1/fill/w_666,h_318,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_63a4f631ea0c4d7997e0cca4a736f711~mv2.png)
+![allow() and allowInternal() functions](https://cdn.rareskills.io/github-images/e393de46f966dfce-935a00_63a4f631ea0c4d7997e0cca4a736f711_mv2.png)
 
 The “allowances” storage variable is kept in [CometStorage.sol](https://github.com/compound-finance/comet/blob/main/contracts/CometStorage.sol) as `isAllowed`.
 
-![isAllowed() storage variable](https://static.wixstatic.com/media/935a00_0f8d1fce0e3e443390300a964d392f17~mv2.png/v1/fill/w_666,h_103,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_0f8d1fce0e3e443390300a964d392f17~mv2.png)
+![isAllowed() storage variable](https://cdn.rareskills.io/github-images/74db8f68d22c6c46-935a00_0f8d1fce0e3e443390300a964d392f17_mv2.png)
 
 Allowance is all or nothing in Compound V3. That’s why `approve` only accepts the maximum uint256 value. There is no storage variable for storing allowance as a number like traditional ERC-20 tokens do.
 
@@ -108,7 +108,7 @@ contract Example {
 
 CometExt initializes a bytes array in memory and copies over the characters stored in the `name32` and `symbol32` bytes32 immutable variables, then casts that to a string.
 
-![name() and symbol() functions](https://static.wixstatic.com/media/935a00_f57d93d9dd264483b8719d431dfdcd32~mv2.png/v1/fill/w_666,h_934,al_c,q_90,usm_0.66_1.00_0.01,enc_auto/935a00_f57d93d9dd264483b8719d431dfdcd32~mv2.png)
+![name() and symbol() functions](https://cdn.rareskills.io/github-images/98e479bb6fa6bde3-935a00_f57d93d9dd264483b8719d431dfdcd32_mv2.png)
 
 ## Calling functions in CometExt
 
@@ -116,7 +116,7 @@ The ABI known to Etherscan does not know of these functions, so they will not ap
 
 Here is an example calling `name()` and `symbol()` using Foundry’s cast.
 
-![cast call foundry](https://static.wixstatic.com/media/935a00_8c8667f143114295a485cd85cb339f24~mv2.png/v1/fill/w_666,h_43,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_8c8667f143114295a485cd85cb339f24~mv2.png)
+![cast call foundry](https://cdn.rareskills.io/github-images/f15b5f1d23306179-935a00_8c8667f143114295a485cd85cb339f24_mv2.png)
 
 ## Conclusion
 

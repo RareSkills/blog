@@ -55,7 +55,7 @@ These usage patterns are highly seasonal. Much of the trading happens in America
 
 Here is a snapshot taking during the writing of this article. The local timezone is in Asia time, so during Asia's night time (United States day time), the gas price is higher. Also note that the weekend sees less usage.
 
-![Ethereum gas price heatmap](https://static.wixstatic.com/media/935a00_5a32fa8e5cbf40a79cf698b6de0dfb50~mv2.png/v1/fill/w_666,h_276,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_5a32fa8e5cbf40a79cf698b6de0dfb50~mv2.png)
+![Ethereum gas price heatmap](https://cdn.rareskills.io/github-images/9fb168762670547a-935a00_5a32fa8e5cbf40a79cf698b6de0dfb50_mv2.png)
 
 ## Gas Guzzlers
 
@@ -65,7 +65,7 @@ At the time of writing, transaction fees associated with Uniswap consumes 10% of
 
 Ethereum burns most of the transaction fee (the miner receives a small portion), so this indicates that Uniswap alone has resulted in over 400 Ether being burned over the past 24 hours.
 
-![](https://static.wixstatic.com/media/935a00_927b4ff5d99b46afa6bfd1753963d83d~mv2.png/v1/fill/w_666,h_544,al_c,q_90,usm_0.66_1.00_0.01,enc_auto/935a00_927b4ff5d99b46afa6bfd1753963d83d~mv2.png)
+![](https://cdn.rareskills.io/github-images/075ee44e470845ff-935a00_927b4ff5d99b46afa6bfd1753963d83d_mv2.png)
 
 ## Learn more
 

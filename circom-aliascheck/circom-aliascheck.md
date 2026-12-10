@@ -6,7 +6,7 @@ By default, Circom sets p to be `21888242871839275222246405745257275088548364400
 
 Below we plot the number line showing these values on a number line, approximately to scale:
 
-![Number line ranging from 0 to 2^254 -1 with a separation of p-1. The line of 0 to p-1 is colored green and p-1 to 2^254-1 is colored red.](https://static.wixstatic.com/media/706568_e0befb030c5449aaa5827cfba3fc2c46~mv2.png/v1/fill/w_740,h_308,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/706568_e0befb030c5449aaa5827cfba3fc2c46~mv2.png)
+![Number line ranging from 0 to 2^254 -1 with a separation of p-1. The line of 0 to p-1 is colored green and p-1 to 2^254-1 is colored red.](https://cdn.rareskills.io/github-images/67f788d010542d05-706568_e0befb030c5449aaa5827cfba3fc2c46_mv2.png)
 
 0 to $p - 1$ (<span style="color: Green;">the green line segment</span>) is the interval a Circom field element can hold, and p to $2^{254} - 1$ (<span style="color: Red;">the red segment</span>) is the values a 254 bit binary value can hold, but a field element cannot.
 
@@ -83,7 +83,7 @@ The important thing here is that `constrain_modulo_p` accepts two binary represe
 
 The "strict" versions of the bit conversion templates in [Circomlib's bitify library](https://github.com/iden3/circomlib/blob/master/circuits/bitify.circom) prevent the alias bug by passing the binary array to the `AliasCheck` template.
 
-![Template code comparison of Num2bits_stirct() and Bits2Num_strict. highlighting the common uses of AliasCheck template in both templates.](https://static.wixstatic.com/media/706568_57d292ca75b946a4aec5cfe7711b8c3e~mv2.jpeg/v1/fill/w_740,h_292,al_c,q_80,usm_0.66_1.00_0.01,enc_auto/706568_57d292ca75b946a4aec5cfe7711b8c3e~mv2.jpeg)
+![Template code comparison of Num2bits_stirct() and Bits2Num_strict. highlighting the common uses of AliasCheck template in both templates.](https://cdn.rareskills.io/github-images/75bc9124399c1a1d-706568_57d292ca75b946a4aec5cfe7711b8c3e_mv2.jpeg)
 
 The [AliasCheck template](https://github.com/iden3/circomlib/blob/master/circuits/aliascheck.circom) takes a binary array and asserts that the value encoded is less than the maximum value the field element can hold
 

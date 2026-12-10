@@ -32,7 +32,7 @@ The higher the collateral factor required, the more competitive the lending prot
 
 The lower the collateral factor, the higher the margin of safety for the lender. The relationship between the collateral factor and margin of safety is illustrated in the following GIF.
 
-![collateral factor and margin of safety](https://static.wixstatic.com/media/935a00_96e58f3957104b33aa23d85222288c25~mv2.gif)
+![collateral factor and margin of safety](https://cdn.rareskills.io/github-images/00eba8e9afd8c7f4-935a00_96e58f3957104b33aa23d85222288c25_mv2.gif)
 
 ## Loan to Value (LTV)
 
@@ -44,11 +44,11 @@ If the loan to value gets too close to 100%, there is a risk that the amount of 
 
 **Example:** Alice took out an <span style="color:#008aff">$800</span> loan against her collateral asset worth <span style="color:Orange">$1000</span>. Alice would withdraw <span style="color:#8d28a4">$800 from</span> the protocol. The lender currently has a <span style="color:Green">buffer of $200</span>.
 
-![LTV when alice borrows](https://static.wixstatic.com/media/935a00_5f733c562c8a46eb905a2a1805a88c26~mv2.png/v1/fill/w_740,h_106,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_5f733c562c8a46eb905a2a1805a88c26~mv2.png)
+![LTV when alice borrows](https://cdn.rareskills.io/github-images/776709d91b6a0722-935a00_5f733c562c8a46eb905a2a1805a88c26_mv2.png)
 
 Now, say after 20 blocks, the price of the collateral asset went down <span style="color:Red">30%</span>. Now worth <span style="color:Orange">$700</span>.
 
-![LTV after Alice's collateral drops in value](https://static.wixstatic.com/media/935a00_527558e4313d45d39d4602199864b1ed~mv2.png/v1/fill/w_740,h_126,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_527558e4313d45d39d4602199864b1ed~mv2.png)
+![LTV after Alice's collateral drops in value](https://cdn.rareskills.io/github-images/f8831ad185d9ed7f-935a00_527558e4313d45d39d4602199864b1ed_mv2.png)
 
 Since Alice took out a $800 loan and her collateral asset is now worth $700 , she would have no motivation to pay it back.
 
@@ -72,13 +72,13 @@ There are three ways for the loan-to-value to increase and to approach the liqui
 
 A user deposits $1,000 of ETH and borrows $800 of USDC. The interest accumulates until the loan balance is $900 USDC. If the liquidation factor is 90%, it is subject to liquidation.
 
-![loan accruing interest and getting liquidated](https://static.wixstatic.com/media/935a00_94589a848f3a4aab8313cdaa89bcb159~mv2.gif)
+![loan accruing interest and getting liquidated](https://cdn.rareskills.io/github-images/1daf71293a7069c8-935a00_94589a848f3a4aab8313cdaa89bcb159_mv2.gif)
 
 **2) Example: the collateral falls in value**
 
 A user deposits $1,000 of ETH and borrows $800 of USDC. The smart contract has set a liquidation factor of 90%. If the ETH drops to $888.88 in value, then the liquidation will be triggered as the LTV will be 90%.
 
-![loan getting liquidated due to collateral dropping in value](https://static.wixstatic.com/media/935a00_1f618e262897480a932048e5d7c93046~mv2.gif)
+![loan getting liquidated due to collateral dropping in value](https://cdn.rareskills.io/github-images/04bd8513a5b74ec3-935a00_1f618e262897480a932048e5d7c93046_mv2.gif)
 
 **3) Example: rising debt value**
 

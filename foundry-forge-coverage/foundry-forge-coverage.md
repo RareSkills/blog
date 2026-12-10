@@ -2,11 +2,11 @@
 
 ## Visual line coverage report with LCOV
 
-![forge coverage lcov report](https://static.wixstatic.com/media/935a00_95a73f5f70b24200a5bde10b3a0243b6~mv2.webp/v1/fill/w_740,h_178,al_c,q_80,usm_0.66_1.00_0.01,enc_auto/935a00_95a73f5f70b24200a5bde10b3a0243b6~mv2.webp)
+![forge coverage lcov report](https://cdn.rareskills.io/github-images/2cfd76fc191f1314-935a00_95a73f5f70b24200a5bde10b3a0243b6_mv2.webp)
 
 If you run "forge coverage" in a [Foundry](https://book.getfoundry.sh/) project, you'll get a table showing how much of your lines and branches are covered.
 
-![Foundry forge coverage](https://static.wixstatic.com/media/935a00_ed8796a9a0814f54a73a0844cd7675f0~mv2.webp/v1/fill/w_740,h_216,al_c,q_80,usm_0.66_1.00_0.01,enc_auto/935a00_ed8796a9a0814f54a73a0844cd7675f0~mv2.webp)
+![Foundry forge coverage](https://cdn.rareskills.io/github-images/3aaf8d6becc9f755-935a00_ed8796a9a0814f54a73a0844cd7675f0_mv2.webp)
 
 If you want to see visually which lines and branches are or are not covered, use the following steps
 

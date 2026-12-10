@@ -18,7 +18,7 @@ The length of the MetaProxy bytecode is 65 bytes, consisting of an 11 bytes init
 
 Although the bytecode of the MetaProxy contract is similar to the Minimal Proxy standard, some parts of the bytecode are different, for example, the green section of the bytecode (below) has some additional opcode commands, which we will explain later.
 
-![ERC-3448 metaproxy bytecode with relevant sections highlighted](https://static.wixstatic.com/media/935a00_99e0747e4b094c79b9e2893abc82fadb~mv2.png/v1/fill/w_666,h_126,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_99e0747e4b094c79b9e2893abc82fadb~mv2.png)
+![ERC-3448 metaproxy bytecode with relevant sections highlighted](https://cdn.rareskills.io/github-images/1b6a6275a26f0017-935a00_99e0747e4b094c79b9e2893abc82fadb_mv2.png)
 
 The dummy address `0xbebebebebebebebebebebebebebebebebebebebe` is replaced with the implementation contract address after deployment.
 
@@ -342,7 +342,7 @@ let posOfMetadataSize := sub(calldatasize(), 32)
 
 If we decode the metadata [here](https://adibas03.github.io/online-ethereum-abi-encoder-decoder/#/decode), we get the initialization data of the clone.
 
-![decoding proxy token](https://static.wixstatic.com/media/935a00_d037c1d5e5c34242878e5962db23ede4~mv2.png/v1/fill/w_666,h_306,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_d037c1d5e5c34242878e5962db23ede4~mv2.png)
+![decoding proxy token](https://cdn.rareskills.io/github-images/9dbb0fce55212289-935a00_d037c1d5e5c34242878e5962db23ede4_mv2.png)
 
 Let’s walk through the mnemonics of the bytecode.
 

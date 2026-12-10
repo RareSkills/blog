@@ -95,7 +95,7 @@ However, it is still desirable to be able to update the admin address — but in
 
 The approach of the Transparent Upgradeable Proxy to enable the alteration of the proxy contract admin is twofold. First, it designates another contract, known as `ProxyAdmin`, to be the admin of the proxy contract.
 
-![Diagram showing the relationship of proxy, proxyadmin and owner in transparent upgradeable proxy](https://static.wixstatic.com/media/706568_69c82d0d1cbc4e74a6bf7026d28b58c1~mv2.jpg/v1/fill/w_740,h_738,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/706568_69c82d0d1cbc4e74a6bf7026d28b58c1~mv2.jpg)
+![Diagram showing the relationship of proxy, proxyadmin and owner in transparent upgradeable proxy](https://cdn.rareskills.io/github-images/41b173156a4cc5e9-706568_69c82d0d1cbc4e74a6bf7026d28b58c1_mv2.jpg)
 
 A smart contract's address will never change, so this is compatible with the Transparent Upgradeable Proxy storing the address of the admin in an immutable variable.
 
@@ -130,7 +130,7 @@ There is a common misconception that the admin of the Transparent Proxy is not a
 
 In fact, we will see later there is a mechanism for the `ProxyAdmin` to make an arbitrary call to the proxy, as the function name `upgradeToAndCall()` implies.
 
-![Diagram of possible call routes for owner and user in a transparent upgradeable proxy](https://static.wixstatic.com/media/706568_13cb902dce8741acb57688dbe9f5ce40~mv2.jpg/v1/fill/w_740,h_370,al_c,q_80,usm_0.66_1.00_0.01,enc_auto/706568_13cb902dce8741acb57688dbe9f5ce40~mv2.jpg)
+![Diagram of possible call routes for owner and user in a transparent upgradeable proxy](https://cdn.rareskills.io/github-images/3f61bda14aa7441e-706568_13cb902dce8741acb57688dbe9f5ce40_mv2.jpg)
 
 ### Making the proxy non-upgradeable
 
@@ -244,7 +244,7 @@ Let's consider the case where `msg.sender` is the `_proxyAdmin`. In that case, t
 
 Recall, the `ProxyAdmin` is making an interface call to `upgradeToAndCall` in the `Proxy` even though the proxy has no public functions besides the fallback (`ProxyAdmin` code show next):
 
-![proxy admin code snippet with the upgradeToAndCall function highlighted](https://static.wixstatic.com/media/706568_02718aa0ba654f43a37caf29d743a7a2~mv2.png/v1/fill/w_740,h_477,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/706568_02718aa0ba654f43a37caf29d743a7a2~mv2.png)
+![proxy admin code snippet with the upgradeToAndCall function highlighted](https://cdn.rareskills.io/github-images/ddef79432bd8c9d8-706568_02718aa0ba654f43a37caf29d743a7a2_mv2.png)
 
 Below is a video showing all three code blocks side by side and how the different contracts in the inheritance chain (`Proxy`, `ERC1967Proxy`, and `TransparentUpgradeableProxy`) interact with each other:
 

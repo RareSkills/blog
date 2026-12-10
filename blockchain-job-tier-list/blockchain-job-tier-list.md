@@ -1,6 +1,6 @@
 # Blockchain - Top Web3 Job List
 
-![Blockchain job rankings](https://static.wixstatic.com/media/935a00_408fb916b78d475fbdff5e6c25851bea~mv2.png/v1/fill/w_600,h_450,al_c,lg_1,q_85,enc_auto/935a00_408fb916b78d475fbdff5e6c25851bea~mv2.png)
+![Blockchain job rankings](https://cdn.rareskills.io/github-images/56e94f0ef1c6f9a5-935a00_408fb916b78d475fbdff5e6c25851bea_mv2.png)
 
 Blockchain job rankings
 

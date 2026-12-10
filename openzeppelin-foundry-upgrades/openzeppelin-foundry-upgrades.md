@@ -626,7 +626,7 @@ revert: Upgrade safety validation failed:
 
 Again. Use the same script to deploy and upgrade `ContractB` and verify it on the Explorer.
 
-![Etherscan foundry upgrade transaction](https://static.wixstatic.com/media/706568_48fef342bf7d49afa2d4c259975b9ef4~mv2.png/v1/fill/w_740,h_57,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/706568_48fef342bf7d49afa2d4c259975b9ef4~mv2.png)
+![Etherscan foundry upgrade transaction](https://cdn.rareskills.io/github-images/6ddbdcd465bad56c-706568_48fef342bf7d49afa2d4c259975b9ef4_mv2.png)
 
 The upgrade transaction can be seen [here](https://sepolia.etherscan.io/tx/0x6409cb621386b776e75833c98fed6da9261e5dc52fcdddaed7142f751380f41c).
 
@@ -697,21 +697,21 @@ contract MyContract {
 
 Using our `ContractA` and `ContractB` examples from the beginning of this article, suppose we had incorrectly inserted a storage variable into `ContractB` as follows:
 
-![Incorrectly inserted a storage variable at upgrade at ContractB](https://static.wixstatic.com/media/706568_a341fd7ad44e4c1b824821ccc8373ee8~mv2.png/v1/fill/w_740,h_205,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/706568_a341fd7ad44e4c1b824821ccc8373ee8~mv2.png)
+![Incorrectly inserted a storage variable at upgrade at ContractB](https://cdn.rareskills.io/github-images/608e211a3f254a6a-706568_a341fd7ad44e4c1b824821ccc8373ee8_mv2.png)
 
 We would get the following error from the OpenZeppelin plugin (we are using the same test as the first example with the Transparent Upgradeable Proxy):
 
-![error from the OpenZeppelin plugin for incorrect storage variable](https://static.wixstatic.com/media/706568_9b35832c0fcc44b48c0e204410fc8a16~mv2.png/v1/fill/w_740,h_176,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/706568_9b35832c0fcc44b48c0e204410fc8a16~mv2.png)
+![error from the OpenZeppelin plugin for incorrect storage variable](https://cdn.rareskills.io/github-images/1cb2a02fb1ff50d9-706568_9b35832c0fcc44b48c0e204410fc8a16_mv2.png)
 
 ### 3. Validating `__gap` are used properly
 
 As discussed in our article in [Storage Namespaces](https://rareskills.io/post/erc-7201), using the **`__gap` variable is a strategy to prevent parent contracts from shifting the storage variables of child contracts when a new storage variable is inserted. To use the `__gap`** variable properly, the size of the gap must be reduced when a new variable is inserted. In the following example, the dev inserted a new storage variable and forgot to reduce the size of the **`__gap`**:
 
-![Gap variable not reduced in  the storage NameSpaces](https://static.wixstatic.com/media/706568_19b8fa14d316465991c50b2b1fc13e20~mv2.png/v1/fill/w_740,h_191,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/706568_19b8fa14d316465991c50b2b1fc13e20~mv2.png)
+![Gap variable not reduced in  the storage NameSpaces](https://cdn.rareskills.io/github-images/36930ea9f8982d34-706568_19b8fa14d316465991c50b2b1fc13e20_mv2.png)
 
 and the tool catches this:
 
-![Error from OpenZeppelin for Gap Variable not reduced](https://static.wixstatic.com/media/706568_5319ac3af1a145ba88a00790f54eed06~mv2.png/v1/fill/w_740,h_174,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/706568_5319ac3af1a145ba88a00790f54eed06~mv2.png)
+![Error from OpenZeppelin for Gap Variable not reduced](https://cdn.rareskills.io/github-images/2ccc95ec9f9eb2ea-706568_5319ac3af1a145ba88a00790f54eed06_mv2.png)
 
 The OpenZeppelin tool does not enforce the use of **`__gap`**. Instead, _if_ a **gap variable is present, the tool checks that the upgrade respects how the `__gap`** variable is intended to be used, i.e. maintaining storage variable alignment.
 
@@ -815,7 +815,7 @@ struct MyStorage {
 
 With that change, the tool will present the following error:
 
-![Error from OpenZeppelin for incorrect struct MyStorage](https://static.wixstatic.com/media/706568_762c6c0de16a4bd8963aab1ae5e6c9b6~mv2.png/v1/fill/w_740,h_163,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/706568_762c6c0de16a4bd8963aab1ae5e6c9b6~mv2.png)
+![Error from OpenZeppelin for incorrect struct MyStorage](https://cdn.rareskills.io/github-images/24c6977f6514ebfa-706568_762c6c0de16a4bd8963aab1ae5e6c9b6_mv2.png)
 
 Another issue the tool will prevent is renaming the namespace slot. Suppose we change the annotation above the struct as follows:
 
@@ -826,7 +826,7 @@ Another issue the tool will prevent is renaming the namespace slot. Suppose we c
 
 We now get the following error:
 
-![OpenZeppelin Error for renaming  the namespace slot](https://static.wixstatic.com/media/706568_25fdb15533374f5fa4c166c02598244d~mv2.png/v1/fill/w_740,h_114,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/706568_25fdb15533374f5fa4c166c02598244d~mv2.png)
+![OpenZeppelin Error for renaming  the namespace slot](https://cdn.rareskills.io/github-images/b3666823bf7c20a7-706568_25fdb15533374f5fa4c166c02598244d_mv2.png)
 
 Namespaces are not supposed to be removed between upgrades.
 
@@ -836,7 +836,7 @@ In the following example, both `ContractA` and `ContractB` inherit from `Ba
 
 The following code will not trigger any issues with the tool even though the `__Base_init` function is not called.
 
-![Invalid contract code to call parent initializers](https://static.wixstatic.com/media/706568_0935df96a8ee4559a68a722f4e398632~mv2.png/v1/fill/w_740,h_783,al_c,q_90,usm_0.66_1.00_0.01,enc_auto/706568_0935df96a8ee4559a68a722f4e398632~mv2.png)
+![Invalid contract code to call parent initializers](https://cdn.rareskills.io/github-images/5f52a6c3e3d8e391-706568_0935df96a8ee4559a68a722f4e398632_mv2.png)
 
 ## Conclusion
 

@@ -65,7 +65,7 @@ In other words, the previous total supply, $s$ LP tokens can redeem the liquidit
 
 The graphic below solves for $\eta$ in terms of the change in liquidity.
 
-![algebraic derivation of the protocol fee](https://static.wixstatic.com/media/935a00_b6460940fa6f4d3a8e9c8bfc2d5701e7~mv2.jpg/v1/fill/w_1480,h_1110,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_b6460940fa6f4d3a8e9c8bfc2d5701e7~mv2.jpg)
+![algebraic derivation of the protocol fee](https://cdn.rareskills.io/github-images/818a6b25dc8dea15-935a00_b6460940fa6f4d3a8e9c8bfc2d5701e7_mv2.jpg)
 
 ## The `_mintFee()` code of Uniswap V2
 With that derivation in mind, the bulk of the Uniswap V2 `_mintFee` function should be self-explanatory. Here are some changes in notation:
@@ -75,7 +75,7 @@ With that derivation in mind, the bulk of the Uniswap V2 `_mintFee` function sho
 - the function is state changing, it mints the mintFee inside the function rather than return the calculation of the mintFee (<span style="color:#008aff">blue highlight</span>)
 - the fee can be switched on an off with the flag `feeOn` which we haven't discussed yet
 
-![_mintFee() solidity code](https://static.wixstatic.com/media/935a00_dc3d8ea8db88403aadba4d2ee1c48d05~mv2.png/v1/fill/w_1480,h_908,al_c,q_90,usm_0.66_1.00_0.01,enc_auto/935a00_dc3d8ea8db88403aadba4d2ee1c48d05~mv2.png)
+![_mintFee() solidity code](https://cdn.rareskills.io/github-images/c2af9c5542a3bc75-935a00_dc3d8ea8db88403aadba4d2ee1c48d05_mv2.png)
 
 We will dive into this function some more, but first we want to note where `kLast` gets updated.
 
@@ -83,14 +83,14 @@ We will dive into this function some more, but first we want to note where `kLas
 In the code above, kLast is not set unless `feeOn` is switched to `false`. It is set at the completion of mint and burn but not swap because we are interested in measuring the growth of fees due to swaps between liquidity deposit and withdrawal events. The place `kLast` is set is marked with a <span style="color:#c1c146">yellow box</pan>.
 
 #### Mint function updating `klast`
-![Mint function from Uniswap with the fee switch highlighted](https://static.wixstatic.com/media/935a00_fd8c409236f4494b9e175a7bac3b6cd4~mv2.png/v1/fill/w_1480,h_794,al_c,q_90,usm_0.66_1.00_0.01,enc_auto/935a00_fd8c409236f4494b9e175a7bac3b6cd4~mv2.png)
+![Mint function from Uniswap with the fee switch highlighted](https://cdn.rareskills.io/github-images/1d7e3126ddac5697-935a00_fd8c409236f4494b9e175a7bac3b6cd4_mv2.png)
 
 #### Burn function updating `klast`
-![Burn function from Uniswap with the fee switch highlighted](https://static.wixstatic.com/media/935a00_d75b0789f82249f79c4b42225747e368~mv2.png/v1/fill/w_1480,h_822,al_c,q_90,usm_0.66_1.00_0.01,enc_auto/935a00_d75b0789f82249f79c4b42225747e368~mv2.png)
+![Burn function from Uniswap with the fee switch highlighted](https://cdn.rareskills.io/github-images/aae77cc9fca5444f-935a00_d75b0789f82249f79c4b42225747e368_mv2.png)
 
 ### `_mintFee` code conditions
 Now that we understand how kLast is updated, we can fully explain the _mintFee function.
-![_mintFee function highlighted at branching points](https://static.wixstatic.com/media/935a00_dc3d8ea8db88403aadba4d2ee1c48d05~mv2.png/v1/fill/w_1480,h_908,al_c,q_90,usm_0.66_1.00_0.01,enc_auto/935a00_dc3d8ea8db88403aadba4d2ee1c48d05~mv2.png)
+![_mintFee function highlighted at branching points](https://cdn.rareskills.io/github-images/c2af9c5542a3bc75-935a00_dc3d8ea8db88403aadba4d2ee1c48d05_mv2.png)
 
 Let's consider the possibilities in the code snippet above, repeated for convenience.
 1. The `feeOn` is `false`, nothing is minted (<span style="color:Green">green highlight</span>)
@@ -101,7 +101,7 @@ Let's consider the possibilities in the code snippet above, repeated for conveni
 
 It's easier to see the logic in a decision tree, so here is the decision tree with the branches colored the same as the if statements.
 
-![decision tree of _mintFee showing the 5 branches](https://static.wixstatic.com/media/935a00_cd23aafc2f7645428bc30d245244a0e2~mv2.jpg/v1/fill/w_1151,h_454,al_c,q_85,enc_auto/935a00_cd23aafc2f7645428bc30d245244a0e2~mv2.jpg)
+![decision tree of _mintFee showing the 5 branches](https://cdn.rareskills.io/github-images/da0c124286852fc1-935a00_cd23aafc2f7645428bc30d245244a0e2_mv2.jpg)
 
 ## Learn more with RareSkills
 Please see our [blockchain bootcamp](https://rareskills.io/web3-blockchain-bootcamps) to see our course offerings.

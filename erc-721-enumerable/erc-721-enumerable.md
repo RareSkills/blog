@@ -20,7 +20,7 @@ We would have to call the `balanceOf()` function with the token owner's address,
 
 Let's assume that the total supply of NFTs is 1000 and an address owns two NFTs, the first and the last. That is, it owns the `tokenIDs` #1 and #1000.
 
-![An array of token ids](https://static.wixstatic.com/media/706568_dd37b28a663646c09792429ecc60a6cb~mv2.png/v1/fill/w_740,h_231,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/706568_dd37b28a663646c09792429ecc60a6cb~mv2.png)
+![An array of token ids](https://cdn.rareskills.io/github-images/778deb26701ae37b-706568_dd37b28a663646c09792429ecc60a6cb_mv2.png)
 
 To find the 2 `tokenIDs` owned by the address (token #1 and token #1000), we would have to loop over all the `NFTs` in a contract and query `ownerOf()` on that `ID` (from 1 to 1000), which is computationally expensive. Furthermore, we don't always know all the tokenIDs in the contract, so we might not be able to do this.
 
@@ -48,7 +48,7 @@ To solve issues **1** and **2** ERC721 Enumerable uses an array instead of a map
 
 Mappings can be used in a manner similar to that of an array, where the keys are the _index_ and _values_ are the value stored at that index in the array.
 
-![A diagram showing how a mapping can be used as an array](https://static.wixstatic.com/media/706568_e5cd098c77f4426b8e13fa38f77d13af~mv2.png/v1/fill/w_740,h_233,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/706568_e5cd098c77f4426b8e13fa38f77d13af~mv2.png)
+![A diagram showing how a mapping can be used as an array](https://cdn.rareskills.io/github-images/56be88d6cb35a5fa-706568_e5cd098c77f4426b8e13fa38f77d13af_mv2.png)
 
 If we replace the array in our example above with a mapping, the `indexes` of the array become the key, and the `tokenIDs` become the values.
 
@@ -69,13 +69,13 @@ To accomplish **1**, it uses the data structures `_allTokens` _and_ `_allTokensI
 
 To accomplish **2**, it uses the data structures `_ownedTokens` and `_ownedTokensIndex`
 
-![The state variables of ERC-721 Enumerable highlighted](https://static.wixstatic.com/media/706568_8e2d616be798471a868f2afb394bd9db~mv2.png/v1/fill/w_740,h_170,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/706568_8e2d616be798471a868f2afb394bd9db~mv2.png)
+![The state variables of ERC-721 Enumerable highlighted](https://cdn.rareskills.io/github-images/34093cc8a5922f05-706568_8e2d616be798471a868f2afb394bd9db_mv2.png)
 
 For the sake of simplicity, we'll use the same set of tokenIDs for every example and explanation i.e. _2, 5, 9, 7, and 1_.
 
 ###  <span style="color:Green">_allTokens array:</span>
 
-![_allTokens array](https://static.wixstatic.com/media/706568_b5bcaa466ef74bef99277d1610f0652d~mv2.png/v1/fill/w_740,h_178,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/706568_b5bcaa466ef74bef99277d1610f0652d~mv2.png)
+![_allTokens array](https://cdn.rareskills.io/github-images/a2e12c310b87e160-706568_b5bcaa466ef74bef99277d1610f0652d_mv2.png)
 
 The `_allTokens` array allows us to sequentially iterate over all `NFTs` in a contract. The `_allTokens` private array holds every existing `tokenID` (irrespective of its ownership status).
 
@@ -89,7 +89,7 @@ Instead of looping over `_allTokens` to find the index for a `tokenID`, we can u
 
 Being able to quickly find the `tokenID` enables the burn function to remove the `tokenID` efficiently.
 
-![A diagram showing how _allTokensIndex holds the indexes of tokenIDs from _allTokens array](https://static.wixstatic.com/media/706568_cc9eb6a8736a4532978a8183cb047f9a~mv2.png/v1/fill/w_740,h_363,al_c,q_85,enc_auto/706568_cc9eb6a8736a4532978a8183cb047f9a~mv2.png)
+![A diagram showing how _allTokensIndex holds the indexes of tokenIDs from _allTokens array](https://cdn.rareskills.io/github-images/daf8fe8f76c8a34b-706568_cc9eb6a8736a4532978a8183cb047f9a_mv2.png)
 
 The diagram above illustrates a mapping of `tokenIDs` to their corresponding index values. The `tokenID` #2 maps to the `0th` index since it was the first token minted in the contract. This mapping pattern continues for every token that gets minted.
 
@@ -97,7 +97,7 @@ The diagram above illustrates a mapping of `tokenIDs` to their corresponding ind
 
 The _ownedTokens mapping is used to track the `tokenIDs` owned by an address. It has a nested mapping (i.e., `owner` -> `index` -> `tokenID`). It maps each `owner` address to an `index`, which is within range of the token balance of the address. Each index maps to a `tokenID` owned by that address.
 
-![A diagram showing how the _ownedTokens mapping maps an address to index to tokenID](https://static.wixstatic.com/media/706568_5d6f6d4a377f48b488b7521e7cf503ea~mv2.png/v1/fill/w_740,h_304,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/706568_5d6f6d4a377f48b488b7521e7cf503ea~mv2.png)
+![A diagram showing how the _ownedTokens mapping maps an address to index to tokenID](https://cdn.rareskills.io/github-images/c475fd777c2e0512-706568_5d6f6d4a377f48b488b7521e7cf503ea_mv2.png)
 
 In the above diagram, the address '0xAli3c3' owns 3 NFTs, and thus has a mapping for 3 `tokenIDs`. The other address (0xb0b) owns a single token, and thus has a mapping for a single `tokenID`. At the index of #2, the nested mapping for the '0xAli3c3' address maps to the `tokenID` #1.
 
@@ -107,7 +107,7 @@ Just like how `_allTokensIndex` is the mirror image of `_allTokens`, `_ownedToke
 
 `_ownedTokensIndex` is a mapping from tokenIDs to the index of that token in `_ownedTokens`, for that user. Consider the diagram below:
 
-![A diagram showing how _ownedTokenIndex holds the index of a token in _ownedTokens](https://static.wixstatic.com/media/706568_d03e7a763a2a49949e48f0343398d314~mv2.png/v1/fill/w_740,h_279,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/706568_d03e7a763a2a49949e48f0343398d314~mv2.png)
+![A diagram showing how _ownedTokenIndex holds the index of a token in _ownedTokens](https://cdn.rareskills.io/github-images/2eb883f72180cb59-706568_d03e7a763a2a49949e48f0343398d314_mv2.png)
 
 If we plug tokenID `2` or `9` into `_ownedTokensIndex`, we get 0 back for both, because it is the "first owned token" for both Alice and Bob.
 
@@ -121,23 +121,23 @@ According to the ERC721 documentation, the ERC721Enumerable has three public fun
 
 ### `totalSupply()`
 
-![totalSupply() function](https://static.wixstatic.com/media/706568_45fb7b01c7f74e7d96ec53a9bd6aa211~mv2.png/v1/fill/w_740,h_107,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/706568_45fb7b01c7f74e7d96ec53a9bd6aa211~mv2.png)
+![totalSupply() function](https://cdn.rareskills.io/github-images/a10d9063e436d491-706568_45fb7b01c7f74e7d96ec53a9bd6aa211_mv2.png)
 
 This function is used to retrieve the total number of NFTs that exist in a contract. It returns the length of the `_allTokens` array.
 
 ### `tokenByIndex()`
 
-![tokenByIndex() function](https://static.wixstatic.com/media/706568_2b53497e7f9a442a9693cdf136a736a3~mv2.png/v1/fill/w_740,h_150,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/706568_2b53497e7f9a442a9693cdf136a736a3~mv2.png)
+![tokenByIndex() function](https://cdn.rareskills.io/github-images/b96873516924163d-706568_2b53497e7f9a442a9693cdf136a736a3_mv2.png)
 
 `tokenByIndex` is a simple wrapper around the `_allTokens` array, which takes an index as input and returns the `tokenID` stored at that index in the  `_allTokens` array.
 
 ### `tokenOfOwnerByIndex()`
 
-![tokenOfOwnerByIndex() function](https://static.wixstatic.com/media/706568_8127853f3e9f49febfbe8d14c037c896~mv2.png/v1/fill/w_740,h_124,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/706568_8127853f3e9f49febfbe8d14c037c896~mv2.png)
+![tokenOfOwnerByIndex() function](https://cdn.rareskills.io/github-images/da4a5669167d190f-706568_8127853f3e9f49febfbe8d14c037c896_mv2.png)
 
 This function is a wrapper around the `_ownedTokens` mapping with some input validation.
 
-![A visual diagram example of an _ownedTokens](https://static.wixstatic.com/media/706568_1d6e7a472132470ca5e4debe29e72601~mv2.png/v1/fill/w_740,h_301,al_c,q_85,enc_auto/706568_1d6e7a472132470ca5e4debe29e72601~mv2.png)
+![A visual diagram example of an _ownedTokens](https://cdn.rareskills.io/github-images/dd1acfbf3b610937-706568_1d6e7a472132470ca5e4debe29e72601_mv2.png)
 
 In the above example of the `_ownedTokens` mapping, the address '`0xAli3c3`' owns 3 `tokenIDs`. If the function gets called with this address and an `index` of 2, the tokenID #1 gets returned.
 
@@ -149,7 +149,7 @@ We won’t be going into the details for all of these functions, as they’re no
 
 ### `removeTokenFromOwnerEnumeration()`
 
-![_removeTokenFromOwnerEnumeration() function](https://static.wixstatic.com/media/706568_bf949709f7f140f68522220de426059e~mv2.png/v1/fill/w_740,h_305,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/706568_bf949709f7f140f68522220de426059e~mv2.png)
+![_removeTokenFromOwnerEnumeration() function](https://cdn.rareskills.io/github-images/f2c6ac5361a72bf2-706568_bf949709f7f140f68522220de426059e_mv2.png)
 
 This function is used when a `tokenID` needs to be deleted from an address' enumeration data structures. If an owner sells or burns their NFT, the `tokenID` for that NFT needs to be dissociated from the owner's address, this is where `_removeTokenFromOwnerEnumeration` comes into play.
 
@@ -169,23 +169,23 @@ It uses the `balanceOf()` function to determine the `index` that can be assigned
 
 `balanceOf()` will return 3 for an address that owns 3 `tokenIDs`. This means that index #3 can be assigned to a newly minted `tokenID` (since indexing starts from 0).
 
-![_addTokenToOwnerEnumeration() function](https://static.wixstatic.com/media/706568_32278bf97ee844f4b55caa628070ccf2~mv2.png/v1/fill/w_740,h_229,al_c,lg_1,q_85,enc_auto/706568_32278bf97ee844f4b55caa628070ccf2~mv2.png)
+![_addTokenToOwnerEnumeration() function](https://cdn.rareskills.io/github-images/c489fb68367a7db4-706568_32278bf97ee844f4b55caa628070ccf2_mv2.png)
 
 **_addTokenToAllTokensEnumeration**: adds a `tokenID` to the data structures tracking all the `NFTs` whenever a `tokenID` is minted, eg., `_allTokensIndex`
 
-![_addTokenToAllTokensEnumeration() function](https://static.wixstatic.com/media/706568_694b331d73b6420391fd119968f5b49b~mv2.png/v1/fill/w_740,h_134,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/706568_694b331d73b6420391fd119968f5b49b~mv2.png)
+![_addTokenToAllTokensEnumeration() function](https://cdn.rareskills.io/github-images/149801789417af2c-706568_694b331d73b6420391fd119968f5b49b_mv2.png)
 
 **_removeTokenFromAllTokensEnumeration**: used when a `tokenID` is burned to keep the data structures updated.
 
 _`_removeTokenFromAllTokensEnumeration`_ _follows a deletion process that is similar to_ _`_removeTokenFromOwnerEnumeration`_.
 
-![_removeTokenFromAllTokensEnumeration() function](https://static.wixstatic.com/media/706568_9c5d8079465d423e98faec61dfe95ceb~mv2.png/v1/fill/w_740,h_283,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/706568_9c5d8079465d423e98faec61dfe95ceb~mv2.png)
+![_removeTokenFromAllTokensEnumeration() function](https://cdn.rareskills.io/github-images/52b9dab40e3aaa18-706568_9c5d8079465d423e98faec61dfe95ceb_mv2.png)
 
 ## Putting The Pieces Together: The _update Function
 
 The _four_ private functions that we briefly learned about in the previous section are used by the `_update` function to mint, burn, or transfer NFTs.
 
-![ERC721 Enumerable _update function](https://static.wixstatic.com/media/706568_7d8bdb639f134960b8a2b8228fd50b1d~mv2.png/v1/fill/w_740,h_462,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/706568_7d8bdb639f134960b8a2b8228fd50b1d~mv2.png)
+![ERC721 Enumerable _update function](https://cdn.rareskills.io/github-images/a3c871f119a1a387-706568_7d8bdb639f134960b8a2b8228fd50b1d_mv2.png)
 
 It is invoked whenever the ownership of a `tokenID` changes. There are two pairs of conditional statements in the function. Let's understand what they're doing:
 
@@ -197,13 +197,13 @@ The first pair checks if the `tokenID` is being minted or transferred. It handle
 
 If it is being minted, it calls `_addTokenToAllTokensEnumeration`, which adds the `tokenID` to `_allTokens` and `_allTokensIndex`.
 
-![A diagram showing the state changing codes t  _addTokensToAllTokenEnumeration](https://static.wixstatic.com/media/706568_2754076fbb8b4ba89940cf5db6bfbd7f~mv2.png/v1/fill/w_740,h_200,al_c,lg_1,q_85,enc_auto/706568_2754076fbb8b4ba89940cf5db6bfbd7f~mv2.png)
+![A diagram showing the state changing codes t  _addTokensToAllTokenEnumeration](https://cdn.rareskills.io/github-images/6311f79a37d6bc2e-706568_2754076fbb8b4ba89940cf5db6bfbd7f_mv2.png)
 
 **Case 2: Token is transferred**
 
 If it is being transferred, `_removeTokenFromOwnerEnumeration` is called, which removes the `tokenID` from `_ownedTokens` and `_ownedTokensIndex` of the **`previousOwner`** address that the function takes as an input.
 
-![Diagram showing the state changing codes that deletes tokenID from _ownedTokens and _owned TokensIndex in the _removeTokenFromOwnerEnumeration() function](https://static.wixstatic.com/media/706568_730e7706d77a4eef81b912b35f50c531~mv2.png/v1/fill/w_740,h_200,al_c,lg_1,q_85,enc_auto/706568_730e7706d77a4eef81b912b35f50c531~mv2.png)
+![Diagram showing the state changing codes that deletes tokenID from _ownedTokens and _owned TokensIndex in the _removeTokenFromOwnerEnumeration() function](https://cdn.rareskills.io/github-images/be9c3353b2f006c7-706568_730e7706d77a4eef81b912b35f50c531_mv2.png)
 
 ### <span style="color:Red">Conditional Statements</span> #2<span style="color:Red">: Checking The Receiver Address</span>
 
@@ -213,13 +213,13 @@ The first condition isn't concerned with the address that the `tokenID` is being
 
 If it is being burned, the `_removeTokenFromAllTokensEnumeration` function is called, which removes the `tokenID` from `_allTokens` and `_allTokensIndex`.
 
-![The Diagram shows the state changing codes that deletes the tokens in _allTokensIndex](https://static.wixstatic.com/media/706568_8394cfdf8ba8435ab9d8450bdcd12892~mv2.png/v1/fill/w_740,h_229,al_c,lg_1,q_85,enc_auto/706568_8394cfdf8ba8435ab9d8450bdcd12892~mv2.png)
+![The Diagram shows the state changing codes that deletes the tokens in _allTokensIndex](https://cdn.rareskills.io/github-images/1b43d96a873f24ca-706568_8394cfdf8ba8435ab9d8450bdcd12892_mv2.png)
 
 **Case 2: Token is transferred**
 
 If it is being transferred to a non-zero address, `_addTokenToOwnerEnumeration` is called, which adds the `tokenID` to `_ownedTokens` and `_ownedTokensIndex` of the **`to`** address.
 
-![Diagram showing the state changing codes that adds tokens to _ownedTokens in _addTokenToOwnerEnumeration() funcion ](https://static.wixstatic.com/media/706568_0fb5156b54c94160a1835d363954ecaa~mv2.png/v1/fill/w_740,h_200,al_c,lg_1,q_85,enc_auto/706568_0fb5156b54c94160a1835d363954ecaa~mv2.png)
+![Diagram showing the state changing codes that adds tokens to _ownedTokens in _addTokenToOwnerEnumeration() funcion ](https://cdn.rareskills.io/github-images/a48238075ea5e817-706568_0fb5156b54c94160a1835d363954ecaa_mv2.png)
 
 ## Adding ERC721Enumerable To Your Project
 

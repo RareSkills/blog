@@ -65,7 +65,7 @@ contract Caller {
 
 This difference between a high-level call and a low-level call is illustrated in the figure below.
 
-![Low level call handling a revert vs a high-level call handling a revert](https://static.wixstatic.com/media/935a00_e48b1ce51e9f40a3a1641c1e7d0009d9~mv2.png/v1/fill/w_455,h_514,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_e48b1ce51e9f40a3a1641c1e7d0009d9~mv2.png)
+![Low level call handling a revert vs a high-level call handling a revert](https://cdn.rareskills.io/github-images/20660c6237f4c5f9-935a00_e48b1ce51e9f40a3a1641c1e7d0009d9_mv2.png)
 
 ## The difference between call and call by interface when calling an empty address
 
@@ -75,7 +75,7 @@ When using the interface, checks the target’s code size. In other words, in th
 
 This difference between how a low-level call and a high-level call interacts with an empty contract is illustrated below.
 
-![low-level call calling an empty contract vs a high-level call calling an empty contract](https://static.wixstatic.com/media/935a00_40eac90b8e0f4d72be51f31720c970c3~mv2.png/v1/fill/w_494,h_630,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_40eac90b8e0f4d72be51f31720c970c3~mv2.png)
+![low-level call calling an empty contract vs a high-level call calling an empty contract](https://cdn.rareskills.io/github-images/f78618f494179710-935a00_40eac90b8e0f4d72be51f31720c970c3_mv2.png)
 
 
 Fundamentally, an execution can revert if it encounters a **`REVERT`** opcode, runs out of gas, or attempts something prohibited, such as dividing by zero. When a call is made to an empty address, none of the above conditions can occur.

@@ -58,13 +58,13 @@ Pending ⭢ Active ⭢ Defeated ⭢ Canceled
 
 Here is [Compound Finance](https://rareskills.io/compound-v3-book)’s governance state transition flow
 
-![compound governance defi](https://static.wixstatic.com/media/935a00_5738b347a98147c1880767e6428721f9~mv2.png/v1/fill/w_740,h_477,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_5738b347a98147c1880767e6428721f9~mv2.png)
+![compound governance defi](https://cdn.rareskills.io/github-images/8019780f1e14a89e-935a00_5738b347a98147c1880767e6428721f9_mv2.png)
 
 https://docs.compound.finance/v2/governance
 
 And this is [Uniswap](https://rareskills.io/uniswap-v2-book)'s
 
-![Uniswap governance defi](https://static.wixstatic.com/media/935a00_0a485a7e9ea8466d83442a9e498c0b1b~mv2.png/v1/fill/w_740,h_431,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_0a485a7e9ea8466d83442a9e498c0b1b~mv2.png)
+![Uniswap governance defi](https://cdn.rareskills.io/github-images/c319fdde4901887b-935a00_0a485a7e9ea8466d83442a9e498c0b1b_mv2.png)
 
 https://docs.uniswap.org/contracts/v2/reference/Governance/governance-reference
 
@@ -94,7 +94,7 @@ For those unfamiliar with Uniswap, liquidity providers earn a fee whenever someo
 
 Here is tally’s visualization of the vote and execution.
 
-![DeFi Governance text](https://static.wixstatic.com/media/935a00_a172ed84d80d4ded8b96656e7c99b575~mv2.png/v1/fill/w_706,h_952,al_c,q_90,enc_auto/935a00_a172ed84d80d4ded8b96656e7c99b575~mv2.png)
+![DeFi Governance text](https://cdn.rareskills.io/github-images/8bd66dcc90000aa4-935a00_a172ed84d80d4ded8b96656e7c99b575_mv2.png)
 
 [https://www.tally.xyz/gov/uniswap/proposal/9](https://www.tally.xyz/gov/uniswap/proposal/9)
 

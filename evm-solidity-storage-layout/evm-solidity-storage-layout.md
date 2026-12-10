@@ -11,7 +11,7 @@ This article was co-authored by Aymeric Taylor ([LinkedIn](https://www.linkedin.
 
 Variables in a smart contract store their value in two primary locations: **storage** and **bytecode**.
 
-![Variables store their value in either the bytecode or storage](https://static.wixstatic.com/media/706568_6721becb89494915adb6c9f4d1e9a83f~mv2.png/v1/fill/w_740,h_503,al_c,q_90,usm_0.66_1.00_0.01,enc_auto/706568_6721becb89494915adb6c9f4d1e9a83f~mv2.png)
+![Variables store their value in either the bytecode or storage](https://cdn.rareskills.io/github-images/f409de1e2f2591e1-706568_6721becb89494915adb6c9f4d1e9a83f_mv2.png)
 
 ### Bytecode
 
@@ -50,7 +50,7 @@ As this article focuses on covering the storage aspect, we will not discuss the 
 
 The **storage** holds mutable information. Variables that store their value in the storage are called *state variables* or *storage variables*.
 
-![storage variables store their data in the storage](https://static.wixstatic.com/media/706568_50c8b2280bf44d8b9bfe64e89b207a52~mv2.png/v1/fill/w_740,h_189,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/706568_50c8b2280bf44d8b9bfe64e89b207a52~mv2.png)
+![storage variables store their data in the storage](https://cdn.rareskills.io/github-images/fa3ee4c113223a68-706568_50c8b2280bf44d8b9bfe64e89b207a52_mv2.png)
 
 Their value persists in the storage indefinitely, until further transactions alter them or the contract self-destructs.
 
@@ -71,7 +71,7 @@ When we interact with a storage variable, under the hood, we are actually readin
 
 A smart contract's **storage** is organized into **storage slots**. Each slot has a fixed storage capacity of 256 bits or 32 bytes ($256 \div 8 = 32$).
 
-![Storage slots visualized diagrammatically](https://static.wixstatic.com/media/706568_36b026974ae94ce8a3f61b3fbf315b05~mv2.png/v1/fill/w_740,h_326,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/706568_36b026974ae94ce8a3f61b3fbf315b05~mv2.png)
+![Storage slots visualized diagrammatically](https://cdn.rareskills.io/github-images/13f35a2315c40251-706568_36b026974ae94ce8a3f61b3fbf315b05_mv2.png)
 
 **Storage slots** are indexed from $0$ to $2^{256} - 1$. These numbers act as a unique identifier for locating individual slots.
 
@@ -88,7 +88,7 @@ contract StorageVariables {
 
 Since `x` is declared **first** and `y` is declared **second**, `x` is allocated to the first storage slot, **slot 0**, and `y` allocated to the second storage slot, **slot 1**. Thus, `x` will retain its value at slot 0, and `y` at slot 1.
 
-![Animation of storage variables storing their value in their allocated storage slots](https://static.wixstatic.com/media/706568_ac190e8749df4363ac29f417c6a00efc~mv2.gif)
+![Animation of storage variables storing their value in their allocated storage slots](https://cdn.rareskills.io/github-images/ea7085a191c54e5c-706568_ac190e8749df4363ac29f417c6a00efc_mv2.gif)
 
 When queried, `x` and `y` will consistently read from the values stored in their respective storage slots. A variable cannot change its storage slot once the contract is deployed to the blockchain.
 
@@ -114,7 +114,7 @@ function set_x(uint256 value) external {
 
 This transaction triggers a state change in slot 0, updating its state from <span style="color:Green;">0</span> to <span style="color:Red;">20</span>.
 
-![State change animation of the variable x triggered by a function](https://static.wixstatic.com/media/706568_4c88284b4d7a49c5b787eef1bfd29a43~mv2.gif)
+![State change animation of the variable x triggered by a function](https://cdn.rareskills.io/github-images/993d261b9b875f1c-706568_4c88284b4d7a49c5b787eef1bfd29a43_mv2.gif)
 
 Essentially, all state changes made to a smart contract correspond to changes within these storage slots.
 
@@ -126,13 +126,13 @@ In our previous example, `uint256 x` stores its value at **slot 0**. A `uint256`
 
 - **Before** calling `set_x(20)`, **slot 0** was at its default state (all zeros)
 
-![storage slot default state visualized in text and raw bitsan](https://static.wixstatic.com/media/706568_ac6042ef20d7427da253812b36185b97~mv2.gif)
+![storage slot default state visualized in text and raw bitsan](https://cdn.rareskills.io/github-images/b9ace93507947da0-706568_ac6042ef20d7427da253812b36185b97_mv2.gif)
 
 All the <span style="color:Green">green zeros</span> seen in the image above correspond to the bits that are used to store `x`'s value.
 
 - **After** calling `set_x(20)`, slot 0's state was changed to the bit representation of **uint256 20**.
 
-![Text and raw bit representation of Storage slot 0 keeping the value of 20](https://static.wixstatic.com/media/706568_c4e5c17749894730a6618499a981a8d3~mv2.gif)
+![Text and raw bit representation of Storage slot 0 keeping the value of 20](https://cdn.rareskills.io/github-images/25266771c936c537-706568_c4e5c17749894730a6618499a981a8d3_mv2.gif)
 
 Reading the contents of a storage slot in raw 256 bit format is less human readable, therefore, Solidity devs usually read it in hexadecimal format.
 
@@ -189,13 +189,13 @@ contract AddressVariable{
 
 In the contract above, `owner` will use up 20 bytes of the 32 bytes available in slot 0 to store its value.
 
-![Storage slot allocation for a single address variable](https://static.wixstatic.com/media/706568_c59675b6711d48d0a1be99a536d42c2c~mv2.png/v1/fill/w_740,h_190,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/706568_c59675b6711d48d0a1be99a536d42c2c~mv2.png)
+![Storage slot allocation for a single address variable](https://cdn.rareskills.io/github-images/a436a9615439f96d-706568_c59675b6711d48d0a1be99a536d42c2c_mv2.png)
 
 **Solidity packs variables in storage slots starting from the least significant byte (rightmost byte) and progresses to the left.**
 
 We can verify this by reading the bytes32 representation of the slot:
 
-![Mapping of address owner to its byte sequence](https://static.wixstatic.com/media/706568_cd9feb6ee44c4cc58c9aac57940b47cb~mv2.png/v1/fill/w_740,h_198,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/706568_cd9feb6ee44c4cc58c9aac57940b47cb~mv2.png)
+![Mapping of address owner to its byte sequence](https://cdn.rareskills.io/github-images/30f2b48d8104aa44-706568_cd9feb6ee44c4cc58c9aac57940b47cb_mv2.png)
 
 As shown in the diagram above, the value of <span style="color:Orange;">owner</span>, <span style="color:Orange;">0x5B38Da6a701c568545dCfcB03FcB875f56beddC4</span>, is stored starting from the rightmost byte or the least significant byte. The remaining 12 bytes in slot 0 will be unused storage space that another variable can occupy.
 
@@ -215,11 +215,11 @@ contract AddressVariable {
 
 <span style="color:#8d28a4;">Boolean</span>, the second declared storage variable, will store its value at the first byte to the left of <span style="color:Orange;">owner</span>'s byte sequence, or, at the least significant byte of the unused storage space. Remember, Solidity packs variables from the right to left.
 
-![Diagram showing the byte sequence that belong to address owner and bool boolean variable](https://static.wixstatic.com/media/706568_1ad9cf209ce34fd7b874f6932ef2e756~mv2.png/v1/fill/w_740,h_201,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/706568_1ad9cf209ce34fd7b874f6932ef2e756~mv2.png)
+![Diagram showing the byte sequence that belong to address owner and bool boolean variable](https://cdn.rareskills.io/github-images/10278fdc305f26e4-706568_1ad9cf209ce34fd7b874f6932ef2e756_mv2.png)
 
 <span style="color: Green;">uint32 thirdVar</span>, the third storage variable, will store its value to the left of <span style="color: #8d28a4;">Boolean</span>'s byte sequence.
 
-![Mapping of three variables(thirdvar, Boolean, owner) to their respective byte sequence.](https://static.wixstatic.com/media/706568_2b0d75049ae1488c95ea19c73c2aaa52~mv2.png/v1/fill/w_740,h_201,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/706568_2b0d75049ae1488c95ea19c73c2aaa52~mv2.png)
+![Mapping of three variables(thirdvar, Boolean, owner) to their respective byte sequence.](https://cdn.rareskills.io/github-images/5b4c368f4758909c-706568_2b0d75049ae1488c95ea19c73c2aaa52_mv2.png)
 
 If we were to introduce a fourth storage variable, `address admin`, its value will be stored in the next storage slot, slot 1.
 
@@ -234,7 +234,7 @@ contract AddressVariable {
 }
 ```
 
-![Storage slot allocation diagram of 4 state variables.](https://static.wixstatic.com/media/706568_09add3feb5c64e1db65cf69e40b4e55b~mv2.png/v1/fill/w_740,h_132,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/706568_09add3feb5c64e1db65cf69e40b4e55b~mv2.png)
+![Storage slot allocation diagram of 4 state variables.](https://cdn.rareskills.io/github-images/16245d0e71345fa0-706568_09add3feb5c64e1db65cf69e40b4e55b_mv2.png)
 
 This is because <span style="color:#008aff;">admin</span>'s value **in its entirety** cannot fit into slot 0's unused storage space. There are 7 bytes of storage space left but 20 bytes of consecutive storage space is needed. Therefore, instead of splitting <span style="color:#008aff;">admin</span>'s data between slot 0 and slot 1 (7 bytes in slot 0 and 13 bytes in slot 1), <span style="color:#008aff;">admin</span>'s value will be stored in a new storage slot, **slot 1.**
 
@@ -252,7 +252,7 @@ In this arrangement, `uint16 a` and `uint32 b` **will not** be packed together.
 
 Instead, `a` will be stored at slot 0, `x` at slot 1, and `b` at slot 2, using up three storage slots. The storage slot allocation would look like the diagram below:
 
-![inefficient storage slot allocation for a uint256 variable declared in between two smaller storage variables](https://static.wixstatic.com/media/706568_2796450a514943efa19e2eea4b986099~mv2.png/v1/fill/w_740,h_343,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/706568_2796450a514943efa19e2eea4b986099~mv2.png)
+![inefficient storage slot allocation for a uint256 variable declared in between two smaller storage variables](https://cdn.rareskills.io/github-images/2c073f2a028e3683-706568_2796450a514943efa19e2eea4b986099_mv2.png)
 
 A better practice is to reorder the declarations to allow the smaller datatypes to be packed together.
 
@@ -265,7 +265,7 @@ uint32 public b;
 
 This configuration allows <span style="color:Red">a</span> and <span style="color:Green">b</span> to share a storage slot, thereby optimizing storage space.
 
-![Efficient storage slot allocation for three storage variables](https://static.wixstatic.com/media/706568_3fc7736a7d974e738cd5b74810cba347~mv2.png/v1/fill/w_740,h_260,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/706568_3fc7736a7d974e738cd5b74810cba347~mv2.png)
+![Efficient storage slot allocation for three storage variables](https://cdn.rareskills.io/github-images/446095d55f0b204d-706568_3fc7736a7d974e738cd5b74810cba347_mv2.png)
 
 Now that we've understood the theory behind how primitive variables are kept in storage, we are finally ready to learn how to manipulate them in assembly, using YUL.
 
@@ -311,15 +311,15 @@ function getSlotX() external pure returns (uint256 slot) {
 
 `x.slot` returns a value of **0** , which corresponds to the storage slot where `x` stores its state—**slot 0**.
 
-![x.slot returns the slot number of the storage variable x](https://static.wixstatic.com/media/706568_6b7b58f6c2c74e52a9f744aa22412242~mv2.png/v1/fill/w_740,h_265,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/706568_6b7b58f6c2c74e52a9f744aa22412242~mv2.png)
+![x.slot returns the slot number of the storage variable x](https://cdn.rareskills.io/github-images/3023b976d5e50ac1-706568_6b7b58f6c2c74e52a9f744aa22412242_mv2.png)
 
 `y.slot` will return **1** , which corresponds to `y`'s storage slot— **slot 1**.
 
-![y.slot returns the slot number of the storage variable y](https://static.wixstatic.com/media/706568_2e593f6b58b64f8e8b3e2f37424d5f33~mv2.png/v1/fill/w_740,h_341,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/706568_2e593f6b58b64f8e8b3e2f37424d5f33~mv2.png)
+![y.slot returns the slot number of the storage variable y](https://cdn.rareskills.io/github-images/3e83c36e0431daa4-706568_2e593f6b58b64f8e8b3e2f37424d5f33_mv2.png)
 
 `z.slot` will return **2** , which corresponds to `z`'s storage slot— **slot 1**.
 
-![z.slot returns the slot number of the storage variable z](https://static.wixstatic.com/media/706568_cb087c6f34b94e4cb8f5de0e8f2162cf~mv2.png/v1/fill/w_740,h_421,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/706568_cb087c6f34b94e4cb8f5de0e8f2162cf~mv2.png)
+![z.slot returns the slot number of the storage variable z](https://cdn.rareskills.io/github-images/c411365354c11208-706568_cb087c6f34b94e4cb8f5de0e8f2162cf_mv2.png)
 
 ### Reading the value of variables directly from their storage slot: `sload()`
 
@@ -425,7 +425,7 @@ contract ReadSlotsRaw {
 }
 ```
 
-![Visual explanation of returning the value of a storage slot in bytes32](https://static.wixstatic.com/media/706568_e6ae45a9d9924157858372d1ce3f994f~mv2.png/v1/fill/w_740,h_738,al_c,q_90,usm_0.66_1.00_0.01,enc_auto/706568_e6ae45a9d9924157858372d1ce3f994f~mv2.png)
+![Visual explanation of returning the value of a storage slot in bytes32](https://cdn.rareskills.io/github-images/8f9f97ac37cde8ed-706568_e6ae45a9d9924157858372d1ce3f994f_mv2.png)
 
 ### Writing to a storage slot using the `sstore()` opcode
 

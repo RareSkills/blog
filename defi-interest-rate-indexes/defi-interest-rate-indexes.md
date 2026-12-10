@@ -12,13 +12,13 @@ baseSupplyIndex += supplyInterestRatePerSecond(utilization) × secondsElapsed
 
 The only place baseSupplyIndex is ever changed is on line [403 in Comet.sol](https://github.com/compound-finance/comet/blob/main/contracts/Comet.sol#L403), inside `accruedInterestIndices`.
 
-![accrueInterestIndices function](https://static.wixstatic.com/media/935a00_8b7d00065ac84aa09188bc4a6b1f6fb7~mv2.png/v1/fill/w_666,h_519,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_8b7d00065ac84aa09188bc4a6b1f6fb7~mv2.png)
+![accrueInterestIndices function](https://cdn.rareskills.io/github-images/92576f5fe651f112-935a00_8b7d00065ac84aa09188bc4a6b1f6fb7_mv2.png)
 
 **Because interest rates are a direct function of utilization, baseSupplyIndex increases faster during times of high utilization and slower during times of low utilization.**
 
 The following hypothetical plot shows the `baseSupplyIndex` and `baseBorrowIndex` increasing at different rates depending on the utilization. Generally, borrowers pay a higher interest than lenders are paid, so the `baseBorrowIndex` increases faster.
 
-![interest indices as a function of utilization](https://static.wixstatic.com/media/935a00_784bf43b4a03429da1a90b57ca2cb419~mv2.jpeg/v1/fill/w_666,h_499,al_c,q_80,usm_0.66_1.00_0.01,enc_auto/935a00_784bf43b4a03429da1a90b57ca2cb419~mv2.jpeg)
+![interest indices as a function of utilization](https://cdn.rareskills.io/github-images/49b3fb5460286244-935a00_784bf43b4a03429da1a90b57ca2cb419_mv2.jpeg)
 
 The following example illustrates how this variable is used.
 
@@ -26,7 +26,7 @@ The following example illustrates how this variable is used.
 
 Alice deposits $1,000 at a time when the baseSupplyIndex is 2.5. She is not credited with depositing $1000, instead she is credited with depositing $400, which is her deposit divided by the current baseSupplyIndex ($1,000 ÷ 2.5). Alice has a “principal value” of $400 in her account (<span style="color:#c1c146">yellow box</span>). This is the value Compound stores for users [CometStorage.sol](https://github.com/compound-finance/comet/blob/main/contracts/CometStorage.sol).
 
-![userBasic struct](https://static.wixstatic.com/media/935a00_96f306254b1046ecb6d59875297ed103~mv2.png/v1/fill/w_666,h_355,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_96f306254b1046ecb6d59875297ed103~mv2.png)
+![userBasic struct](https://cdn.rareskills.io/github-images/99042a6cc20f80ec-935a00_96f306254b1046ecb6d59875297ed103_mv2.png)
 
 If she were to withdraw right away, Compound would calculate her balance as $400 times the current baseSupplyIndex, which is 2.5, so she would withdraw $1,000. Compound calls the principal value times the baseSupplyIndex the “present value”.
 
@@ -38,7 +38,7 @@ Readers coming from a traditional finance background may find Compound’s use o
 
 If she were to wait until the baseSupplyIndex increases to 3.0, the principal value would still be $400, but the present value would increase to $1,200 ($400 x 3.0 = 1,200).
 
-![example growth of present value](https://static.wixstatic.com/media/935a00_842fcd2cb6b44ac2a2b37adf8e541804~mv2.png/v1/fill/w_666,h_126,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_842fcd2cb6b44ac2a2b37adf8e541804~mv2.png)
+![example growth of present value](https://cdn.rareskills.io/github-images/020f33da1098357c-935a00_842fcd2cb6b44ac2a2b37adf8e541804_mv2.png)
 
 In [CometCore.sol](https://github.com/compound-finance/comet/blob/main/contracts/CometCore.sol), we see that:
 
@@ -47,7 +47,7 @@ In [CometCore.sol](https://github.com/compound-finance/comet/blob/main/contracts
 2.  the “present value” is computed by **multiplying** by the "principal value" by the `baseSupplyIndex`.
 
 
-![principal and present value functions](https://static.wixstatic.com/media/935a00_fdd438e4c4e348b4ae777e95e2d21cb5~mv2.png/v1/fill/w_666,h_298,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_fdd438e4c4e348b4ae777e95e2d21cb5~mv2.png)
+![principal and present value functions](https://cdn.rareskills.io/github-images/c108bc0e1298382c-935a00_fdd438e4c4e348b4ae777e95e2d21cb5_mv2.png)
 
 So to summarize the important terms:
 
@@ -65,7 +65,7 @@ The present value is the principal value times the **_current value_** of the b
 
 Let’s revisit the struct we screenshotted above:
 
-![user basic struct again](https://static.wixstatic.com/media/935a00_96f306254b1046ecb6d59875297ed103~mv2.png/v1/fill/w_666,h_355,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_96f306254b1046ecb6d59875297ed103~mv2.png)
+![user basic struct again](https://cdn.rareskills.io/github-images/99042a6cc20f80ec-935a00_96f306254b1046ecb6d59875297ed103_mv2.png)
 
 The variable `baseTrackingAccrued` is used by CometRewards to determine how much COMP to award the account for participation in the protocol. The variable `baseTrackingIndex` is related to that but currently unused. The variable `assetsIn` is only used for borrowers as an indicator for whether certain collateral assets are used. The variable `_reserved` is unused.
 
@@ -79,11 +79,11 @@ First it will read the updated baseSupplyIndex without updating it, as this is a
 
 Interest accrued is a function of time and utilization, so as long as the utilization is not zero, each time balanceOf is queried, it will return a higher value.
 
-![balanceOf function](https://static.wixstatic.com/media/935a00_2d5fbe8ad25645c0a035a97f0659b975~mv2.png/v1/fill/w_666,h_218,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_2d5fbe8ad25645c0a035a97f0659b975~mv2.png)
+![balanceOf function](https://cdn.rareskills.io/github-images/43b47a152375f2e6-935a00_2d5fbe8ad25645c0a035a97f0659b975_mv2.png)
 
 The following screenshot shows the relationship between the lender's balance on the Compound V3 dapp and the `balanceOf` return value from Etherscan imposed on it for that same address. Both values highlighted in an <span style="color:Orange">orange box</span>.
 
-![balanceOf for lender](https://static.wixstatic.com/media/935a00_fe5eab0e562741f58f04d83ff3c1de91~mv2.png/v1/fill/w_666,h_378,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_fe5eab0e562741f58f04d83ff3c1de91~mv2.png)
+![balanceOf for lender](https://cdn.rareskills.io/github-images/fd0143ceebd619f1-935a00_fe5eab0e562741f58f04d83ff3c1de91_mv2.png)
 
 ## Visual Example of baseSupplyIndex
 
@@ -95,7 +95,7 @@ In the graphic below, Alice deposited $1 when the baseSupplyIndex equaled 1.01,
 
 Bob and Alice both deposited the same amount: $1. But because Bob deposited later, his principal value is lower.
 
-![present and principal value plot](https://static.wixstatic.com/media/935a00_bc873a97db6b4fdb8e7f75a282dcb997~mv2.jpeg/v1/fill/w_666,h_499,al_c,q_80,usm_0.66_1.00_0.01,enc_auto/935a00_bc873a97db6b4fdb8e7f75a282dcb997~mv2.jpeg)
+![present and principal value plot](https://cdn.rareskills.io/github-images/e8b4bb2ef38f5fcc-935a00_bc873a97db6b4fdb8e7f75a282dcb997_mv2.jpeg)
 
 ## supplyBase() and withdrawBase()
 
@@ -107,7 +107,7 @@ The baseSupplyIndex is currently 20, the present value is currently $30, so her
 
 With this example in mind, we show the [supplyBase() function from Comet.sol line 829](https://github.com/compound-finance/comet/blob/main/contracts/Comet.sol#L829) which is called when a lender deposits.
 
-![supplyBase function](https://static.wixstatic.com/media/935a00_2d141d613d2740209b05e04b2fc5f263~mv2.png/v1/fill/w_666,h_454,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_2d141d613d2740209b05e04b2fc5f263~mv2.png)
+![supplyBase function](https://cdn.rareskills.io/github-images/c5bb26bce22fe697-935a00_2d141d613d2740209b05e04b2fc5f263_mv2.png)
 
 When Alice deposits, we read her principal value (<span style="color:Orange">orange box</span>), convert it to present value (<span style="color:Green">green box</span>), and add the amount just deposited to it (<span style="color:#008aff">blue box</span>). This is converted from a present value to a principal value stored in `dstPrincipalNew` (<span style="color:#c1c146">yellow box</span>) which we store to be the new principal value for that user (<span style="color:Red">red box</span>)
 

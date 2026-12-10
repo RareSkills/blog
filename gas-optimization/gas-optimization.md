@@ -3,7 +3,7 @@ description: "80+ ways to cut gas costs in Solidity, from avoiding zero-to-one s
 ---
 # Solidity Gas Optimization: 80+ Tips and Tricks
 
-![solidity gas optimization](https://static.wixstatic.com/media/935a00_9ee145bfe1c9479e9759233b022afca3~mv2.jpg/v1/fill/w_740,h_740,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_9ee145bfe1c9479e9759233b022afca3~mv2.jpg)
+![solidity gas optimization](https://cdn.rareskills.io/github-images/133416bf9f20a5ba-935a00_9ee145bfe1c9479e9759233b022afca3_mv2.jpg)
 
 ---
 

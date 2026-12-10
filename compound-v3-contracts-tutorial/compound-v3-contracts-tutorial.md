@@ -33,11 +33,11 @@ The following video shows the actions for lending USDC on the Polygon network ([
 
 People who participate in the protocol are awarded COMP token rewards. The account above has accrued 0.0004 COMP rewards so far as indicated by the <span style="color:Pink">pink arrow</span>. The rewards have not been claimed yet. Additionally, it has accrued over 6 cents in interest so far (4,602.0649 - 4,602.00 = 0.0649).
 
-![An image of Lending USDC dashboard](https://static.wixstatic.com/media/935a00_5066cbdd8a0a4a7b820794af8655bf22~mv2.png/v1/fill/w_666,h_397,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_5066cbdd8a0a4a7b820794af8655bf22~mv2.png)
+![An image of Lending USDC dashboard](https://cdn.rareskills.io/github-images/a4f042f94cd353c6-935a00_5066cbdd8a0a4a7b820794af8655bf22_mv2.png)
 
 The mismatch between the prices in the <span style="color:Green">green box</span> and the <span style="color:#c1c146">yellow box</span> is because USDC is not always exactly $1.00. The chart below shows Chainlink's recent [oracle prices of USDC / USD on Polygon](https://data.chain.link/polygon/mainnet/stablecoins/usdc-usd) and the reader can see it is not always exactly one dollar.
 
-![An image of USDC/USD charts](https://static.wixstatic.com/media/935a00_f3c07aeb24b642059d33b2b868af9504~mv2.png/v1/fill/w_666,h_293,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_f3c07aeb24b642059d33b2b868af9504~mv2.png)
+![An image of USDC/USD charts](https://cdn.rareskills.io/github-images/1144e517ab0efc55-935a00_f3c07aeb24b642059d33b2b868af9504_mv2.png)
 
 ### Borrowing USDC
 
@@ -47,13 +47,13 @@ The following video shows the procedure for borrowing. This time the account sup
 
 Checking the browser wallet, the account now has 100 Base USDC in it. USDCbC is USDC bridged to Base.
 
-![An image of the browser wallet](https://static.wixstatic.com/media/935a00_99c5ffa38b6d40a2b3cf451f1466b732~mv2.png/v1/fill/w_315,h_425,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_99c5ffa38b6d40a2b3cf451f1466b732~mv2.png)
+![An image of the browser wallet](https://cdn.rareskills.io/github-images/d90292d2c79eec6a-935a00_99c5ffa38b6d40a2b3cf451f1466b732_mv2.png)
 
 The following video shows the user paying back the USDC (before interest significantly accumulated) and withdrawing the ETH collateral.
 
 ## Understanding net borrow and net lending rates
 
-![An image of net borrow and net lending rates](https://static.wixstatic.com/media/935a00_83b3da78c73f42fb92d565a6a8779e5e~mv2.png/v1/fill/w_666,h_395,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_83b3da78c73f42fb92d565a6a8779e5e~mv2.png)
+![An image of net borrow and net lending rates](https://cdn.rareskills.io/github-images/eae01a467e5d0b04-935a00_83b3da78c73f42fb92d565a6a8779e5e_mv2.png)
 
 In the screenshot above, note that the Net Supply APR (lending interest rate) is higher than the Net Borrow APR (<span style="color:#c1c146">yellow circles</span>). This normally isn’t possible because lenders cannot earn more than what borrowers are paying. Compound is including the value of COMP rewards into the calculation. Specifically, the borrowers currently pay 6.71% interest (<span style="color:Red">top red circle</span>) but earn 2.58% interest in COMP (<span style="color:#008aff">top blue circle</span>). 6.71 - 2.58 = 4.13%, which is the Net Borrow APR.
 
@@ -67,7 +67,7 @@ COMP rewards rates change subject to governance votes.
 
 Compound V3 has 4,304 lines of Solidity code, not counting comments or blank spaces.
 
-![An image for Navigating the codebase](https://static.wixstatic.com/media/935a00_41ec54f529c340b486d30fed38fff067~mv2.png/v1/fill/w_315,h_159,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_41ec54f529c340b486d30fed38fff067~mv2.png)
+![An image for Navigating the codebase](https://cdn.rareskills.io/github-images/b0540e3e4891a103-935a00_41ec54f529c340b486d30fed38fff067_mv2.png)
 
 ## Compound V3 architecture from 10,000 feet
 
@@ -77,11 +77,11 @@ Below we have screenshotted the [GitHub repo of Compound V3](https://github.com/
 -   All the files highlighted in <span style="color:#008aff">blue</span> form the smart contract that deploys new Comet instances during an upgrade. Again, the inheritance relationship between them will be shown later.
 -   The <span style="color:Pink">pink</span> highlighted file is the contract that distributes rewards
 
-![An image of GitHub repo Compound V3](https://static.wixstatic.com/media/935a00_496ce460835a4cffb299bb4b4b0ee060~mv2.jpg/v1/fill/w_666,h_364,al_c,q_80,usm_0.66_1.00_0.01,enc_auto/935a00_496ce460835a4cffb299bb4b4b0ee060~mv2.jpg)
+![An image of GitHub repo Compound V3](https://cdn.rareskills.io/github-images/16a0bfccf8174b25-935a00_496ce460835a4cffb299bb4b4b0ee060_mv2.jpg)
 
 The following diagram summarizes the deployed smart contracts that make up Compound V3. This is only a high level overview, a more detailed one will be given later. Note that the color coding matches the highlights above. Specifically, the primary lending and borrowing contract (Comet) is <span style="color:Green">green</span>, the contracts related to deploying new Comet instances are blue, and the reward contract is <span style="color:Pink">pink</span>.
 
-![An image of a high level overview Compound V3](https://static.wixstatic.com/media/935a00_5e3774507c414cdcb03d6e7a01c6ac60~mv2.jpeg/v1/fill/w_666,h_499,al_c,q_80,usm_0.66_1.00_0.01,enc_auto/935a00_5e3774507c414cdcb03d6e7a01c6ac60~mv2.jpeg)
+![An image of a high level overview Compound V3](https://cdn.rareskills.io/github-images/4abc030892881e4a-935a00_5e3774507c414cdcb03d6e7a01c6ac60_mv2.jpeg)
 
 Most users will interact with Compound V3 through the comet proxy (not shown in GitHub) or with the <span style="color:Pink">rewards</span> contract to earn COMP for participating as a lender or borrower. All of the user-facing logic is in the <span style="color:Green">comet</span> contract where the comet proxy delegates its functionality to.
 
@@ -104,13 +104,13 @@ We will examine the lifecycle of a parameter change later.
 
 Comet’s ancestors are shown in the diagram below. We will give a high-level overview of each of the ancestor contracts in this section.
 
-![An image of Comet Inheritance](https://static.wixstatic.com/media/935a00_e9a7d9296860483389f5685d36b6af94~mv2.jpg/v1/fill/w_666,h_499,al_c,q_80,usm_0.66_1.00_0.01,enc_auto/935a00_e9a7d9296860483389f5685d36b6af94~mv2.jpg)
+![An image of Comet Inheritance](https://cdn.rareskills.io/github-images/1f6c538fd22af6a3-935a00_e9a7d9296860483389f5685d36b6af94_mv2.jpg)
 
 ### CometMath.sol (top left <span style="color:Gray">gray ellipse</span>)
 
 Comet math simply contains a bunch of functions for casting unsigned integers to unsigned integers of lower bit value and reverting if it would cause an overflow. For example, if we cast from [uint256](https://rareskills.io/post/uint-max-value-solidity) to uint104, but the value of the uint256 is larger than what can be stored in uint104, it will revert. You’ll see functions like `safe64` scattered throughout the codebase. Hopefully these are easy enough to understand without further explanation. The file is small, so we show it in its entirety here:
 
-![An image of CometMath.sol](https://static.wixstatic.com/media/935a00_77dd92cf4e554066a6eff8dc2fab727d~mv2.png/v1/fill/w_315,h_675,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_77dd92cf4e554066a6eff8dc2fab727d~mv2.png)
+![An image of CometMath.sol](https://cdn.rareskills.io/github-images/6b641fcef07e7d85-935a00_77dd92cf4e554066a6eff8dc2fab727d_mv2.png)
 
 ### CometStorage.sol (<span style="color:Red">red ellipse</span>)
 
@@ -134,7 +134,7 @@ To avoid hitting the 24 KB deployment limit, Comet offloads several extra functi
 
 However, if we call that function via [Foundry](https://rareskills.io/post/foundry-testing-solidity) cast, we can see the contract behaves as if it exists.
 
-![An image showing CometExt as an extension to Comet via delegatecall](https://static.wixstatic.com/media/935a00_fc0907ea4298469791e4860a442f6168~mv2.png/v1/fill/w_666,h_57,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_fc0907ea4298469791e4860a442f6168~mv2.png)
+![An image showing CometExt as an extension to Comet via delegatecall](https://cdn.rareskills.io/github-images/7bb78613d136d366-935a00_fc0907ea4298469791e4860a442f6168_mv2.png)
 
 What happens is that function call hits the fallback function and delegates the call to CometExt, which has a function called `name()` in it.
 
@@ -144,13 +144,13 @@ Remember, _inheritance is just a semantic description — when contracts are dep
 
 A more verbose diagram showing the relationship between Comet and CometExt is shown here
 
-![A verbose diagram showing the relationship between Comet and CometExt](https://static.wixstatic.com/media/935a00_9b051544b12346bcb0e6cb16879e59ef~mv2.jpg/v1/fill/w_666,h_499,al_c,q_80,usm_0.66_1.00_0.01,enc_auto/935a00_9b051544b12346bcb0e6cb16879e59ef~mv2.jpg)
+![A verbose diagram showing the relationship between Comet and CometExt](https://cdn.rareskills.io/github-images/9fb4f155ff253c9f-935a00_9b051544b12346bcb0e6cb16879e59ef_mv2.jpg)
 
 ## Rewards Issuance
 
 There is only one contract for handling non-interest reward issuance show in the <span style="color:Pink">pink box</span>.
 
-![An image for Rewards Issuance](https://static.wixstatic.com/media/935a00_e97351b8eb65489781fee25ecb182341~mv2.png/v1/fill/w_666,h_329,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_e97351b8eb65489781fee25ecb182341~mv2.png)
+![An image for Rewards Issuance](https://cdn.rareskills.io/github-images/e93be8e19d7103d5-935a00_e97351b8eb65489781fee25ecb182341_mv2.png)
 
 Lenders and borrowers are rewarded with COMP tokens for their participation in the ecosystem. The Comet contract keeps track of participation, but it does not handle reward issuance. The Reward contract reads the state of Comet and issues COMP tokens. The rate at which rewards are issued are parameters inside the Reward contract that are set by governance.
 
@@ -170,7 +170,7 @@ Interest rates are not the only parameters that can change -- other notable ones
 
 The GIF below shows how the Configuration smart contract is structured and how governance deploys new Comet instances with updated parameters.
 
-![An image of Configuration smart contract structure](https://static.wixstatic.com/media/935a00_699ec73b9eb147898b1f6a45c7483232~mv2.gif)
+![An image of Configuration smart contract structure](https://cdn.rareskills.io/github-images/ea68888d2139f882-935a00_699ec73b9eb147898b1f6a45c7483232_mv2.gif)
 
 ## CometConfiguration.sol and ConfiguratorStorage.sol
 
@@ -182,7 +182,7 @@ If you’ve read our article on How DeFi Interest Rates Work and DeFi Collateral
 
 Below we show a snapshot of the code for [CometConfiguration](https://github.com/compound-finance/comet/blob/main/contracts/CometConfiguration.sol) and [ConfiguratorStorage](https://github.com/compound-finance/comet/blob/main/contracts/ConfiguratorStorage.sol).
 
-![A snapshot of the code for CometConfiguration and ConfiguratorStorage](https://static.wixstatic.com/media/935a00_f46e1a66450e4277893c4b9e38a6d5ae~mv2.jpeg/v1/fill/w_666,h_369,al_c,q_80,usm_0.66_1.00_0.01,enc_auto/935a00_f46e1a66450e4277893c4b9e38a6d5ae~mv2.jpeg)
+![A snapshot of the code for CometConfiguration and ConfiguratorStorage](https://cdn.rareskills.io/github-images/0da14edaeb4b465e-935a00_f46e1a66450e4277893c4b9e38a6d5ae_mv2.jpeg)
 
 This is a much more preferable way to deploying new Comet instances than supplying an extremely large struct in the calldata.
 
@@ -192,31 +192,31 @@ When a new Comet instance is deployed with an update, we only need to update a p
 
 The Configurator.sol contract inherits ConfigurationStorage and provides governance-only setter functions. The [Configurator.sol file](https://github.com/compound-finance/comet/blob/main/contracts/Configurator.sol) is quite large, so we don’t show the whole thing. However, just by looking at the events defined in it, we can get a good idea of what the contract does — update individual fields in the struct that parameterize the deployment of a new Comet instance.
 
-![An image of Configurator.sol showing what the contract does](https://static.wixstatic.com/media/935a00_59f421ba5e414bfcb641cb2f43c1e028~mv2.png/v1/fill/w_666,h_576,al_c,q_90,usm_0.66_1.00_0.01,enc_auto/935a00_59f421ba5e414bfcb641cb2f43c1e028~mv2.png)
+![An image of Configurator.sol showing what the contract does](https://cdn.rareskills.io/github-images/ef40e0c392ad16c5-935a00_59f421ba5e414bfcb641cb2f43c1e028_mv2.png)
 
 Configurator.sol also holds the `deploy()` function to deploy new Comet instances.
 
-![An image of Configurator.sol showing deploy()](https://static.wixstatic.com/media/935a00_72fea30104b94d57a6733bea379ce4c8~mv2.png/v1/fill/w_666,h_198,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_72fea30104b94d57a6733bea379ce4c8~mv2.png)
+![An image of Configurator.sol showing deploy()](https://cdn.rareskills.io/github-images/3ef07f575de4d9f6-935a00_72fea30104b94d57a6733bea379ce4c8_mv2.png)
 
 `CometFactory` in the code above is defined in [CometFactory.sol](https://github.com/compound-finance/comet/blob/main/contracts/CometFactory.sol) and is quite small, so we show the file in its entirety. The function "clone" is a bit misleading because it does not create [proxy clones](https://rareskills.io/post/eip-1167-minimal-proxy-standard-with-initialization-clone-pattern) -- it creates a new instance.
 
-![An image showing clone function](https://static.wixstatic.com/media/935a00_dd23c1f2937341c9a09d224172c84562~mv2.png/v1/fill/w_666,h_290,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_dd23c1f2937341c9a09d224172c84562~mv2.png)
+![An image showing clone function](https://cdn.rareskills.io/github-images/35aef603a99fb041-935a00_dd23c1f2937341c9a09d224172c84562_mv2.png)
 
 We refer to the same animation from earlier to tie all of our previous discussion together.
 
-![A GIF tying all previous discussion together](https://static.wixstatic.com/media/935a00_699ec73b9eb147898b1f6a45c7483232~mv2.gif)
+![A GIF tying all previous discussion together](https://cdn.rareskills.io/github-images/ea68888d2139f882-935a00_699ec73b9eb147898b1f6a45c7483232_mv2.gif)
 
 ## Real Example of a Parameter Change
 
 Let’s use governance [Proposal 162](https://compound.finance/governance/proposals/162) as an example. We see it called some setter functions on the Configurator to update the parameters, then deployed a new Comet instance in the final step (step 8).
 
-![An image of Real Example of a Parameter Change](https://static.wixstatic.com/media/935a00_576994ce44684fcdabc27cf08ab29c09~mv2.png/v1/fill/w_666,h_424,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_576994ce44684fcdabc27cf08ab29c09~mv2.png)
+![An image of Real Example of a Parameter Change](https://cdn.rareskills.io/github-images/dbcf6099745c6757-935a00_576994ce44684fcdabc27cf08ab29c09_mv2.png)
 
 ## All Together
 
 Below we show the relationship between all the files and how they interact with each other. The interface files are ignored.
 
-![An image showing the relationship between all the files and how they interact with each other](https://static.wixstatic.com/media/935a00_d493488bd1db42a29111edf14f7fbcf6~mv2.jpg/v1/fill/w_666,h_206,al_c,q_80,usm_0.66_1.00_0.01,enc_auto/935a00_d493488bd1db42a29111edf14f7fbcf6~mv2.jpg)
+![An image showing the relationship between all the files and how they interact with each other](https://cdn.rareskills.io/github-images/b3c1cc7a864c8a8c-935a00_d493488bd1db42a29111edf14f7fbcf6_mv2.jpg)
 
 ## Learn more with RareSkills
 

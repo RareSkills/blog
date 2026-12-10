@@ -20,13 +20,13 @@ This article was written by Rati Montreewat ([LinkedIn](https://www.linkedin.com
 
 Ethereum charges for each byte of calldata, `Gtxdatazero` for a zero byte, and `Gtxdatanonzero` for a non-zero byte, which are 4 gas and 16 gas respectively, as shown by the yellowpaper:
 
-![ethereum yellowpaper calldata gas cost](https://static.wixstatic.com/media/935a00_10850ce3d9db4fe1b89e64e2a5dd28b6~mv2.png/v1/fill/w_740,h_636,al_c,q_90,usm_0.66_1.00_0.01,enc_auto/935a00_10850ce3d9db4fe1b89e64e2a5dd28b6~mv2.png)
+![ethereum yellowpaper calldata gas cost](https://cdn.rareskills.io/github-images/46d885bcbf24e383-935a00_10850ce3d9db4fe1b89e64e2a5dd28b6_mv2.png)
 
 Layer 2s post calldata to the layer 1, so they must pay the layer 1 calldata cost. Furthermore, the layer 2 imposes an added “security fee.”
 
 Mathematically, the total layer2 transaction’s gas is defined as :
 
-![l2 gas cost formula](https://static.wixstatic.com/media/935a00_33916a09e9264f058c27264837d87ff1~mv2.png/v1/fill/w_740,h_49,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_33916a09e9264f058c27264837d87ff1~mv2.png)
+![l2 gas cost formula](https://cdn.rareskills.io/github-images/83a3e89f83a9e7b0-935a00_33916a09e9264f058c27264837d87ff1_mv2.png)
 
 The L1 gas can often be from 90% to 99% of the total gas cost (L1 + L2 gas). It is noted that these figures heavily depend on the network `congestion` on L1.
 
@@ -42,7 +42,7 @@ Here is how different L2s’ transaction gas is calculated:
 
 The following is the formula that Arbitrum uses to calculate the gas cost of a transaction:
 
-![arbitrum gas cost formula](https://static.wixstatic.com/media/935a00_dc9fb208e33f487db5f62f5b2a512d3a~mv2.png/v1/fill/w_740,h_555,al_c,q_90,usm_0.66_1.00_0.01,enc_auto/935a00_dc9fb208e33f487db5f62f5b2a512d3a~mv2.png)
+![arbitrum gas cost formula](https://cdn.rareskills.io/github-images/daeb0e9e1d29bd95-935a00_dc9fb208e33f487db5f62f5b2a512d3a_mv2.png)
 
 The `ExecutionFee` is calculated similar to how transactions are computed on an EVM chain, except that it is subject to a `PriceFloor`.
 
@@ -52,7 +52,7 @@ Arbitrum attempts to compress the calldata using the [Brotli algorithm](https://
 
 Optimism has a slightly different model for charging for calldata:
 
-![optimism gas cost formula](https://static.wixstatic.com/media/935a00_9ffd3b6a87b04871be7ab4c021396da4~mv2.png/v1/fill/w_740,h_555,al_c,q_90,usm_0.66_1.00_0.01,enc_auto/935a00_9ffd3b6a87b04871be7ab4c021396da4~mv2.png)
+![optimism gas cost formula](https://cdn.rareskills.io/github-images/eeab1bee51def4ea-935a00_9ffd3b6a87b04871be7ab4c021396da4_mv2.png)
 
 You can think of the blue underlined terms as what Ethereum charges and the red underlined terms as Optimism’s profit margin.
 
@@ -211,7 +211,7 @@ For example, if we choose to reduce the calldata by sending the time period as a
 
 Let look at the implementation by **Solid Grinder** again [here](https://github.com/Ratimon/solid-grinder/blob/main/contracts/examples/uniswapv2/decoder/UniswapV2Router02_Decoder.g.sol). This contract is a good starting point:
 
-![data serialization function from the solid grinder tool](https://static.wixstatic.com/media/935a00_f05871e23b4942af88b297dfa96cb22f~mv2.png/v1/fill/w_740,h_266,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_f05871e23b4942af88b297dfa96cb22f~mv2.png)
+![data serialization function from the solid grinder tool](https://cdn.rareskills.io/github-images/adea7352e4261bb4-935a00_f05871e23b4942af88b297dfa96cb22f_mv2.png)
 
 This decoder function is application-specific to **Uniswapv2** and it is generated with **Solid Grinder** 's CLI by looking at original unoptimized function. In this case, it is **UniswapV2Router02**. Basically, you can experiment and follow the detailed steps here at [Quick Start](https://github.com/Ratimon/solid-grinder/tree/main#quickstart).
 

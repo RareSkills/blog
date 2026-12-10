@@ -51,7 +51,7 @@ contract ContractB {
 
 The `revert()` error will be triggered no data will be returned, as shown in the screenshot below:
 
-![revert with no error string return data in hexadecimal format: 0x](https://static.wixstatic.com/media/706568_56c8fed0267e4f0caa75b2f6a3b1a127~mv2.png/v1/fill/w_666,h_400,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/706568_56c8fed0267e4f0caa75b2f6a3b1a127~mv2.png)
+![revert with no error string return data in hexadecimal format: 0x](https://cdn.rareskills.io/github-images/a8a9b1fce6a33371-706568_56c8fed0267e4f0caa75b2f6a3b1a127_mv2.png)
 
 In the image above, we can see that the return data from the error is `0x` which is just a hexadecimal notation without accompanying data.
 
@@ -89,7 +89,7 @@ contract ContractA {
 
 If we deploy both contracts and execute `ContractA` with the contract address of `ContractB` we should get the result below:
 
-![revert with a string argument returns the ABI encoding of the Error function Error(string) ](https://static.wixstatic.com/media/706568_84eb12d0f8f14f229a5a77b3c56660b1~mv2.png/v1/fill/w_666,h_357,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/706568_84eb12d0f8f14f229a5a77b3c56660b1~mv2.png)
+![revert with a string argument returns the ABI encoding of the Error function Error(string) ](https://cdn.rareskills.io/github-images/9e77b2665d7c0da2-706568_84eb12d0f8f14f229a5a77b3c56660b1_mv2.png)
 
 When `revert` is triggered with a string argument, it returns the ABI encoding of the Error function `Error(string)` to the caller.
 
@@ -97,7 +97,7 @@ The returned data for our revert will be the [ABI encoding of the function call]
 
 In this case, it will have the [function selector](https://rareskills.io/post/function-selector) of the `Error(string)` function, the offset of the string, the length, and the content of the string encoded in hexadecimal.
 
-![ABI encoding of Error("Unauthorized")](https://static.wixstatic.com/media/706568_1aa0feb1af324c4c83508ae2e77e210e~mv2.png/v1/fill/w_666,h_86,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/706568_1aa0feb1af324c4c83508ae2e77e210e~mv2.png)
+![ABI encoding of Error("Unauthorized")](https://cdn.rareskills.io/github-images/b7b3f4e3aad55f67-706568_1aa0feb1af324c4c83508ae2e77e210e_mv2.png)
 
 Let’s explain the output further:
 
@@ -159,7 +159,7 @@ contract ContractB {
 
 The custom revert (without arguments) will return only the function selector (the first four bytes of `keccak256("Unauthorized()"))` of the Unauthorized error to the caller, which is `0x82b42900`.
 
-![Custom revert without arguments return the function selector, 0x82b42900](https://static.wixstatic.com/media/706568_7731b0a5394e44b5a88aed633df3117e~mv2.png/v1/fill/w_666,h_406,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/706568_7731b0a5394e44b5a88aed633df3117e~mv2.png)
+![Custom revert without arguments return the function selector, 0x82b42900](https://cdn.rareskills.io/github-images/dcd4b6884fe79831-706568_7731b0a5394e44b5a88aed633df3117e_mv2.png)
 
 ### Custom revert with arguments
 
@@ -183,7 +183,7 @@ contract ContractA {
 
 The calling contract will remain the same and the result of the error will look like this:
 
-![Custom revert with arguments return value](https://static.wixstatic.com/media/706568_6cefb1c2997b4e57979fc08182724994~mv2.png/v1/fill/w_666,h_374,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/706568_6cefb1c2997b4e57979fc08182724994~mv2.png)
+![Custom revert with arguments return value](https://cdn.rareskills.io/github-images/58843a21ba969b18-706568_6cefb1c2997b4e57979fc08182724994_mv2.png)
 
 It simply contains the ABI encoding of the custom error `Unauthorized(address)`. The encoding includes the function selector and the address argument. Since the address is a static type, its encoding is straightforward.
 
@@ -212,7 +212,7 @@ require(msg.sender == owner);
 
 When `require(false)` is called without an error message, it reverts the transaction with no data, similar to `revert()`. The resulting output is an empty data payload (`0x`).
 
-![require statement without error message revert return value](https://static.wixstatic.com/media/706568_ec1dbf70e9d143ca8583efc3299b8278~mv2.png/v1/fill/w_666,h_364,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/706568_ec1dbf70e9d143ca8583efc3299b8278~mv2.png)
+![require statement without error message revert return value](https://cdn.rareskills.io/github-images/ad27bfba2f6d39b3-706568_ec1dbf70e9d143ca8583efc3299b8278_mv2.png)
 
 Similar to `revert` with a string, when `require` with a string like `require(false, "Unauthorized")` is triggered, it returns the ABI encoding of the error function `Error(string)`.
 
@@ -250,13 +250,13 @@ module.exports = {
 
 If you use [Remix](https://remix.ethereum.org/), you’ll need to enable the configuration file in Advance Compiler Configurations settings, as shown in the screenshot below:
 
-![how to enabe via-ir in remix](https://static.wixstatic.com/media/706568_e83b2eccc0cd40fc80e58a3b8efa2f48~mv2.png/v1/fill/w_666,h_891,al_c,q_90,usm_0.66_1.00_0.01,enc_auto/706568_e83b2eccc0cd40fc80e58a3b8efa2f48~mv2.png)
+![how to enabe via-ir in remix](https://cdn.rareskills.io/github-images/97a63f502e215935-706568_e83b2eccc0cd40fc80e58a3b8efa2f48_mv2.png)
 
 Create an empty `compiler_config.json` file in the root directory. And add the path in the configuration as shown in the above image.
 
 Once the “Use configuration file” option is enabled, update the configuration file to include `"viaIR":true` in the settings as shown below. You might get some lint errors but your code will compile successfully.
 
-![setting the "viaIR":true in the configuration json file](https://static.wixstatic.com/media/706568_961a1e1ad2254a6a9b8b833b40353290~mv2.png/v1/fill/w_666,h_359,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/706568_961a1e1ad2254a6a9b8b833b40353290~mv2.png)
+![setting the "viaIR":true in the configuration json file](https://cdn.rareskills.io/github-images/c847ea1314f435f5-706568_961a1e1ad2254a6a9b8b833b40353290_mv2.png)
 
 Once that is done, you can write your custom error with `require` like this:
 
@@ -303,7 +303,7 @@ contract ContractA {
 
 When we deploy and execute the contract, we’ll get the assert error as shown below:
 
-![assert error return value](https://static.wixstatic.com/media/706568_92337ecd3f6b457f98a17def31a55d64~mv2.png/v1/fill/w_666,h_361,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/706568_92337ecd3f6b457f98a17def31a55d64~mv2.png)
+![assert error return value](https://cdn.rareskills.io/github-images/f3088be2613c5e44-706568_92337ecd3f6b457f98a17def31a55d64_mv2.png)
 
 The `err` will hold the following data:
 
@@ -351,7 +351,7 @@ contract ContractA {
 
 If we try to access the 10th item —which of course, does not exist, we’ll get the array-out-of-bound error:
 
-![Illegal array access operation error, out-of-bound error: 0x32](https://static.wixstatic.com/media/706568_b2d188e1f9534231a000f01f3a89e78d~mv2.png/v1/fill/w_666,h_391,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/706568_b2d188e1f9534231a000f01f3a89e78d~mv2.png)
+![Illegal array access operation error, out-of-bound error: 0x32](https://cdn.rareskills.io/github-images/ff40374d7b445bdd-706568_b2d188e1f9534231a000f01f3a89e78d_mv2.png)
 
 The `err` will hold:
 
@@ -402,13 +402,13 @@ contract ContractA {
 
 The result will be the same function selector, and the error code for division by zero which is `0x12`.
 
-![illegal division by zero error: 0x12](https://static.wixstatic.com/media/706568_8df764b9895948468411f27c7ff2aa37~mv2.png/v1/fill/w_666,h_393,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/706568_8df764b9895948468411f27c7ff2aa37~mv2.png)
+![illegal division by zero error: 0x12](https://cdn.rareskills.io/github-images/2e50043f98eff1d2-706568_8df764b9895948468411f27c7ff2aa37_mv2.png)
 
 ## 8. What does division by zero at the Solidity level vs. at the assembly level return?
 
 Division by zero at the Solidity level triggers a revert with an error code of 18 (0x12). However, division by zero at the assembly level doesn’t revert, instead it returns 0. That’s because the compiler inserts checks at the Solidity level, which is not done at the assembly level.
 
-![Division by zero error return value in solidity (18) vs assembly (0)](https://static.wixstatic.com/media/706568_6a4ec6691295405da74b257c2da785ff~mv2.png/v1/fill/w_666,h_372,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/706568_6a4ec6691295405da74b257c2da785ff~mv2.png)
+![Division by zero error return value in solidity (18) vs assembly (0)](https://cdn.rareskills.io/github-images/121779941fe215be-706568_6a4ec6691295405da74b257c2da785ff_mv2.png)
 
 If you're performing a division operation at the assembly level, make sure to check the denominator. If it's zero, trigger a revert to roll back the transaction.
 
@@ -432,7 +432,7 @@ But this error won’t be handled like a regular division by zero from solidity 
 
 If you use OpenZeppelin, you can leverage the OZ [custom Panic utility](https://github.com/OpenZeppelin/openzeppelin-contracts/blob/master/contracts/utils/Panic.sol) to trigger a Panic with your custom error code like so:
 
-![how to use OZ's custom Panic Library with error code 0x12 (18 in decimals)](https://static.wixstatic.com/media/706568_26d3329115de4742890e9713ad9b3dea~mv2.png/v1/fill/w_666,h_283,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/706568_26d3329115de4742890e9713ad9b3dea~mv2.png)
+![how to use OZ's custom Panic Library with error code 0x12 (18 in decimals)](https://cdn.rareskills.io/github-images/09019d428c1c65dc-706568_26d3329115de4742890e9713ad9b3dea_mv2.png)
 
 With this, you can simulate the normal behavior of `assert` at the Solidity level.
 
@@ -440,7 +440,7 @@ With this, you can simulate the normal behavior of `assert` at the Solidity leve
 
 According to the [Solidity docs, the following error codes](https://docs.soliditylang.org/en/latest/control-structures.html#panic-via-assert-and-error-via-require) refer to the different kinds of panics that can happen as the screenshot below shows:
 
-![List of error codes referring to the different kinds of panics in Solidity](https://static.wixstatic.com/media/706568_38d7fd76409a4abf9a30f2f92ce930c8~mv2.png/v1/fill/w_666,h_280,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/706568_38d7fd76409a4abf9a30f2f92ce930c8~mv2.png)
+![List of error codes referring to the different kinds of panics in Solidity](https://cdn.rareskills.io/github-images/1a4a38607fc74673-706568_38d7fd76409a4abf9a30f2f92ce930c8_mv2.png)
 
 ## 9. What gets returned during an out-of-gas?
 
@@ -578,7 +578,7 @@ contract ContractA {
 
 The result will be the encoded data in hexadecimal:
 
-![Revert with reason string (rever(reason)) remix output](https://static.wixstatic.com/media/706568_ec719f3e3ee94bbfb600ddafa874b466~mv2.png/v1/fill/w_666,h_366,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/706568_ec719f3e3ee94bbfb600ddafa874b466~mv2.png)
+![Revert with reason string (rever(reason)) remix output](https://cdn.rareskills.io/github-images/a45011c414efbcb5-706568_ec719f3e3ee94bbfb600ddafa874b466_mv2.png)
 
 Which is the same as what we got when we used the Solidity `revert(string)`
 
@@ -623,7 +623,7 @@ contract ContractA {
 
 We should see the selector as the returned value when we run it as shown below:
 
-![revert with custom error remix output](https://static.wixstatic.com/media/706568_2621998f8bdb453caa4be031372fc0dd~mv2.png/v1/fill/w_666,h_587,al_c,q_90,usm_0.66_1.00_0.01,enc_auto/706568_2621998f8bdb453caa4be031372fc0dd~mv2.png)
+![revert with custom error remix output](https://cdn.rareskills.io/github-images/634fbfae9639ae03-706568_2621998f8bdb453caa4be031372fc0dd_mv2.png)
 
 ### Summary of all the ways a Solidity contract can revert
 
@@ -768,7 +768,7 @@ Notice there is no catch block for custom errors like `catch CustomError {}`. In
 
 There is an [open issue](https://github.com/ethereum/solidity/issues/11278) about this as well with a lot of suggestions on how you can hack it by adding `if` statements in the final catch block to match the selector. The `try/catch` [release blog](https://soliditylang.org/blog/2020/01/29/solidity-0.6-try-catch/) mentioned that there is a plan to improve the try/catch statement to handle custom errors properly in the future.
 
-![Catch future plans by solidity](https://static.wixstatic.com/media/706568_05bd109324b6499fb792ed026590bbbc~mv2.png/v1/fill/w_666,h_245,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/706568_05bd109324b6499fb792ed026590bbbc~mv2.png)
+![Catch future plans by solidity](https://cdn.rareskills.io/github-images/7ad5b10f9dded4f1-706568_05bd109324b6499fb792ed026590bbbc_mv2.png)
 
 In our case, we checked if the low-level error data corresponds to a specific custom error signature we are trying to catch.
 
@@ -785,19 +785,19 @@ Since the `try / catch` syntax only catches errors from external contracts:
 
 For example, none of the reverts in this image will be caught ([run via remix](https://remix.ethereum.org/#activate=solidity,fileManager&gist=a46e9078e8373bec1cbe5a800b9a1a53&call=fileManager//open//a46e9078e8373bec1cbe5a800b9a1a53/uncatchableTryCatch.sol&lang=en&optimize=false&runs=200&evmVersion=null&version=soljson-v0.8.26+commit.8a97fa7a.js)):
 
-![Example of errors that try or catch block will not catch in the calling contract](https://static.wixstatic.com/media/706568_c7af2470171144db81057aed9ede3035~mv2.png/v1/fill/w_666,h_608,al_c,q_90,usm_0.66_1.00_0.01,enc_auto/706568_c7af2470171144db81057aed9ede3035~mv2.png)
+![Example of errors that try or catch block will not catch in the calling contract](https://cdn.rareskills.io/github-images/011eef35ffed1a80-706568_c7af2470171144db81057aed9ede3035_mv2.png)
 
 ### 2) If the contract doesn’t have the right kind of “catch”
 
 For example, If the contract reverts with panic but only has an error catch block and no general catch block, as shown in the screenshot below ([run via Remix](https://remix.ethereum.org/#activate=solidity,fileManager&gist=d0385aba51a85defb784282f7bd2c55f&call=fileManager//open//gist-d0385aba51a85defb784282f7bd2c55f/theRightKindOfCatch.sol)):
 
-![Example of when the contract has the wrong kind of "catch"](https://static.wixstatic.com/media/706568_4dd358bf51f64eb4ab36e3b70be4c716~mv2.png/v1/fill/w_666,h_668,al_c,q_90,usm_0.66_1.00_0.01,enc_auto/706568_4dd358bf51f64eb4ab36e3b70be4c716~mv2.png)
+![Example of when the contract has the wrong kind of "catch"](https://cdn.rareskills.io/github-images/9779d8e52bce59b0-706568_4dd358bf51f64eb4ab36e3b70be4c716_mv2.png)
 
 ### 3) Revert when an interface expects return data but none is provided
 
 If the interface defining the call to the other contract expects return data and the contract does not return any, or returns it in an unexpected format, the entire transaction will revert and will not be caught, as shown in the example below ([run via Remix](https://remix.ethereum.org/#activate=solidity,fileManager&gist=b14fbe071b4ef64439dc995d72f51032&call=fileManager//open//gist-b14fbe071b4ef64439dc995d72f51032/noReturnValue.sol)):
 
-![Revert when an interface expects return data but none is provided](https://static.wixstatic.com/media/706568_c1b7cc8df2204d5db8a2c92d045c73df~mv2.png/v1/fill/w_666,h_605,al_c,q_90,usm_0.66_1.00_0.01,enc_auto/706568_c1b7cc8df2204d5db8a2c92d045c73df~mv2.png)
+![Revert when an interface expects return data but none is provided](https://cdn.rareskills.io/github-images/4b7d2744a807c725-706568_c1b7cc8df2204d5db8a2c92d045c73df_mv2.png)
 
 ## Issues with the `try/catch` in Solidity
 

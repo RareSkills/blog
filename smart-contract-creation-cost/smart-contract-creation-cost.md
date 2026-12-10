@@ -25,7 +25,7 @@ contract Minimal {
 }
 ```
 
-![smart contract creation gas cost remix screenshot](https://static.wixstatic.com/media/935a00_9cc8fd7efa05455aba159385ec5e3f4e~mv2.webp/v1/fill/w_740,h_421,al_c,q_80,usm_0.66_1.00_0.01,enc_auto/935a00_9cc8fd7efa05455aba159385ec5e3f4e~mv2.webp)
+![smart contract creation gas cost remix screenshot](https://cdn.rareskills.io/github-images/61b7de5300bd1e13-935a00_9cc8fd7efa05455aba159385ec5e3f4e_mv2.webp)
 smart contract creation gas cost
 
 Note that the deployment cost according to remix was 66,862. We will break down this cost in this article.
@@ -147,7 +147,7 @@ INVALID    | not executed
 
 And the total is 42, as expected. These gas costs were obtained by running the remix debugger.
 
-![smart contract deployment gas debugging](https://static.wixstatic.com/media/935a00_dea1e4e39bb84107ac57cfd801f23f5d~mv2.webp/v1/fill/w_740,h_416,al_c,q_80,usm_0.66_1.00_0.01,enc_auto/935a00_dea1e4e39bb84107ac57cfd801f23f5d~mv2.webp)
+![smart contract deployment gas debugging](https://cdn.rareskills.io/github-images/2633b5ad5d7edc13-935a00_dea1e4e39bb84107ac57cfd801f23f5d_mv2.webp)
 smart contract deployment gas debugging
 
 And we are done, we have accounted for each component of the deployment of a smart contract.

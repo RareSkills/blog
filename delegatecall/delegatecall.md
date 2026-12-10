@@ -100,7 +100,7 @@ We must be careful to track if the call succeeded or not, and we'll revisit this
 
 The purpose of the `increment` function is to increment the state variable called `number`. Since the EVM does not have knowledge of state variables but **operates on storage slots**, what the function actually does is to increase the value in the first slot of the storage, known as slot 0. This operation occurs within the storage of the `Called` contract.
 
-![caller contract using the call function to a called contract](https://static.wixstatic.com/media/706568_ac35840fb9c349189d9504a644afcdd3~mv2.png/v1/fill/w_459,h_265,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/706568_ac35840fb9c349189d9504a644afcdd3~mv2.png)
+![caller contract using the call function to a called contract](https://cdn.rareskills.io/github-images/f475249254c774aa-706568_ac35840fb9c349189d9504a644afcdd3_mv2.png)
 
 Having reviewed how to use the `call` method will help us form an idea about how to use `delegatecall`.
 
@@ -144,11 +144,11 @@ This **`delegatecall`** will execute the `increment` function; however, the exec
 
 The diagram below further illustrates how **`delegatecall`** modifies the `Caller`'s storage rather than the `Called`'s.
 
-![caller contract using the call function to a called contract](https://static.wixstatic.com/media/706568_06f0e82e46c444c5815b73065d27410b~mv2.png/v1/fill/w_479,h_277,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/706568_06f0e82e46c444c5815b73065d27410b~mv2.png)
+![caller contract using the call function to a called contract](https://cdn.rareskills.io/github-images/a308fd05704dac6a-706568_06f0e82e46c444c5815b73065d27410b_mv2.png)
 
 The image below illustrates the distinction between executing the increment function using `call` and **`delegatecall`**.
 
-![The distinction between executing the increment function using call and delegatecall.](https://static.wixstatic.com/media/706568_8aa3b0a1317141e2a9975dbbaeef6098~mv2.png/v1/fill/w_456,h_440,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/706568_8aa3b0a1317141e2a9975dbbaeef6098~mv2.png)
+![The distinction between executing the increment function using call and delegatecall.](https://cdn.rareskills.io/github-images/f3eed5398a7db49c-706568_8aa3b0a1317141e2a9975dbbaeef6098_mv2.png)
 
 ## Storage slot collision
 
@@ -188,7 +188,7 @@ The following video illustrates this bug:
 
 Let's illustrate what happened below.
 
-![storage slot of the caller when using delegatecall()](https://static.wixstatic.com/media/706568_474fe99034d7457eb71369385b164221~mv2.png/v1/fill/w_444,h_434,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/706568_474fe99034d7457eb71369385b164221~mv2.png)
+![storage slot of the caller when using delegatecall()](https://cdn.rareskills.io/github-images/4af9c5c720ea6ac2-706568_474fe99034d7457eb71369385b164221_mv2.png)
 
 Therefore, caution must be exercised when using **`delegatecall`**, as it can inadvertently break our contract. In the example above, it is likely not the programmer's intention to alter the `calledAddress` variable through the `callIncrement` function.
 
@@ -234,7 +234,7 @@ After creating the new implementation contract, `NewCalled`, one can simply depl
 
 We have successfully modified the business logic utilized by the Caller contract. **Separating data from execution logic allows us to create upgradable smart contracts in Solidity.**
 
-![delegatecall() allows a contract to separate data and business logic](https://static.wixstatic.com/media/706568_41c80f67f6a2487e8094cbeb661ccd27~mv2.png/v1/fill/w_484,h_339,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/706568_41c80f67f6a2487e8094cbeb661ccd27~mv2.png)
+![delegatecall() allows a contract to separate data and business logic](https://cdn.rareskills.io/github-images/bbeb4d3b946f41bb-706568_41c80f67f6a2487e8094cbeb661ccd27_mv2.png)
 
 In the image above, the contract on the left handles both the data and the logic. On the right, the top contract holds the data, but the mechanism to update the data is held in the logic contract. To update the data, a delegatecall is made to the logic contract.
 
@@ -369,7 +369,7 @@ Surprisingly, the correct answer is 2. WHY?!
 
 If we use **`msg.sender`**, **`msg.value`** and **`address(this)`** within the `Called` contract, all these values will correspond to the `Caller` contract's **`msg.sender`**, **`msg.value`** and **`address(this)`** values. Let's remember of how delegatecall operates: everything occurs within the context of the caller contract. **The implementation contract merely provides the bytecode to be executed, nothing more.**
 
-![delegatecall() lends the bytecode of the called contract to the caller contract](https://static.wixstatic.com/media/706568_348197999164437da8b94ea24390d50d~mv2.png/v1/fill/w_491,h_283,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/706568_348197999164437da8b94ea24390d50d~mv2.png)
+![delegatecall() lends the bytecode of the called contract to the caller contract](https://cdn.rareskills.io/github-images/ce1b6ee339feba45-706568_348197999164437da8b94ea24390d50d_mv2.png)
 
 Let's apply this concept in an example. Let's consider the following code:
 
@@ -399,7 +399,7 @@ In the `Called` contract, I'm utilizing **`msg.sender`**, **`msg.value`** and **
 - **`msg.value`** reflects the value of 1 ether, which was sent in the original transaction.
 - **`address(this)`** is the address of the Caller contract, as one can see on the left side of the figure, rather than the address of the Called contract.
 
-![delegatecall() lends the bytecode of the called contract to the caller contract](https://static.wixstatic.com/media/706568_79fd5b31a80b4416ae779fec7fb28425~mv2.png/v1/fill/w_493,h_285,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/706568_79fd5b31a80b4416ae779fec7fb28425~mv2.png)
+![delegatecall() lends the bytecode of the called contract to the caller contract](https://cdn.rareskills.io/github-images/4360eb5d286e8e3e-706568_79fd5b31a80b4416ae779fec7fb28425_mv2.png)
 
 In Remix, we display log values for msg.sender (0), msg.value (1) and address(this) (2).
 
@@ -409,7 +409,7 @@ The `msg.data` property returns the calldata of the context being executed. When
 
 When we execute a call or a delegatecall, we specify as the argument the input data that will be executed in the implementation contract. So the original calldata differs from the calldata within the sub-context created by **`delegatecall`**, and consequently `msg.data` will differ.
 
-![Image showing that msg.data with delegatecall() is different for the caller and called contracts](https://static.wixstatic.com/media/706568_3c4a8cca1d694925b183c972e00cca28~mv2.png/v1/fill/w_740,h_404,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/706568_3c4a8cca1d694925b183c972e00cca28~mv2.png)
+![Image showing that msg.data with delegatecall() is different for the caller and called contracts](https://cdn.rareskills.io/github-images/21883a8ca80c28b2-706568_3c4a8cca1d694925b183c972e00cca28_mv2.png)
 
 The code below will be used to demonstrate this.
 
@@ -436,7 +436,7 @@ The `delegateMsgData` function, in turn, delegatecalls the `returnMsgData` funct
 
 In the image below, we can observe that the return of `returnMsgData` is its own signature, ABI-encoded.
 
-![image of the return of returnMsgData is its own signature, ABI-encoded.](https://static.wixstatic.com/media/706568_b082c3003d734b67bf7a8118c2ec0a80~mv2.jpg/v1/fill/w_740,h_165,al_c,q_80,usm_0.66_1.00_0.01,enc_auto/706568_b082c3003d734b67bf7a8118c2ec0a80~mv2.jpg)
+![image of the return of returnMsgData is its own signature, ABI-encoded.](https://cdn.rareskills.io/github-images/b5a6dca486575c60-706568_b082c3003d734b67bf7a8118c2ec0a80_mv2.jpg)
 
 The decoded output is the signature of the returnMsgData function, ABI-encoded as bytes.
 
@@ -495,7 +495,7 @@ contract MeasureContractSize {
 
 If the `codesize` function returned the size of the `Caller` contract, the values returned from `getSizes()` by delegate calling `ContractA` and `ContractB` would be the same. That is, they would be the size of `Caller`, which is 1103. However, as we can see in the figure below, the values are different, explicitly indicating that these are the sizes of `CalledA` and `CalledB`.
 
-![Code size output CalledA and CalledB contract](https://static.wixstatic.com/media/706568_7363419278d24f6f9906150d34e7e5f7~mv2.png/v1/fill/w_740,h_185,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/706568_7363419278d24f6f9906150d34e7e5f7~mv2.png)
+![Code size output CalledA and CalledB contract](https://cdn.rareskills.io/github-images/6d629fdf5c364ec3-706568_7363419278d24f6f9906150d34e7e5f7_mv2.png)
 
 ### Delegatecall a delegatecall
 
@@ -511,7 +511,7 @@ It works as follows:
 
 A diagram depicting this flow is presented below.
 
-![three contracts calling one another sequentially using delegatecall() and logsender()](https://static.wixstatic.com/media/706568_94ee7bccaabc4e2eab821defcde4d500~mv2.png/v1/fill/w_444,h_317,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/706568_94ee7bccaabc4e2eab821defcde4d500~mv2.png)
+![three contracts calling one another sequentially using delegatecall() and logsender()](https://cdn.rareskills.io/github-images/d026f8ccf1d7a773-706568_94ee7bccaabc4e2eab821defcde4d500_mv2.png)
 
 Remember, all delegatecall does is borrow the bytecode of the delegatecalled contract. One way to visualize this is that the bytecode is temporarily "absorbed" into the calling contract. When we look at it that way, we see msg.sender is always the original msg.sender as everything is happening inside Caller. See the animation below:
 
@@ -553,7 +553,7 @@ We might be led to think that the **`msg.sender`** in `CalledLast` will be the a
 
 The end result is that both **`msg.sender`** values correspond to the account that initiated the transaction with `Caller.delegateCallToFirst()`. This can be observed in the figure below, where we execute this process in Remix and capture the logs.
 
-![result of msg.sender for both CalledFirst and CalledLas](https://static.wixstatic.com/media/706568_4aaead87a55c4fd6ae399b32e7abf5bc~mv2.png/v1/fill/w_740,h_363,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/706568_4aaead87a55c4fd6ae399b32e7abf5bc~mv2.png)
+![result of msg.sender for both CalledFirst and CalledLas](https://cdn.rareskills.io/github-images/ecf2bb3dae94081a-706568_4aaead87a55c4fd6ae399b32e7abf5bc_mv2.png)
 
 msg.sender is the same in CalledFirst and CalledLast
 
@@ -562,7 +562,7 @@ One source of confusion is some might describe this operation as "`Caller` deleg
 Call from a delegatecall
 Let's introduce a plot twist and modify the CalledFirst contract. Now, CalledFirst will invoke CalledLast using **`call`**, not **`delegatecall`**.
 
-![three contracts calling one another sequentially using delegatecall() and logsender()](https://static.wixstatic.com/media/706568_4378e2e1267f4b459d0ab1416b5af2d7~mv2.png/v1/fill/w_462,h_330,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/706568_4378e2e1267f4b459d0ab1416b5af2d7~mv2.png)
+![three contracts calling one another sequentially using delegatecall() and logsender()](https://cdn.rareskills.io/github-images/c83d110d6a761fa7-706568_4378e2e1267f4b459d0ab1416b5af2d7_mv2.png)
 
 In other words, the CalledFirst contract needs to be updated to the following code:
 
@@ -584,17 +584,17 @@ The question arises: What will be the **`msg.sender`** logged in the `SenderAtCa
 
 <video src="https://video.wixstatic.com/video/706568_e72fbb2695704770bccd46f118b72ba5/1080p/mp4/file.mp4" type="video/mp4" autoplay loop muted controls></video>
 
-![the msg.sender output when a contract is being called by another contract using delegatecall().](https://static.wixstatic.com/media/706568_290a68fb64d547909f8326251868e002~mv2.png/v1/fill/w_511,h_207,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/706568_290a68fb64d547909f8326251868e002~mv2.png)
+![the msg.sender output when a contract is being called by another contract using delegatecall().](https://cdn.rareskills.io/github-images/43eaf47738a89508-706568_290a68fb64d547909f8326251868e002_mv2.png)
 
 When `Caller` calls a function in `CalledFirst` via **`delegatecall`**, that function is executed within the context of `Caller`. Remember, `CalledFirst` merely "lends" its bytecode to be executed by `Caller`. At this point, it's as if we executed **`msg.sender`** in the `Caller` contract, which means that msg.sender is the address that initiated the transaction.
 
-![the msg.sender when comparing to call functions: delegatecall and call](https://static.wixstatic.com/media/706568_41fbd53ba0bd49b18197cf251502cfb9~mv2.png/v1/fill/w_475,h_333,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/706568_41fbd53ba0bd49b18197cf251502cfb9~mv2.png)
+![the msg.sender when comparing to call functions: delegatecall and call](https://cdn.rareskills.io/github-images/441e69db22f9e697-706568_41fbd53ba0bd49b18197cf251502cfb9_mv2.png)
 
 Now, `CalledFirst` calls `CalledLast`, but `CalledFirst` is being used in the context of `Caller`, so it's as if `Caller` made a call to `CalledLast`. In this case, **`msg.sender`** in `CalledLast` will be the address of `Caller`.
 
 In the figure below, we observe the logs in Remix. Notice that this time the **`msg.sender`** values are different.
 
-![Image of the msg.sender values of a contract calling another contract using delegatecall and call](https://static.wixstatic.com/media/706568_5aff230e5369466fab6205e304bbddfc~mv2.png/v1/fill/w_740,h_396,al_c,lg_1,q_85,enc_auto/706568_5aff230e5369466fab6205e304bbddfc~mv2.png)
+![Image of the msg.sender values of a contract calling another contract using delegatecall and call](https://cdn.rareskills.io/github-images/5554fb4459bb8ff0-706568_5aff230e5369466fab6205e304bbddfc_mv2.png)
 
 msg.sender in CalledLast is the Caller address
 

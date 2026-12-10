@@ -20,11 +20,11 @@ For the sake of simplicity, we’ll be using “Polygon Mumbai” as our test ne
 
 Navigate through **MetaMask → Settings → Advanced** and make sure you allow **Show test networks.**
 
-![metamask test networks](https://static.wixstatic.com/media/935a00_7f97fcc4c3d342629a84c3fdb71e5d0a~mv2.png/v1/fill/w_592,h_185,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_7f97fcc4c3d342629a84c3fdb71e5d0a~mv2.png)
+![metamask test networks](https://cdn.rareskills.io/github-images/11f0140d90ad25cb-935a00_7f97fcc4c3d342629a84c3fdb71e5d0a_mv2.png)
 
 Next, click on the Network Selection on the top right section and select **Add network**
 
-![metamask add network](https://static.wixstatic.com/media/935a00_5eeaab0612f9420ea6b92ffa6021b995~mv2.png/v1/fill/w_592,h_478,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_5eeaab0612f9420ea6b92ffa6021b995~mv2.png)
+![metamask add network](https://cdn.rareskills.io/github-images/515cf18efaf9f9b3-935a00_5eeaab0612f9420ea6b92ffa6021b995_mv2.png)
 
 If Polygon Mumbai isn’t already available to select from, you can follow the steps below.
 
@@ -56,7 +56,7 @@ npx create-next-app@latest myapp
 
 Check the **Typescript** and **ESLint** option using the arrows and enter key. It should look something like this
 
-![create react app typescript](https://static.wixstatic.com/media/935a00_c0ed435320e547268cf69e749b976f5a~mv2.png/v1/fill/w_592,h_422,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_c0ed435320e547268cf69e749b976f5a~mv2.png)
+![create react app typescript](https://cdn.rareskills.io/github-images/e1ab855de2b6cdba-935a00_c0ed435320e547268cf69e749b976f5a_mv2.png)
 
 Open your project in **vscode** and install [**wagmi.sh**](https://wagmi.sh/) and **use-debounce package** (we’ll get into that later).
 
@@ -492,7 +492,7 @@ When you run this, this should initiate a connection to your wallet. Once you’
 npm run dev
 ```
 
-![website preview](https://static.wixstatic.com/media/935a00_a3db98b80fa14491b0998b8e12847408~mv2.png/v1/fill/w_592,h_151,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_a3db98b80fa14491b0998b8e12847408~mv2.png)
+![website preview](https://cdn.rareskills.io/github-images/dd4989549ef03075-935a00_a3db98b80fa14491b0998b8e12847408_mv2.png)
 
 ### Step 6: Add ability to transfer cryptocurrency
 
@@ -608,7 +608,7 @@ As long as you have **Matic** in your address, you’re able send it to another 
 
 This should be how your website looks like:
 
-![react js send cryptocurrency](https://static.wixstatic.com/media/935a00_09ac4c32a4da47e986e936ac012b16b2~mv2.png/v1/fill/w_592,h_226,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_09ac4c32a4da47e986e936ac012b16b2~mv2.png)
+![react js send cryptocurrency](https://cdn.rareskills.io/github-images/4b188d5e2ecda949-935a00_09ac4c32a4da47e986e936ac012b16b2_mv2.png)
 
 Congratulations on reaching this point! You have successfully created your own website that can send funds from your wallet to another account. You are now able to easily transfer cryptocurrency between accounts, without having to rely on a third-party service or manually entering transaction details. Well done! It’s that easy!
 
@@ -616,7 +616,7 @@ Congratulations on reaching this point! You have successfully created your own w
 
 We assume you have already have deployed an NFT [smart contract](https://rareskills.io/post/solana-smart-contract-language) to the blockchain. You can follow this video tutorial to do so: [https://youtu.be/LIoFbudNVZs](https://youtu.be/LIoFbudNVZs).
 
-![NFTs of AI generated cats](https://static.wixstatic.com/media/935a00_42ab1084a2d541b680e973113ba8c88b~mv2.png/v1/fill/w_592,h_247,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_42ab1084a2d541b680e973113ba8c88b~mv2.png)
+![NFTs of AI generated cats](https://cdn.rareskills.io/github-images/dda2917dc9b7fbac-935a00_42ab1084a2d541b680e973113ba8c88b_mv2.png)
 
 NFTs of AI generated cats
 
@@ -750,7 +750,7 @@ export default function Home() {
 
 Your final website should look something like this:
 
-![wagmi react js mint nft transfer crypto](https://static.wixstatic.com/media/935a00_e589bf40a5c04c89a45bc5ac7d1d3da1~mv2.png/v1/fill/w_592,h_284,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_e589bf40a5c04c89a45bc5ac7d1d3da1~mv2.png)
+![wagmi react js mint nft transfer crypto](https://cdn.rareskills.io/github-images/4958b4751b7f1145-935a00_e589bf40a5c04c89a45bc5ac7d1d3da1_mv2.png)
 
 Congratulations! You’ve just made your own Decentralized Application that is capable of Sending Transactions and Minting an NFT.
 
