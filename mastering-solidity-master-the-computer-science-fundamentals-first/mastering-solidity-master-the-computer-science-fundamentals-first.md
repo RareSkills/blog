@@ -1,6 +1,6 @@
 # Mastering Solidity: Master the Computer Science Fundamentals First
 
-![put in the reps text with a punch bag](https://static.wixstatic.com/media/935a00_87e13a71ea374bacb9bf8121055be8df~mv2.jpeg/v1/fill/w_670,h_670,al_c,q_85,enc_auto/935a00_87e13a71ea374bacb9bf8121055be8df~mv2.jpeg)
+![put in the reps text with a punch bag](https://cdn.rareskills.io/github-images/0f85c1f1c766f7a9-935a00_87e13a71ea374bacb9bf8121055be8df_mv2.jpeg)
 
 ## I hate computer science!
 
@@ -48,7 +48,7 @@ Jumping straight into TensorFlow or solidity will ***not*** make you an effectiv
 
 Master the fundamentals first and revisit them often.
 
-![mr miyagi wants you to learn computer science](https://static.wixstatic.com/media/935a00_e15233f095684a73afb601e9999f2c9d~mv2.jpg/v1/fill/w_740,h_416,al_c,q_80,usm_0.66_1.00_0.01,enc_auto/935a00_e15233f095684a73afb601e9999f2c9d~mv2.jpg)
+![mr miyagi wants you to learn computer science](https://cdn.rareskills.io/github-images/3ab61490598fef05-935a00_e15233f095684a73afb601e9999f2c9d_mv2.jpg)
 
 ## Wax on, Wax off - Bits in, Bits out
 
@@ -173,7 +173,7 @@ Depth-first search is over a [century old](https://en.wikipedia.org/wiki/Depth-f
 
 Computer science is just the manipulation of bit sequences. Always has been. The rules that govern it are evergreen.
 
-![computer science has always been manipulation of bit sequences](https://static.wixstatic.com/media/935a00_0425e7b808bc40349c806ceb3c1bd360~mv2.jpg/v1/fill/w_740,h_416,al_c,q_80,usm_0.66_1.00_0.01,enc_auto/935a00_0425e7b808bc40349c806ceb3c1bd360~mv2.jpg)
+![computer science has always been manipulation of bit sequences](https://cdn.rareskills.io/github-images/eb90edc75d4e16d3-935a00_0425e7b808bc40349c806ceb3c1bd360_mv2.jpg)
 
 ### The secret behind staying up to date
 

@@ -277,7 +277,7 @@ python -m SimpleHTTPServer 8000
 
 This is how your website should look on **localhost:8000**
 
-![Web.3js button to connect to provider, metamask](https://static.wixstatic.com/media/935a00_bad0148b520443c3a581ad99771e5408~mv2.png/v1/fill/w_666,h_353,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_bad0148b520443c3a581ad99771e5408~mv2.png)
+![Web.3js button to connect to provider, metamask](https://cdn.rareskills.io/github-images/03f3a29b239a4b1e-935a00_bad0148b520443c3a581ad99771e5408_mv2.png)
 
 ## Part 2: Display Account Information
 
@@ -375,7 +375,7 @@ web3.utils.fromWei(balanceInWei, "ether")
 
 This method converts your balance from Wei units to Ether. If you want to convert it into GWEI, simply change “ether” to “gwei”.
 
-![Web3.js button to retrieve account address, account balance, current gas fee](https://static.wixstatic.com/media/935a00_fa2f1094936e46859ba3a2b086b60d8f~mv2.png/v1/fill/w_666,h_295,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_fa2f1094936e46859ba3a2b086b60d8f~mv2.png)
+![Web3.js button to retrieve account address, account balance, current gas fee](https://cdn.rareskills.io/github-images/773881fafa7cd971-935a00_fa2f1094936e46859ba3a2b086b60d8f_mv2.png)
 
 ## Part 3: Send Ether Transaction
 
@@ -501,7 +501,7 @@ await web3.eth.sendTransaction(transaction)
 
 Your website should look like this:
 
-![Web3.js field form to send ether transaction](https://static.wixstatic.com/media/935a00_88fdf7cd363e40e59dc0b10d8f109361~mv2.png/v1/fill/w_666,h_617,al_c,q_90,usm_0.66_1.00_0.01,enc_auto/935a00_88fdf7cd363e40e59dc0b10d8f109361~mv2.png)
+![Web3.js field form to send ether transaction](https://cdn.rareskills.io/github-images/63d5bdb11d0990b4-935a00_88fdf7cd363e40e59dc0b10d8f109361_mv2.png)
 
 
 ## Part 4: Interact with Smart Contract
@@ -700,11 +700,11 @@ The **getPastEvents** is an event handler method that is called on the **contrac
 
 The **results** array is logged to the console, it should look like this:
 
-![Web3.js event handler output result example](https://static.wixstatic.com/media/935a00_b8d0eb52e02443bd864d20f13fed3986~mv2.png/v1/fill/w_666,h_315,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_b8d0eb52e02443bd864d20f13fed3986~mv2.png)
+![Web3.js event handler output result example](https://cdn.rareskills.io/github-images/b7c8d6d5206f4d21-935a00_b8d0eb52e02443bd864d20f13fed3986_mv2.png)
 
 Final Website Result:
 
-![Web3.js mint button. Interacts with smart contract](https://static.wixstatic.com/media/935a00_76aa838a2d0e4212adef5228607a65d7~mv2.png/v1/fill/w_666,h_814,al_c,q_90,usm_0.66_1.00_0.01,enc_auto/935a00_76aa838a2d0e4212adef5228607a65d7~mv2.png)
+![Web3.js mint button. Interacts with smart contract](https://cdn.rareskills.io/github-images/c4b0b1478b60548f-935a00_76aa838a2d0e4212adef5228607a65d7_mv2.png)
 
 Congratulations on finishing this web3.js tutorial!
 

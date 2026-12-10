@@ -63,7 +63,7 @@ Another example is using the `gasleft()` function to measure the total amount of
 
 Here's an example in remix:
 
-![benchmark Solidity code with gasleft](https://static.wixstatic.com/media/935a00_de045fe5189949abb25929501429661b~mv2.png/v1/fill/w_740,h_464,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_de045fe5189949abb25929501429661b~mv2.png)
+![benchmark Solidity code with gasleft](https://cdn.rareskills.io/github-images/857b9b2c5f0e0976-935a00_de045fe5189949abb25929501429661b_mv2.png)
 benchmark solidity code with gasleft
 
 In this case, the `gasleft()` function is used to find out how much gas is being used when a number is appended to the "`numArr`" array using the "`updateArray`" function. This is not the total amount of gas used by the function, but the amount of gas used before and after a number is appended to the array at the code `numArr.push(_num)` at line 30.
@@ -94,7 +94,7 @@ The `gasleft()` function can also be accessed in Solidity smart contracts via yu
 
 The OpenZeppelin proxy contract is an excellent example of how this is done. It is used in the "[delegatecall](https://rareskills.io/post/delegatecall)" function which the proxy uses to call the implementation contract. `gas()` is a convenient way to specify using the maximum available gas for this operation.
 
-![forward all gas in delegate call with gasleft Solidity](https://static.wixstatic.com/media/935a00_86d5e55ebba74b2b9fd38ad973133d53~mv2.png/v1/fill/w_740,h_459,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_86d5e55ebba74b2b9fd38ad973133d53~mv2.png)
+![forward all gas in delegate call with gasleft Solidity](https://cdn.rareskills.io/github-images/b24c17146367a15c-935a00_86d5e55ebba74b2b9fd38ad973133d53_mv2.png)
 forward all gas in delegate call with gasleft Solidity
 
 Link: [OpenZeppelin Proxy Contract](https://github.com/OpenZeppelin/openzeppelin-contracts/blob/18691d1a6f56dd906c175072a97dc5ed93ab968c/contracts/proxy/Proxy.sol#L31)
@@ -123,7 +123,7 @@ The forwarding contract here checks if at least 1/63 of the original limit is le
 
 The invalid code is used to cause the relayer's transaction to fail to make it clear the transaction failed due to the relayer, not the subcall. You can read more about the gas griefing attack [here](https://consensys.github.io/smart-contract-best-practices/attacks/griefing/).
 
-![prevent relayer gas griefing with gasleft Solidity](https://static.wixstatic.com/media/935a00_14803d4ff8834b3fa7d9d1b1aa2a2c35~mv2.png/v1/fill/w_740,h_463,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_14803d4ff8834b3fa7d9d1b1aa2a2c35~mv2.png)
+![prevent relayer gas griefing with gasleft Solidity](https://cdn.rareskills.io/github-images/b1c70b1576a32959-935a00_14803d4ff8834b3fa7d9d1b1aa2a2c35_mv2.png)
 
 Link: [OpenZeppelin Minimal Forwarder Contract](https://github.com/OpenZeppelin/openzeppelin-contracts/blob/18691d1a6f56dd906c175072a97dc5ed93ab968c/contracts/metatx/MinimalForwarder.sol#L60)
 
@@ -131,7 +131,7 @@ Link: [OpenZeppelin Minimal Forwarder Contract](https://github.com/OpenZeppelin/
 
 This is a real-life application of the first example in this article, where we distributed Ether in a loop. There is more business logic in this code compared to earlier, but if we highlight the "`gasleft()`" check that causes an early exit from the loop, we see it is fundamentally the same design.
 
-![Chainlink using gasleft](https://static.wixstatic.com/media/935a00_d626be1bc52f457c9e41de9c441208a8~mv2.png/v1/fill/w_740,h_544,al_c,lg_1,q_90,enc_auto/935a00_d626be1bc52f457c9e41de9c441208a8~mv2.png)
+![Chainlink using gasleft](https://cdn.rareskills.io/github-images/ebd2907f4d402eba-935a00_d626be1bc52f457c9e41de9c441208a8_mv2.png)
 
 ### Chainlink VRFCoordinatorV2 Contract – used to get the amount of gas used for Chainlink VRFCoordinatorV2 fulfillments
 
@@ -143,7 +143,7 @@ The `gasleft()` function is used in the contract's "`calculatePaymentAmount`" fu
 
 The lower `gasleft()` is in this circumstance, the higher the fee will be because (`startGas` - `gasleft()`) increases as more gas is consumed.
 
-![Chainlink using gasleft for calculating oracle fees](https://static.wixstatic.com/media/935a00_ec68943f66be490bad6099664feeebf5~mv2.png/v1/fill/w_740,h_412,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_ec68943f66be490bad6099664feeebf5~mv2.png)
+![Chainlink using gasleft for calculating oracle fees](https://cdn.rareskills.io/github-images/dcc1c4ff2202fcec-935a00_ec68943f66be490bad6099664feeebf5_mv2.png)
 
 Link: [Chainlink VRFCoordinatorV2 Contract](https://github.com/smartcontractkit/chainlink/blob/e1e78865d4f3e609e7977777d7fb0604913b63ed/contracts/src/v0.8/VRFCoordinatorV2.sol#L617)
 

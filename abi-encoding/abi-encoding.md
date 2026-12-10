@@ -79,7 +79,7 @@ console.log(functionSelector);
 
 The result would be like this:
 
-![Javascript Function to convert a function signature to a function selector](https://static.wixstatic.com/media/706568_7b5c62730e5e49fbb8572929d6d3f112~mv2.png/v1/fill/w_740,h_280,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/706568_7b5c62730e5e49fbb8572929d6d3f112~mv2.png)
+![Javascript Function to convert a function signature to a function selector](https://cdn.rareskills.io/github-images/a71c134c6490a32b-706568_7b5c62730e5e49fbb8572929d6d3f112_mv2.png)
 
 In Solidity, this function computes the function selector:
 
@@ -91,7 +91,7 @@ function getSelector() public pure returns (bytes4 ret) {
 
 You can also use this [keccak256 conversion website](https://emn178.github.io/online-tools/keccak_256.html?input_type=utf-8&input=transfer(address%2Cuint256)) to see the conversion without writing any code:
 
-![Keccak-256 converter website snippet](https://static.wixstatic.com/media/706568_ad74435a97454610854f6dddb76799a3~mv2.png/v1/fill/w_740,h_564,al_c,q_90,usm_0.66_1.00_0.01,enc_auto/706568_ad74435a97454610854f6dddb76799a3~mv2.png)
+![Keccak-256 converter website snippet](https://cdn.rareskills.io/github-images/6bd4b195485c32f9-706568_ad74435a97454610854f6dddb76799a3_mv2.png)
 
 Now that we have a clear understanding of what the function selector is, let's consider the next component of an ABI encoding for function calls — function inputs or arguments.
 
@@ -114,11 +114,11 @@ This data for the function call isn't stored permanently within the function or 
 You can see the calldata of a transaction in Etherscan. Below is a screenshot showing an example of [transfer transaction calldata](https://etherscan.io/tx/0xb88e8b39284ef7a66daaee9443792fcef6f9b9ba3e2ca14e37355cb8a8069d0e) for an example [ERC-20 token](https://etherscan.io/token/0x8DE5B80a0C1B02Fe4976851D030B36122dbb8624):
 
 
-![Transaction calldata on Etherscan](https://static.wixstatic.com/media/706568_a0b16ef1ab084dd599c6efa39d4d957a~mv2.png/v1/fill/w_740,h_373,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/706568_a0b16ef1ab084dd599c6efa39d4d957a~mv2.png)
+![Transaction calldata on Etherscan](https://cdn.rareskills.io/github-images/f9e9419af8ccb763-706568_a0b16ef1ab084dd599c6efa39d4d957a_mv2.png)
 
 Etherscan refers to the function selector as `MethodID` below the function description (see the <span style="color: Red;">red box</span> in the screenshot below). So the `methodID` for `transfer()` is `0xa9059cbb`.
 
-![Function selector and signature shown in etherscan](https://static.wixstatic.com/media/706568_1d3bd902a6da4f8ea23a99a93af431a5~mv2.png/v1/fill/w_740,h_314,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/706568_1d3bd902a6da4f8ea23a99a93af431a5~mv2.png)
+![Function selector and signature shown in etherscan](https://cdn.rareskills.io/github-images/0cdc41107cf3fcaf-706568_1d3bd902a6da4f8ea23a99a93af431a5_mv2.png)
 
 Then what follows are two long hexadecimal values tagged as `[0]` and `[1]`. Those hexadecimal values represent the two input data arguments: the `_to`, `address` and the `_value`, `uint256`.
 
@@ -130,7 +130,7 @@ Etherscan helps us separate and interpret the calldata information into 32-bytes
 
 You can also see the actual complete calldata in its original format on Etherscan by clicking on the "View input as" and selecting the "Original" option as shown below:
 
-![Original option for reading calldata on Etherscan](https://static.wixstatic.com/media/706568_6ead892408214befaf9106defda25428~mv2.png/v1/fill/w_740,h_185,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/706568_6ead892408214befaf9106defda25428~mv2.png)
+![Original option for reading calldata on Etherscan](https://cdn.rareskills.io/github-images/4cafe777583b33c6-706568_6ead892408214befaf9106defda25428_mv2.png)
 
 To better understand what's happening under the hood, let's break down the calldata and extract the relevant information of the transaction.
 
@@ -161,7 +161,7 @@ a9059cbb <---- Function selector
 
 The function selector is the first 4 bytes of the calldata `0xa9059cbb`.
 
-![First 4 bytes of a calldata represents the function selector](https://static.wixstatic.com/media/706568_991bd55d1b844a0cb032c25634d7dc4b~mv2.png/v1/fill/w_740,h_158,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/706568_991bd55d1b844a0cb032c25634d7dc4b~mv2.png)
+![First 4 bytes of a calldata represents the function selector](https://cdn.rareskills.io/github-images/5fe38da7ca90a89d-706568_991bd55d1b844a0cb032c25634d7dc4b_mv2.png)
 
 ### Address
 
@@ -170,7 +170,7 @@ The address in `transfer(address,uint256)` is the next 32 bytes value. The actua
 Address:   
 `000000000000000000003f5047bdb647dc39c88625e17bdbffee905a9f440`
 
-![The 32 bytes of calldata that represents the address parameter](https://static.wixstatic.com/media/706568_5a2893dfaf62480f92150977729b117d~mv2.png/v1/fill/w_740,h_153,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/706568_5a2893dfaf62480f92150977729b117d~mv2.png)
+![The 32 bytes of calldata that represents the address parameter](https://cdn.rareskills.io/github-images/2c3dd7afd6132026-706568_5a2893dfaf62480f92150977729b117d_mv2.png)
 
 Essentially, the receiver address will be the value above but without the extra zero paddings: i.e. `0x3F5047BDb647Dc39C88625E17BDBffee905A9F44`.
 
@@ -178,7 +178,7 @@ Essentially, the receiver address will be the value above but without the extra 
 
 And finally, the last item in `transfer(address,uint256)` is the amount. The amount (`0000000000000000000011c9a62d04ed0c80000`) is left-padded with leading zeros to become 32 bytes as shown below:
 
-![32 bytes portion of the calldata that represents the amount parameter](https://static.wixstatic.com/media/706568_d06365d7c9634d9e8398ec014c4d8b1f~mv2.png/v1/fill/w_740,h_144,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/706568_d06365d7c9634d9e8398ec014c4d8b1f~mv2.png)
+![32 bytes portion of the calldata that represents the amount parameter](https://cdn.rareskills.io/github-images/625cd5374878bd29-706568_d06365d7c9634d9e8398ec014c4d8b1f_mv2.png)
 
 Here is a Python snippet to help you quickly convert hexadecimal to decimal:
 
@@ -242,7 +242,7 @@ This is the calldata for our example function above with the signature `transfer
 
 First, we'll start with encoding the "offset" of the array `uint256[]` but what is an offset?
 
-![Highlight of the array argument of an ABI encoded data](https://static.wixstatic.com/media/706568_3d476cde32064315887b319194459678~mv2.png/v1/fill/w_740,h_246,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/706568_3d476cde32064315887b319194459678~mv2.png)
+![Highlight of the array argument of an ABI encoded data](https://cdn.rareskills.io/github-images/a2018c5a9643814f-706568_3d476cde32064315887b319194459678_mv2.png)
 
 ### Offset
 
@@ -252,7 +252,7 @@ Following our example, we have one dynamic datatype `uint256[]` and a static typ
 
 Since the dynamic array is the first argument to the function, the offset is the first 32-byte word in the calldata:
 
-![highlight of the offset of an abi encoded data](https://static.wixstatic.com/media/706568_71ccf02e51cb43edb5e94b9b268bdd15~mv2.png/v1/fill/w_740,h_246,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/706568_71ccf02e51cb43edb5e94b9b268bdd15~mv2.png)
+![highlight of the offset of an abi encoded data](https://cdn.rareskills.io/github-images/659eaa074932a43e-706568_71ccf02e51cb43edb5e94b9b268bdd15_mv2.png)
 
 To further explain how the offset works, the image above highlights where the offset of the array is located in the calldata. Each byte word is numbered from
 
@@ -269,23 +269,23 @@ In this example, the offset is the distance from the start of the first byte aft
 
 The next line is the address, which is a static 32-byte word padded with leading zeros. It's the same address we already passed in, since the address is already in hexadecimal format.
 
-![Encoding the address in abi format](https://static.wixstatic.com/media/706568_e8adc195158744c18849462133adc8ba~mv2.png/v1/fill/w_740,h_280,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/706568_e8adc195158744c18849462133adc8ba~mv2.png)
+![Encoding the address in abi format](https://cdn.rareskills.io/github-images/bf9500ef80dd63ca-706568_e8adc195158744c18849462133adc8ba_mv2.png)
 
 ### Encoding the length of a dynamic data — the array
 
 The next line is the length of the array, which is the number of items in the array. As you can see, we have 3 items in the array: `[5769, 14894, 7854]`. The length of the array is 3 as represented in the image below:
 
-![Highlighted length of array within the ABI encoded data](https://static.wixstatic.com/media/706568_a9b7651fbd604ba9864a225eed230160~mv2.png/v1/fill/w_740,h_284,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/706568_a9b7651fbd604ba9864a225eed230160~mv2.png)
+![Highlighted length of array within the ABI encoded data](https://cdn.rareskills.io/github-images/2d52c9d07645d508-706568_a9b7651fbd604ba9864a225eed230160_mv2.png)
 
 ### Hex encoding array elements
 
 So far, we've encoded the static type, the offset, and the length of the array. Next, let's encode the actual array elements. Each element of the array will be represented as a hexadecimal number like the image below:
 
-![Converting Decimal to Hex abi encoding](https://static.wixstatic.com/media/706568_8ce88ad341134aec8db732568a1c65b0~mv2.png/v1/fill/w_740,h_410,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/706568_8ce88ad341134aec8db732568a1c65b0~mv2.png)
+![Converting Decimal to Hex abi encoding](https://cdn.rareskills.io/github-images/5852146c9ab76b53-706568_8ce88ad341134aec8db732568a1c65b0_mv2.png)
 
 We convert each of the integers to their hexadecimal representation and add leading zeros to them. So, the array items will be the following:
 
-![Comparing ABI encoded data to the invoked function parameters](https://static.wixstatic.com/media/706568_df36b9fd302c4789879e879a5ebb2ad8~mv2.png/v1/fill/w_740,h_311,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/706568_df36b9fd302c4789879e879a5ebb2ad8~mv2.png)
+![Comparing ABI encoded data to the invoked function parameters](https://cdn.rareskills.io/github-images/cffbb081906b62a4-706568_df36b9fd302c4789879e879a5ebb2ad8_mv2.png)
 
 This completes our discussion of the calldata of this ABI encoding.
 
@@ -325,7 +325,7 @@ the calldata will be the text below:
 
 The offset is represented as 20 in hexadecimal, as the position of the string encoding is just 32 bytes (32 in decimal is 20 in hexadecimal) away from the beginning of the calldata after the function selector. We can also see that the length of the string (<span style="color: Red;">Eze</span>) is 3 as there are just 3 characters in the string, one byte each (one byte is two hex chars).
 
-![Abi encoded data of a string arguement](https://static.wixstatic.com/media/706568_ed764eb8831a436ba5c8675f678c5766~mv2.png/v1/fill/w_740,h_148,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/706568_ed764eb8831a436ba5c8675f678c5766~mv2.png)
+![Abi encoded data of a string arguement](https://cdn.rareskills.io/github-images/0496e841a7757312-706568_ed764eb8831a436ba5c8675f678c5766_mv2.png)
 
 The string "Eze" is only using ASCII characters which take one byte each (hence a length of 3). However, unicode characters like "好" take up 3 bytes. The [maximum size a utf-8 character can be is 4 bytes](https://stackoverflow.com/questions/9533258/what-is-the-maximum-number-of-bytes-for-a-utf-8-encoded-character). The string "你好" has a length of 6 bytes.
 
@@ -367,7 +367,7 @@ send(RareToken,address)
 
 will be encoded as a static type if we pass the following arguments to it `send( RareToken(1), 0x1b7e1b7ea98232c77f9efc75c4a7c7ea2c4d79f1))` as demonstrated in the next image:
 
-![ABI encoding of tuples](https://static.wixstatic.com/media/706568_5e14354813454064b3cdfeb3bee98b0e~mv2.png/v1/fill/w_740,h_280,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/706568_5e14354813454064b3cdfeb3bee98b0e~mv2.png)
+![ABI encoding of tuples](https://cdn.rareskills.io/github-images/8dcb5ec03b154921-706568_5e14354813454064b3cdfeb3bee98b0e_mv2.png)
 
 However, if there is a dynamic type in the struct, we'll have to encode the struct as a dynamic type. Let's take this one as an example:
 
@@ -382,13 +382,13 @@ send(RareToken)
 
 The encoding of the function above would be the code in the image below if we pass the following data to it `send(RareToken(50,"Eze"))` . The struct contains one dynamic type and a static type as shown in this diagram:
 
-![Offset of string in struct](https://static.wixstatic.com/media/935a00_68b800fc0d404a278a1536199dd03a3f~mv2.png/v1/fill/w_740,h_188,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_68b800fc0d404a278a1536199dd03a3f~mv2.png)
+![Offset of string in struct](https://cdn.rareskills.io/github-images/5cd0b53c6b1c94b5-935a00_68b800fc0d404a278a1536199dd03a3f_mv2.png)
 
 ### ABI encoding multiple struct arguments
 
 Now, suppose our function `send()` took 3 structs as arguments instead of one. The calldata would be as follows:
 
-![abi encoding multiple struct arguements](https://static.wixstatic.com/media/706568_5a8bdcc8d3d64575953314e37e5f0ddc~mv2.png/v1/fill/w_740,h_344,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/706568_5a8bdcc8d3d64575953314e37e5f0ddc~mv2.png)
+![abi encoding multiple struct arguements](https://cdn.rareskills.io/github-images/868eaa7e047a97c6-706568_5a8bdcc8d3d64575953314e37e5f0ddc_mv2.png)
 
 The first three 32-byte words are offsets because the function takes 3 arguments as input, and each of those arguments are dynamic data types (structs with a dynamic type field).
 
@@ -412,7 +412,7 @@ play([1,2,3])
 
 And here is the encoding of the array:
 
-![ABI encoding of a fixed sized array with static type](https://static.wixstatic.com/media/706568_98a79a4346214d0bb1c7e3a324cf62b2~mv2.png/v1/fill/w_740,h_149,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/706568_98a79a4346214d0bb1c7e3a324cf62b2~mv2.png)
+![ABI encoding of a fixed sized array with static type](https://cdn.rareskills.io/github-images/cc64f83aaeeab3c2-706568_98a79a4346214d0bb1c7e3a324cf62b2_mv2.png)
 
 As you can see there are no offsets in the calldata. It's just the encoding of the elements of the array.
 
@@ -432,7 +432,7 @@ play(["Eze","Sunday"])
 
 We'll get this calldata when encoded:
 
-![ABI encoding a fixed sized array of dynamic type members](https://static.wixstatic.com/media/706568_a0ccde8f605a4607b51cdd07328464f5~mv2.png/v1/fill/w_740,h_222,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/706568_a0ccde8f605a4607b51cdd07328464f5~mv2.png)
+![ABI encoding a fixed sized array of dynamic type members](https://cdn.rareskills.io/github-images/34f3f9cc560ae7c7-706568_a0ccde8f605a4607b51cdd07328464f5_mv2.png)
 
 Because the fixed size array was an array of dynamic data types, its entirety was encoded as a dynamic array, the only difference is that the length of the array was not encoded because the function signature defined it as a fixed length array of 2. If we consider the same function but with dynamic length:
 
@@ -442,7 +442,7 @@ plays(string[])
 
 we'll notice that the length of the array will be encoded also:
 
-![Length of array highlighted within the abi encoded data](https://static.wixstatic.com/media/706568_a3960bbe6a764738a50e4bc93ac32871~mv2.png/v1/fill/w_740,h_220,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/706568_a3960bbe6a764738a50e4bc93ac32871~mv2.png)
+![Length of array highlighted within the abi encoded data](https://cdn.rareskills.io/github-images/0f0bac38c1cd3663-706568_a3960bbe6a764738a50e4bc93ac32871_mv2.png)
 
 ## Multiple array arguments and nested arrays in calldata
 
@@ -504,13 +504,13 @@ Now, let's visualize the calldata of our example.
 
 First, arrange it in 32 bytes (64 characters) per line, aside from the `0x` and the function selector, to make it easier to read. The function signature and calldata are at the top of the image:
 
-![Calldata for nested array and dynamic array](https://static.wixstatic.com/media/706568_1004767d56594cc6907fe3391e75062a~mv2.png/v1/fill/w_740,h_427,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/706568_1004767d56594cc6907fe3391e75062a~mv2.png)
+![Calldata for nested array and dynamic array](https://cdn.rareskills.io/github-images/88b68153864b532a-706568_1004767d56594cc6907fe3391e75062a_mv2.png)
 
 ### Offset of the first array argument
 
 The first 32-byte word of the calldata string is the offset, indicating where the data for the first array parameter starts. Here is a visual representation:
 
-![Offset of the nested array parameter within the calldata](https://static.wixstatic.com/media/706568_d8ad08079f6d4855ab74d4fffff9c2aa~mv2.png/v1/fill/w_740,h_325,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/706568_d8ad08079f6d4855ab74d4fffff9c2aa~mv2.png)
+![Offset of the nested array parameter within the calldata](https://cdn.rareskills.io/github-images/c078c186c9d293e2-706568_d8ad08079f6d4855ab74d4fffff9c2aa_mv2.png)
 
 ### Offset of the second array argument
 
@@ -522,7 +522,7 @@ Offsets do not in general "start counting" from their current location, but from
 
 The image below highlights how the second offset points to the second argument data (the array of addresses). Note that the offset is pointing to a "2" as the second argument is an array of two addresses.
 
-![Offset of the second array argument within the calldata](https://static.wixstatic.com/media/706568_e9d892ac798847b3803ee82646cfbc14~mv2.png/v1/fill/w_740,h_258,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/706568_e9d892ac798847b3803ee82646cfbc14~mv2.png)
+![Offset of the second array argument within the calldata](https://cdn.rareskills.io/github-images/605b2e8b9eeaa0a5-706568_e9d892ac798847b3803ee82646cfbc14_mv2.png)
 
 Since each byte word is numbered from:
 
@@ -537,7 +537,7 @@ Since each byte word is numbered from:
 
 Next, we need to encode the length of the first array. The sub-array items include `[123, 456]` and `[789]`, which forms `[[123, 456], [789]]`. Since there are two nested arrays, the length is 2. The length is represented in the calldata as shown below:
 
-![Length of the first array argument within the callda](https://static.wixstatic.com/media/706568_9e2a3fe2dea34d7392853df106d852e5~mv2.png/v1/fill/w_740,h_346,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/706568_9e2a3fe2dea34d7392853df106d852e5~mv2.png)
+![Length of the first array argument within the callda](https://cdn.rareskills.io/github-images/ed4c96ba4743adb0-706568_9e2a3fe2dea34d7392853df106d852e5_mv2.png)
 
 ### Offsets of the sub-arrays in the first array argument
 
@@ -547,7 +547,7 @@ After the length of the array, we have the offsets that shows where the content 
 
 The offset of the first sub array(`[123,456]`) is the `40` pointed to by the box on the right. Both of them "start counting" from the first word after the length that defines the array. Again, note that it is pointing to a word holding a `2` because `[123,456]` is of length 2.
 
-![Offset of the first sub array within the calldata](https://static.wixstatic.com/media/706568_780a9b42e3e64a01897d2a13e82bfe8f~mv2.png/v1/fill/w_740,h_268,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/706568_780a9b42e3e64a01897d2a13e82bfe8f~mv2.png)
+![Offset of the first sub array within the calldata](https://cdn.rareskills.io/github-images/c15fa83bffed410e-706568_780a9b42e3e64a01897d2a13e82bfe8f_mv2.png)
 
 #### Offset of the second sub-array
 
@@ -555,43 +555,43 @@ The offset of the second sub-array (`[789]`) doesn't start from the beginning of
 
 Recall that offsets do not in general "start counting" from their current location, but from the first offset that described that "level" of the nested data structure. We are now one level deep in the nested array, so our first offset is the 40 highlighted in purple below. This offset does not start counting from its own location:
 
-![offset of second sub array within the calldat](https://static.wixstatic.com/media/706568_8ef2dd3ce679449aac2310eff9050b36~mv2.png/v1/fill/w_740,h_256,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/706568_8ef2dd3ce679449aac2310eff9050b36~mv2.png)
+![offset of second sub array within the calldat](https://cdn.rareskills.io/github-images/4b2c9fd6c6289c9c-706568_8ef2dd3ce679449aac2310eff9050b36_mv2.png)
 
 ### The length of the first sub-array
 
 The length of the first sub-array comes next. The first sub-array contains 2 items and is identified by the yellow highlight below:
 
-![Length of first sub array within the calldata](https://static.wixstatic.com/media/706568_c96e1347efda4d138204e7717d7273b7~mv2.png/v1/fill/w_740,h_338,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/706568_c96e1347efda4d138204e7717d7273b7~mv2.png)
+![Length of first sub array within the calldata](https://cdn.rareskills.io/github-images/e6b3fface294aac9-706568_c96e1347efda4d138204e7717d7273b7_mv2.png)
 
 ### The items in the first sub-array
 
 The next two words are the hex representations of the two items in the first sub-array as shown in the image below:
 
-![Items of the first sub-array within the calldata](https://static.wixstatic.com/media/706568_619c40b0804a4ab99ec000afedf8c6bd~mv2.png/v1/fill/w_740,h_375,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/706568_619c40b0804a4ab99ec000afedf8c6bd~mv2.png)
+![Items of the first sub-array within the calldata](https://cdn.rareskills.io/github-images/e18b23e8b7697022-706568_619c40b0804a4ab99ec000afedf8c6bd_mv2.png)
 
 ### The length of the second sub-array
 
 Then we move to the length of the second sub-array which only holds one item:
 
-![Length of the second sub-array within the calldata](https://static.wixstatic.com/media/706568_95412cfb50044d0cb3dbcf401296565f~mv2.png/v1/fill/w_740,h_359,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/706568_95412cfb50044d0cb3dbcf401296565f~mv2.png)
+![Length of the second sub-array within the calldata](https://cdn.rareskills.io/github-images/cbb6b86ffb9e08c3-706568_95412cfb50044d0cb3dbcf401296565f_mv2.png)
 
 ### The item in the second sub-array
 
 The second array has only one item, as you can see from its length. We also represent the value of the single item in the array (315), which is the hex value of `789`, in the next 32 bytes, as shown below.
 
-![The item of the second sub-array within the calldata](https://static.wixstatic.com/media/706568_4511072399e74bd89a3e9b9a5ff9d3bf~mv2.png/v1/fill/w_740,h_391,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/706568_4511072399e74bd89a3e9b9a5ff9d3bf~mv2.png)
+![The item of the second sub-array within the calldata](https://cdn.rareskills.io/github-images/0c1cffdc791e0f03-706568_4511072399e74bd89a3e9b9a5ff9d3bf_mv2.png)
 
 ### Length of the second array
 
 Finally, we get to represent the length of the second parameter, the address array. We have 2 addresses, so the length is 2; and the two parameters are the addresses represented in this diagram.
 
-![Length of the second array, within the calldata , highlighted](https://static.wixstatic.com/media/706568_aa19bd23373f44a596439950d265fd51~mv2.png/v1/fill/w_740,h_344,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/706568_aa19bd23373f44a596439950d265fd51~mv2.png)
+![Length of the second array, within the calldata , highlighted](https://cdn.rareskills.io/github-images/048053bf875bcb27-706568_aa19bd23373f44a596439950d265fd51_mv2.png)
 
 ### The address items in the second array
 
 And that's how we convert the function `transfer([[123, 123], [123]], [0x5b38da6a701c568545dcfcb03fcb875f56beddc4,0x7b38da6a701c568545dcfcb03fcb875f56bedfb3])` to its Hexadecimal representation for the EVM.
 
-![Address items in the second array, within the calldata, highlighted](https://static.wixstatic.com/media/706568_e1289b538b074fb4a2abbfc495e7badb~mv2.png/v1/fill/w_740,h_308,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/706568_e1289b538b074fb4a2abbfc495e7badb~mv2.png)
+![Address items in the second array, within the calldata, highlighted](https://cdn.rareskills.io/github-images/673e10532b323b8f-706568_e1289b538b074fb4a2abbfc495e7badb_mv2.png)
 
 The following video summarizes the calldata from this section's example:
 

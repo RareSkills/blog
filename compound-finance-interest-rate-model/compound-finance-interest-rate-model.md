@@ -4,7 +4,7 @@ The Compound V3 protocol measures interest on the scale of seconds. The Compoun
 
 This article is a Solidity walkthrough that explains line-by-line how utilization drives interest rates.
 
-![etherscan compound interest parameters](https://static.wixstatic.com/media/935a00_13e88089cca64493bc6b247cd52b3d48~mv2.png/v1/fill/w_315,h_228,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_13e88089cca64493bc6b247cd52b3d48~mv2.png)
+![etherscan compound interest parameters](https://cdn.rareskills.io/github-images/933a14a3dee9baa2-935a00_13e88089cca64493bc6b247cd52b3d48_mv2.png)
 
 ## Prerequisites
 
@@ -20,7 +20,7 @@ What Aave V3 calls the “optimal utilization,” Compound V3 calls the “kink.
 
 The [variable borrowPerSecondInterestRateBase](https://github.com/compound-finance/comet/blob/22cf923b6263177555272dde8b0791703895517d/contracts/Comet.sol#L61) is the “intercept” and currently has a value of 317097919. Our goal in this section is to show this intercept is equivalent to 1% APY. That is, when utilization is zero, borrowers pay 1% interest (according to current parameters, which governance may change).
 
-![borrow interest per second highlighted](https://static.wixstatic.com/media/935a00_56328dc7b3ab4fc9b2e2cc9bcc91a0e1~mv2.png/v1/fill/w_666,h_212,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_56328dc7b3ab4fc9b2e2cc9bcc91a0e1~mv2.png)
+![borrow interest per second highlighted](https://cdn.rareskills.io/github-images/d39a8ba536de6e02-935a00_56328dc7b3ab4fc9b2e2cc9bcc91a0e1_mv2.png)
 
 There are 31,536,000 seconds per year (SECONDS_PER_YEAR), not factoring in leap years and other Gregorian calendar quirks. If we multiply 31536000 (SECONDS_PER_YEAR) by 317097919 (borrowInterestRatePerSecond) we get (approximately) 0.01e18 (1e16). On a scale where 1 is 1e18, this translates to a 1% borrow interest rate.
 
@@ -36,7 +36,7 @@ _This is true at time of writing and may be different for other base assets on o
 
 In the animation above, we see the expected “Earn APR” (what lenders earn) is 0% at 0% utilization. This matches what we see on [Etherscan](https://etherscan.io/address/0xc3d688B66703497DAA19211EEdff47f25384cdc3#readProxyContract). The y-intercept parameter for supply interest rates is called [supplyPerSecondInterestRateBase](https://github.com/compound-finance/comet/blob/22cf923b6263177555272dde8b0791703895517d/contracts/Comet.sol#L45). According to both the chart and Etherscan, the intercept is zero.
 
-![supplyPerSecondInterestBase etherscan has value 0](https://static.wixstatic.com/media/935a00_20fffe866cc34b3ca67663d3352c8420~mv2.png/v1/fill/w_315,h_146,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_20fffe866cc34b3ca67663d3352c8420~mv2.png)
+![supplyPerSecondInterestBase etherscan has value 0](https://cdn.rareskills.io/github-images/937f4e336eb0d266-935a00_20fffe866cc34b3ca67663d3352c8420_mv2.png)
 
 ## How do we know 0.01e18 translates to 1%?
 
@@ -48,19 +48,19 @@ In [CometCore.sol line 57](https://github.com/compound-finance/comet/blob/main/c
 
 We also see the `SECONDS_PER_YEAR` constant (<span style="color:Red">red box</span>) which we alluded to in the above section.
 
-![seconds_per_year and factor_scale constants](https://static.wixstatic.com/media/935a00_46c2f9dbe4f24d6bb83eea521b2c55e5~mv2.png/v1/fill/w_666,h_380,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_46c2f9dbe4f24d6bb83eea521b2c55e5~mv2.png)
+![seconds_per_year and factor_scale constants](https://cdn.rareskills.io/github-images/b3e3dd1de037d5e3-935a00_46c2f9dbe4f24d6bb83eea521b2c55e5_mv2.png)
 
 ### Step 2: Utilization is measured in FACTOR_SCALE (1e18)
 
 Let’s look at the [getUtilization() function in Comet.sol](https://github.com/compound-finance/comet/blob/main/contracts/Comet.sol#L458-L466).
 
-![getUtilization() function](https://static.wixstatic.com/media/935a00_af47e7cb2da34a058fba3e094c2bf177~mv2.png/v1/fill/w_666,h_265,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_af47e7cb2da34a058fba3e094c2bf177~mv2.png)
+![getUtilization() function](https://cdn.rareskills.io/github-images/1d0a4443dd55325f-935a00_af47e7cb2da34a058fba3e094c2bf177_mv2.png)
 
 We don’t know at this point what scale `totalSupply_` and `totalBorrow_` (<span style="color:#008aff">blue box</span> and <span style="color:Green">green box</span>) are using, but it’s reasonable to assume they are using the same scale (number of decimals) and thus their scales will cancel out (return line 464). Since the numerator is multiplied by `FACTOR_SCALE`, (<span style="color:Red">red box</span>) the utilization percentage will be measured with 18 decimals.
 
 Now let’s compare the current value of getUtilization() on Etherscan to what the Compound App shows
 
-![getUtilization current value plotted](https://static.wixstatic.com/media/935a00_d2a5c22f17ed41c5b433f558db192d78~mv2.png/v1/fill/w_666,h_191,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_d2a5c22f17ed41c5b433f558db192d78~mv2.png)
+![getUtilization current value plotted](https://cdn.rareskills.io/github-images/74ad39a029cb0989-935a00_d2a5c22f17ed41c5b433f558db192d78_mv2.png)
 
 The current utilization of `904869679838357231` translates to 90.49% when divided by `FACTOR_SCALE` (and rounded to two decimals). It is indeed using 18 decimals.
 
@@ -72,7 +72,7 @@ In our article on [Interest Rates in DeFi](https://rareskills.io/post/aave-inter
 
 At the time of writing, the optimal utilization for USDC on Ethereum is 93% as shown below.
 
-![borrowKink and supplyKink](https://static.wixstatic.com/media/935a00_91cc8f63a275453cbc853bb361d90925~mv2.png/v1/fill/w_666,h_257,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_91cc8f63a275453cbc853bb361d90925~mv2.png)
+![borrowKink and supplyKink](https://cdn.rareskills.io/github-images/580395a3dd9a8722-935a00_91cc8f63a275453cbc853bb361d90925_mv2.png)
 
 Because utilization is measured with an 18 decimal [fixed point number](https://rareskills.io/post/solidity-fixed-point), the borrowKink and supplyKink are measured with 18 decimal fixed point numbers also. The interest rate function directly compares the two as we will see in an upcoming next section.
 
@@ -82,7 +82,7 @@ Programmers familiar with the `mulDivDown` from other fixed point libraries wil
 
 It takes two fixed point numbers and multiplies them to produce another fixed point number. The function is shown below
 
-![mulFactor function](https://static.wixstatic.com/media/935a00_cb23b562ce26493ab4c76211e342e4c8~mv2.png/v1/fill/w_666,h_130,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_cb23b562ce26493ab4c76211e342e4c8~mv2.png)
+![mulFactor function](https://cdn.rareskills.io/github-images/2a0c07eb46d89446-935a00_cb23b562ce26493ab4c76211e342e4c8_mv2.png)
 
 Since we are multiplying two numbers with 18 decimals together, we need to divide by `FACTOR_SCALE` to avoid having an 36-decimal output.
 
@@ -94,7 +94,7 @@ We are now ready to see that Compound V3 uses a 1e18 scale to measure interest r
 
 Compound uses a piece-wise linear function as we discussed in our article on interest rates. Below is the `getSupplyRate()` function, which returns the current interest rate earned by lenders as determined by the current utilization rate. We know that `mulFactor(...)` returns `FACTOR_SCALE` (18 decimal) numbers. Therefore, we know that `supplyPerSecondInterestRate` (<span style="color:#c1c146">yellow circle</span>) must also be a `FACTOR_SCALE` number or we would be adding numbers with a misaligned decimal. Therefore, the function `getSupplyRate()` returns `FACTOR_SCALE` decimals.
 
-![getSupplyRate function](https://static.wixstatic.com/media/935a00_97b3093cc7d445abb06e4dd393317fa0~mv2.png/v1/fill/w_666,h_311,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_97b3093cc7d445abb06e4dd393317fa0~mv2.png)
+![getSupplyRate function](https://cdn.rareskills.io/github-images/8d2dcd5f4847bc0e-935a00_97b3093cc7d445abb06e4dd393317fa0_mv2.png)
 
 The function `getBorrowRate` behaves the same way, so we will not include that here.
 

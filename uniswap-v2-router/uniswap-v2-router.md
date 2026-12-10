@@ -12,17 +12,17 @@ The Router contracts provide a user-facing smart contract for
 
 When we first open up the contracts folder in the periphery repository, we see three contracts
 
-![uniswap v2 router github screenshot](https://static.wixstatic.com/media/935a00_b8eae8863df64996bd58019ea5d2bb54~mv2.jpg/v1/fill/w_740,h_494,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_b8eae8863df64996bd58019ea5d2bb54~mv2.jpg)
+![uniswap v2 router github screenshot](https://cdn.rareskills.io/github-images/627d1d2976277dbe-935a00_b8eae8863df64996bd58019ea5d2bb54_mv2.jpg)
 
 Router02 is Router01 with additional functions for fee on transfer tokens. When we look at the interface of Router02, we can see it inherits from Router01 (<span style="color: red;">red box</span>) (which means it implements all of its functions), and has the following additional functions, which are all for doing operations with support for fee on transfer tokens (<span style="color: #c1c146;">yellow highlight</span>).
 
-![uniswap v2 router inheritance](https://static.wixstatic.com/media/935a00_5ccf4b1e789c4a8886db540f33ba94b0~mv2.jpg/v1/fill/w_740,h_1186,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_5ccf4b1e789c4a8886db540f33ba94b0~mv2.jpg)
+![uniswap v2 router inheritance](https://cdn.rareskills.io/github-images/33d5c899ed4831c8-935a00_5ccf4b1e789c4a8886db540f33ba94b0_mv2.jpg)
 
 ## swapExactTokensForTokens and swapTokensForExactTokens
 
 Let's start with the Router functions for swapping tokens. There are two functions that accomplish this (<span style="color: green;">highlighted in green</span>).
 
-![uniswap v2 router swap](https://static.wixstatic.com/media/935a00_3820d0c9f3534f9f9138da0f0afcebc7~mv2.jpg/v1/fill/w_740,h_574,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_3820d0c9f3534f9f9138da0f0afcebc7~mv2.jpg)
+![uniswap v2 router swap](https://cdn.rareskills.io/github-images/518f72d370729c2b-935a00_3820d0c9f3534f9f9138da0f0afcebc7_mv2.jpg)
 
 The difference in these function names is as follows:
 
@@ -51,7 +51,7 @@ When the input is exact (swapExactTokensForTokens), the function predicts the ex
 
 Then both functions will transfer the user's tokens to the pair (remember, Uniswap V2 Pair requires the tokens to be sent into the contract before the pair contract function `swap()` is called). Finally, they both call the internal `_swap()` function discussed next.
 
-![uniswap v2 router swap exact](https://static.wixstatic.com/media/935a00_f7f8ba0e33bf4f7e867b5a72a8d7f954~mv2.jpg/v1/fill/w_740,h_400,al_c,q_80,usm_0.66_1.00_0.01,enc_auto/935a00_f7f8ba0e33bf4f7e867b5a72a8d7f954~mv2.jpg)
+![uniswap v2 router swap exact](https://cdn.rareskills.io/github-images/bbfe3e2004cf9e3c-935a00_f7f8ba0e33bf4f7e867b5a72a8d7f954_mv2.jpg)
 
 ## The _swap() function
 
@@ -59,7 +59,7 @@ Under the hood, all publicly facing functions with the name `swap()` in the name
 
 Recall that the function signature for the core [swap function](https://rareskills.io/post/uniswap-v2-swap-function) specifies the `amountOut` for both tokens and the `amountIn` is implied by the amount that was transferred in before the function was called.
 
-![uniswap v2 router internal swap function](https://static.wixstatic.com/media/935a00_631734d707bd424884a683c2729d3207~mv2.jpg/v1/fill/w_740,h_355,al_c,q_80,usm_0.66_1.00_0.01,enc_auto/935a00_631734d707bd424884a683c2729d3207~mv2.jpg)
+![uniswap v2 router internal swap function](https://cdn.rareskills.io/github-images/1e9f6eb1a62c4a87-935a00_631734d707bd424884a683c2729d3207_mv2.jpg)
 
 ## _addLiquidity
 
@@ -69,7 +69,7 @@ To guard against this, a liquidity provider must provide (as a parameter), the m
 
 _addLiquidity will take `amountADesired` and calculate the correct amount of tokenB that will respect the ratio. If this is amount is higher than `amountBDesired` (the amount of B the liquidity provider sent), then it will start with `amountBDesired` and calculate the optimal amount of B. The logic is show below. Note that adding liquidity may create a new pair contract if it doesn't already exist.
 
-![uniswap v2 router add liquidity internal function](https://static.wixstatic.com/media/935a00_96d1b5f873b04ec3bf07b11c45d7d0b4~mv2.jpg/v1/fill/w_740,h_577,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_96d1b5f873b04ec3bf07b11c45d7d0b4~mv2.jpg)
+![uniswap v2 router add liquidity internal function](https://cdn.rareskills.io/github-images/a0c87e61d13da8b6-935a00_96d1b5f873b04ec3bf07b11c45d7d0b4_mv2.jpg)
 
 For example, suppose the current pair balance is 100 token0 and 300 token1. We want to add 20 and 60 token0 and token1 respectively, but the pair ratio might change. So we instead approve the router for 21 token0 and 63 token1 while saying the minimum we want to deposit is 20 and 60. If the ratio shifts such that the optimal amount of token0 to deposit is 19.9, then the transaction reverts.
 
@@ -80,7 +80,7 @@ Recall that we said `quote` should not be used as an oracle, and that is still t
 
 These functions should be self-explanatory. They first calculate the optimal ratio using `_addLiquidity` from above then transfer the assets to the pair, then call mint on the pair. The only difference is the addLiquidityEth function will wrap the Ether into WETH first.
 
-![uniswap add liquidity with eth and weth](https://static.wixstatic.com/media/935a00_a817986edc7e440497a0fbd4032024fc~mv2.jpg/v1/fill/w_740,h_531,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_a817986edc7e440497a0fbd4032024fc~mv2.jpg)
+![uniswap add liquidity with eth and weth](https://cdn.rareskills.io/github-images/d116da08ce254b2b-935a00_a817986edc7e440497a0fbd4032024fc_mv2.jpg)
 
 ## Removing Liquidity
 
@@ -88,7 +88,7 @@ Remove liquidity calls burn but uses parameters `amountAMin` and `amountBMin` (<
 
 The function `removeLiquidityEth` calls `removeLiquidity` (<span style="color: green;">green highlight</span>) but sets the router as the recipient of the tokens. The regular ERC20 token is then transferred to the liquidity provider, and the WETH is unwrapped to ETH, then sent back to the liquidity provider.
 
-![uniswap v2 router remove liquidity](https://static.wixstatic.com/media/935a00_beaa1435518c4bbbbc38930b794d0237~mv2.jpg/v1/fill/w_740,h_510,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_beaa1435518c4bbbbc38930b794d0237~mv2.jpg)
+![uniswap v2 router remove liquidity](https://cdn.rareskills.io/github-images/fe595ece56fd35fe-935a00_beaa1435518c4bbbbc38930b794d0237_mv2.jpg)
 
 ### removeLiquidityWithPermit() and removeLiquidityETHWithPermit()
 
@@ -98,11 +98,11 @@ On line 109 in the file above with the <span style="color: gray;">gray comment</
 
 To handle fee on transfer tokens, the router cannot directly do it's calculations on arguments like `amountIn()` (for swap) or `liquidity()` (for removing liquidity). Adding liquidity is not affected by fee on transfer tokens because the user is only credited for what they actually transfer to the pair.
 
-![uniswap v2 router supporting fee on transfer tokens](https://static.wixstatic.com/media/935a00_616774d489ad4441bfb48f65d4a53336~mv2.jpg/v1/fill/w_740,h_368,al_c,q_80,usm_0.66_1.00_0.01,enc_auto/935a00_616774d489ad4441bfb48f65d4a53336~mv2.jpg)
+![uniswap v2 router supporting fee on transfer tokens](https://cdn.rareskills.io/github-images/ad19b351b705a485-935a00_616774d489ad4441bfb48f65d4a53336_mv2.jpg)
 
   
 
-![uniswap v2 supporting fee on transfer for removing liquidity](https://static.wixstatic.com/media/935a00_24162771cb5345529fec449bcc7e8b81~mv2.jpg/v1/fill/w_740,h_516,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_24162771cb5345529fec449bcc7e8b81~mv2.jpg)
+![uniswap v2 supporting fee on transfer for removing liquidity](https://cdn.rareskills.io/github-images/9c6ea4096ac7cfc1-935a00_24162771cb5345529fec449bcc7e8b81_mv2.jpg)
 
 ## Wrappers around the UniswapV2Library
 

@@ -78,7 +78,7 @@ pragma solidity 0.8.17;// optimizer: 200 runscontract Minimal {
 
 To get the compilation result, we can copy the "input" field from remix after executing the deployment transaction.
 
-![extract contract creation bytecode](https://static.wixstatic.com/media/935a00_25371a89bdbb40228a009c0da2704f5c~mv2.png/v1/fill/w_740,h_399,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_25371a89bdbb40228a009c0da2704f5c~mv2.png)
+![extract contract creation bytecode](https://cdn.rareskills.io/github-images/1bf363abd87a6f2c-935a00_25371a89bdbb40228a009c0da2704f5c_mv2.png)
 extract contract creation bytecode
 
 When we copy the highlighted field, we get
@@ -89,7 +89,7 @@ When we copy the highlighted field, we get
 
 This is of course rather hard to read. However, we can break it into two parts.
 
-![Init code and runtime code highlighted](https://static.wixstatic.com/media/935a00_b7ef73f4ed484fea99a315c0efd0f691~mv2.png/v1/fill/w_740,h_240,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_b7ef73f4ed484fea99a315c0efd0f691~mv2.png)
+![Init code and runtime code highlighted](https://cdn.rareskills.io/github-images/5865482485831803-935a00_b7ef73f4ed484fea99a315c0efd0f691_mv2.png)
 
 It might seem like we split the bytecode in a random place, but it will be explained more clearly later.
 
@@ -142,7 +142,7 @@ Let's look at the bytecode when the constructor is not payable and see the diffe
 
 Breaking this down into the init and runtime codes, we have
 
-![Init code and runtime code of a non-payable constructor empty contract](https://static.wixstatic.com/media/935a00_87200a2c332346488c67cc4d575205c7~mv2.png/v1/fill/w_740,h_148,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_87200a2c332346488c67cc4d575205c7~mv2.png)
+![Init code and runtime code of a non-payable constructor empty contract](https://cdn.rareskills.io/github-images/02d235d8ac91b465-935a00_87200a2c332346488c67cc4d575205c7_mv2.png)
 
 Let's lay out the payable and non-payable init code side by side.
 
@@ -291,7 +291,7 @@ The output creation code is
 
 This can be separated as
 
-![init code and runtime code of a non-empty smart contract](https://static.wixstatic.com/media/935a00_68b8fbe1bbfa4712bdfba5ca1ab2759a~mv2.png/v1/fill/w_740,h_212,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_68b8fbe1bbfa4712bdfba5ca1ab2759a~mv2.png)
+![init code and runtime code of a non-empty smart contract](https://cdn.rareskills.io/github-images/5bb98f1184d2f72c-935a00_68b8fbe1bbfa4712bdfba5ca1ab2759a_mv2.png)
 
 Let's look at the runtime code in detail
 

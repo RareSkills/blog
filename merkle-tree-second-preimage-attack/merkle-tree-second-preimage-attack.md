@@ -21,7 +21,7 @@ We refer to `h(x)` to be the hash of x. `h(x + y)` is the hash of the concatenat
 
 Suppose we wish to create a proof for leaf 2 (`ℓ₂`) in the tree below. The leaf will be `ℓ₂`, and the proof will be `\[h(ℓ₁), h(b), h(f)\]`. The values a, b, c, …, g are the concatenation of the child values. We accept the proof if `h(g)` equals the Merkle root.
 
-![Merkle tree with Merkle proof](https://static.wixstatic.com/media/935a00_c3c84938cff54f0f93b905ecbc65ca91~mv2.jpg/v1/fill/w_740,h_555,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_c3c84938cff54f0f93b905ecbc65ca91~mv2.jpg)
+![Merkle tree with Merkle proof](https://cdn.rareskills.io/github-images/5d88693ffb9bfe5e-935a00_c3c84938cff54f0f93b905ecbc65ca91_mv2.jpg)
 
 The proof will be `\[h(ℓ₁), h(b), h(f)\]` which are marked in green. The proof to the root is
 
@@ -36,7 +36,7 @@ return root == h(g)
 
 What if the attacker provides a as a leaf and `\[h(b), h(f)\]` as the proof?
 
-![second preimage attack](https://static.wixstatic.com/media/935a00_1d68bb1b01e04adfbf7a343850df7c75~mv2.jpg/v1/fill/w_740,h_555,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_1d68bb1b01e04adfbf7a343850df7c75~mv2.jpg)
+![second preimage attack](https://cdn.rareskills.io/github-images/3e3199fa1a9fffd2-935a00_1d68bb1b01e04adfbf7a343850df7c75_mv2.jpg)
 
 The contract will see `a` as a leaf, where `a = h(ℓ₁), h(ℓ₂))`. If the proof is `[h(b), h(f)]`, the Merkle proof will be accepted as valid.
 
@@ -50,7 +50,7 @@ So how to we prevent this from happening?
 
 In the OpenZeppelin Merkle tree library, we see the warning in the comments along with some solutions. We explain their solutions in the following sections.
 
-![openZeppelin warnings](https://static.wixstatic.com/media/935a00_f4837d828df44f6f923b590367d7119e~mv2.png/v1/fill/w_740,h_477,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_f4837d828df44f6f923b590367d7119e~mv2.png)
+![openZeppelin warnings](https://cdn.rareskills.io/github-images/3e209c48d9966d1d-935a00_f4837d828df44f6f923b590367d7119e_mv2.png)
 
 The following two sections explain how these two solutions prevent the issue.
 
@@ -74,7 +74,7 @@ Instead of using a different hash function (such as via a [precompile](https://r
 
 We've used <span style="color:Green">green underlines</span> to show where the hash is taken twice to construct the leaf node from the underlying data
 
-![double hash openzeppelin](https://static.wixstatic.com/media/935a00_e62a00f0a24e4dd887b3a556d778a26c~mv2.png/v1/fill/w_740,h_561,al_c,q_90,usm_0.66_1.00_0.01,enc_auto/935a00_e62a00f0a24e4dd887b3a556d778a26c~mv2.png)
+![double hash openzeppelin](https://cdn.rareskills.io/github-images/59987846cb477ea7-935a00_e62a00f0a24e4dd887b3a556d778a26c_mv2.png)
 
 Note that the _library_ does not force you to apply the hash twice — in fact it does not force you to hash the leaf at all! Not hashing the leaf can open up attack vectors beyond the second preimage attack — see the practice problem at the end.
 

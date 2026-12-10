@@ -6,7 +6,7 @@ For example, if we wanted to supply Ether, LINK, and wBTC as collateral and borr
 
 We can also reduce the collateral holdings and withdraw a loan in one transaction as the screenshot below demonstrates. This of course assumes that we stay within the collateral factor limits.
 
-![bulker example](https://static.wixstatic.com/media/935a00_40cc6de5a1fb4935940e6ed55107a3b3~mv2.png/v1/fill/w_666,h_691,al_c,q_90,usm_0.66_1.00_0.01,enc_auto/935a00_40cc6de5a1fb4935940e6ed55107a3b3~mv2.png)
+![bulker example](https://cdn.rareskills.io/github-images/b7c6ff8bbfa63a51-935a00_40cc6de5a1fb4935940e6ed55107a3b3_mv2.png)
 
 ## invoke()
 
@@ -20,7 +20,7 @@ The bulker does not behave like a traditional multicall where it accepts a list 
 -   claim accumulated COMP rewards. The underlying function claimReward will interact with the [reward contract](https://github.com/compound-finance/comet/blob/main/contracts/CometRewards.sol) instead of the main lending contract (Comet.sol).
 
 
-![invoke function](https://static.wixstatic.com/media/935a00_5344e6d6cf814662b7d3225f03e0dd85~mv2.png/v1/fill/w_666,h_551,al_c,q_90,usm_0.66_1.00_0.01,enc_auto/935a00_5344e6d6cf814662b7d3225f03e0dd85~mv2.png)
+![invoke function](https://cdn.rareskills.io/github-images/ef0a0930e89ac09c-935a00_5344e6d6cf814662b7d3225f03e0dd85_mv2.png)
 
 Invoke will loop through the actions and call Comet (or the rewards contract) with the arguments supplied.
 
@@ -38,7 +38,7 @@ The bulker never holds the tokens of the user. Instead, the user gives approval 
 
 In the case where users accidentally transfer tokens to the bulker, an admin can remove the tokens. Note we have separate functions to remove ETH that is stuck and ERC-20 tokens that are stuck.
 
-![sweepToken function](https://static.wixstatic.com/media/935a00_253fa5344162490ca147520d3eaa5a22~mv2.png/v1/fill/w_666,h_485,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_253fa5344162490ca147520d3eaa5a22~mv2.png)
+![sweepToken function](https://cdn.rareskills.io/github-images/4bd31d024af21435-935a00_253fa5344162490ca147520d3eaa5a22_mv2.png)
 
 ## Handling non-standard ERC-20 tokens
 
@@ -46,17 +46,17 @@ One of the most common deviations from the ERC-20 token specification is not ret
 
 To handle both situations when dealing with ERC-20 assets, Compound implements the code below:
 
-![handling non-standard erc20 tokens](https://static.wixstatic.com/media/935a00_09ba74d20e7f47fc86e8967deba37c5b~mv2.png/v1/fill/w_666,h_245,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_09ba74d20e7f47fc86e8967deba37c5b~mv2.png)
+![handling non-standard erc20 tokens](https://cdn.rareskills.io/github-images/4564faca83760d0e-935a00_09ba74d20e7f47fc86e8967deba37c5b_mv2.png)
 
 There is no return value of IERC20NonStandard — it will revert if dealing with a non-standard ERC-20 token. To handle the possibility that this is actually a standard ERC-20 token, the case where the return data size is 32 bytes will signify that the token did return a value. If the returned value is 1, it succeeded, and otherwise failed. The different scenarios are captured in the matrix below.
 
-![An image of different scenario matrix](https://static.wixstatic.com/media/935a00_7a8c7c122a1a445791cab21cfa5a2e51~mv2.png/v1/fill/w_666,h_193,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_7a8c7c122a1a445791cab21cfa5a2e51~mv2.png)
+![An image of different scenario matrix](https://cdn.rareskills.io/github-images/65193e4855eb34dd-935a00_7a8c7c122a1a445791cab21cfa5a2e51_mv2.png)
 
 Essentially, we succeed on the cases where the (token does not revert AND returns nothing) OR (token does not revert AND returns true). We fail on cases where (token reverts) OR (token does not revert AND returns false).
 
 The [IERC20Nonstandard interface](https://github.com/compound-finance/comet/blob/main/contracts/IERC20NonStandard.sol) simply defines an ERC20 token that does not return any booleans.
 
-![nonstandard erc20 interface](https://static.wixstatic.com/media/935a00_0eeb710ebd434d5090c72caafe1f50fb~mv2.png/v1/fill/w_666,h_269,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_0eeb710ebd434d5090c72caafe1f50fb~mv2.png)
+![nonstandard erc20 interface](https://cdn.rareskills.io/github-images/a54182b4bf1082ab-935a00_0eeb710ebd434d5090c72caafe1f50fb_mv2.png)
 
 ## Practice problems
 

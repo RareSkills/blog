@@ -16,7 +16,7 @@ However, suppose a wallet calls smart `contract A` which then calls smart `contr
 
 From `contract B`’s perspective, `msg.sender` is `contract A` and the wallet is `tx.origin`. Clearly, `msg.sender` will not equal `tx.origin` inside of `contract B`. The diagram below illustrates the relationship:
 
-![A Diagram showing the msg.sender and tx.origin when a wallet directly calls a contract and when a wallet calls a smart through another smart contract.](https://static.wixstatic.com/media/706568_0217596ae80e4414934e26a71ebe5dad~mv2.jpg/v1/fill/w_592,h_444,al_c,q_80,usm_0.66_1.00_0.01,enc_auto/706568_0217596ae80e4414934e26a71ebe5dad~mv2.jpg)
+![A Diagram showing the msg.sender and tx.origin when a wallet directly calls a contract and when a wallet calls a smart through another smart contract.](https://cdn.rareskills.io/github-images/1b6cf6e7d65992cd-706568_0217596ae80e4414934e26a71ebe5dad_mv2.jpg)
 
 By checking if `msg.sender == tx.origin`, the smart contract can detect if the incoming call is from a smart contract or from a wallet.
 
@@ -83,7 +83,7 @@ As such, some token standards take steps to prevent this from happening.
 
 The [ERC-721](https://rareskills.io/post/erc721) with the `safeTransferFrom` function for example will check if the address being transferred to is a smart contract (using the `code.length` trick).
 
-![A code snippet of the checkOnERC721Received function highlighting the code.length if statement](https://static.wixstatic.com/media/706568_55ba9c2653f8419a83912b74f96dc4fc~mv2.png/v1/fill/w_592,h_372,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/706568_55ba9c2653f8419a83912b74f96dc4fc~mv2.png)
+![A code snippet of the checkOnERC721Received function highlighting the code.length if statement](https://cdn.rareskills.io/github-images/8627dc163ecf751d-706568_55ba9c2653f8419a83912b74f96dc4fc_mv2.png)
 
 ([original code](https://github.com/OpenZeppelin/openzeppelin-contracts/blob/master/contracts/token/ERC721/utils/ERC721Utils.sol#L22))
 

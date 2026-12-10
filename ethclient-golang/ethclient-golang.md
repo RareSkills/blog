@@ -11,7 +11,7 @@ This tutorial shows how to use ethclient for actions where the ethclient support
 
 As the diagram below illustrates, sometimes we can accomplish an action by using an API in ethclient, but sometimes we have to craft the RPC call ourselves:
 
-![Diagram of an app using ethclient for a json-rpc call](https://static.wixstatic.com/media/706568_24a0e0b23a0346a28190e237ebeb7ee4~mv2.png/v1/fill/w_592,h_173,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/706568_24a0e0b23a0346a28190e237ebeb7ee4~mv2.png)
+![Diagram of an app using ethclient for a json-rpc call](https://cdn.rareskills.io/github-images/0732f3002356786a-706568_24a0e0b23a0346a28190e237ebeb7ee4_mv2.png)
 
 At the end of the tutorial, we will show how to execute a blob transaction, which Ethereum recently added support for in the Decun upgrade.
 
@@ -44,7 +44,7 @@ go mod init eth-rpc
 
 We just created our project module. If that was successful, you should see a 'go.mod' file that looks like this
 
-![Image of code in go.mod file upon successful installation](https://static.wixstatic.com/media/706568_84c858b18c5447818ea40cbd7c71cb0e~mv2.png/v1/fill/w_592,h_82,al_c,lg_1,q_85,enc_auto/706568_84c858b18c5447818ea40cbd7c71cb0e~mv2.png)
+![Image of code in go.mod file upon successful installation](https://cdn.rareskills.io/github-images/f31eac4d45e00d8a-706568_84c858b18c5447818ea40cbd7c71cb0e_mv2.png)
 
 Install the necessary dependencies:
 
@@ -158,7 +158,7 @@ We will be using this command going forward.
 
 After running the command, the suggested gas price should be printed on the terminal. Note that it is in Wei.
 
-![Image of suggested gas price using ethclient](https://static.wixstatic.com/media/706568_9862840b5938498e8c9a92bd5f5c4de5~mv2.png/v1/fill/w_592,h_62,al_c,lg_1,q_85,enc_auto/706568_9862840b5938498e8c9a92bd5f5c4de5~mv2.png)
+![Image of suggested gas price using ethclient](https://cdn.rareskills.io/github-images/4efc1d7d8a1f69fd-706568_9862840b5938498e8c9a92bd5f5c4de5_mv2.png)
 
 ### 2. Estimate gas usage of a transaction
 
@@ -245,7 +245,7 @@ Run the code with `go run .`
 
 We should get this:
 
-![Image of suggested gas price for a specific transaction using ethclient](https://static.wixstatic.com/media/706568_5725ec7860e342acac1ee48728be4cf3~mv2.png/v1/fill/w_592,h_58,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/706568_5725ec7860e342acac1ee48728be4cf3~mv2.png)
+![Image of suggested gas price for a specific transaction using ethclient](https://cdn.rareskills.io/github-images/f588cbd9fe366e34-706568_5725ec7860e342acac1ee48728be4cf3_mv2.png)
 
 ### 3. Constructing an EIP1559 raw transaction
 
@@ -422,7 +422,7 @@ Run the code with **`go run .`**
 
 We should get the raw transaction, as shown below:
 
-![image of a raw transcation using ethclient](https://static.wixstatic.com/media/706568_f387400bfe4142a8a76ae10452c8c4f1~mv2.png/v1/fill/w_592,h_127,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/706568_f387400bfe4142a8a76ae10452c8c4f1~mv2.png)
+![image of a raw transcation using ethclient](https://cdn.rareskills.io/github-images/80d0aafc08871460-706568_f387400bfe4142a8a76ae10452c8c4f1_mv2.png)
 
 
 We will propagate a raw transaction to the network in the next section.
@@ -586,7 +586,7 @@ func main() {
 
 Run with **`go run .`**
 
-![Image of Raw Transaction Receipt using EthClient](https://static.wixstatic.com/media/706568_8ec51bf2212d4d85a4723fafd62966b4~mv2.png/v1/fill/w_592,h_399,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/706568_8ec51bf2212d4d85a4723fafd62966b4~mv2.png)
+![Image of Raw Transaction Receipt using EthClient](https://cdn.rareskills.io/github-images/bef1e7d80c32fd1b-706568_8ec51bf2212d4d85a4723fafd62966b4_mv2.png)
 
 We can see the transaction receipt in the image above
 
@@ -700,7 +700,7 @@ func main() {
 
 You should get this when you run the code:
 
-![Terminal output of verifying a signature using ethclient](https://static.wixstatic.com/media/706568_3f7f8a65423340bba6b47c481cddf2c6~mv2.png/v1/fill/w_592,h_66,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/706568_3f7f8a65423340bba6b47c481cddf2c6~mv2.png)
+![Terminal output of verifying a signature using ethclient](https://cdn.rareskills.io/github-images/1d9e92dc9aee51b6-706568_3f7f8a65423340bba6b47c481cddf2c6_mv2.png)
 
 ### 5. Verifying signatures of signed Ethereum messages
 
@@ -789,7 +789,7 @@ func main() {
 
 We can now confirm if the private key signed the message, which it did. Run go run .:
 
-![Terminal output of a signed message by a private key using verifySig ](https://static.wixstatic.com/media/706568_51ab86f01b4b4e999bf6f72449392de2~mv2.png/v1/fill/w_592,h_30,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/706568_51ab86f01b4b4e999bf6f72449392de2~mv2.png)
+![Terminal output of a signed message by a private key using verifySig ](https://cdn.rareskills.io/github-images/c2da7a69ec0192bf-706568_51ab86f01b4b4e999bf6f72449392de2_mv2.png)
 
 **Exercise**: Pass a different message to the verifySig function. You should get: `0x571B102323C3b8B8Afb30619Ac1d36d85359fb84 did not sign Hello Ethereum!`, because of incorrect data.
 
@@ -869,7 +869,7 @@ func main() {
 
 `go run .` the program, you should see this:
 
-![Terminal output image of an account's nonce using eth_getTransactionCount](https://static.wixstatic.com/media/706568_2aa402d39e5b40919fdecb88eada67ee~mv2.png/v1/fill/w_592,h_54,al_c,lg_1,q_85,enc_auto/706568_2aa402d39e5b40919fdecb88eada67ee~mv2.png)
+![Terminal output image of an account's nonce using eth_getTransactionCount](https://cdn.rareskills.io/github-images/03d889af1e7b52ac-706568_2aa402d39e5b40919fdecb88eada67ee_mv2.png)
 
 
 ### 7. Tracing a Transaction
@@ -990,13 +990,13 @@ Note that the Sepolia RPC URL in the sepoliaRpcUrl variable does not support the
 
 After running the program, we should see the call trace.
 
-![Image of trace result using ots_traceTransaction](https://static.wixstatic.com/media/706568_ecf5e50e8e2f4c4a80d3132e4d923045~mv2.png/v1/fill/w_592,h_585,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/706568_ecf5e50e8e2f4c4a80d3132e4d923045~mv2.png)
+![Image of trace result using ots_traceTransaction](https://cdn.rareskills.io/github-images/61f0fbbceec2ed02-706568_ecf5e50e8e2f4c4a80d3132e4d923045_mv2.png)
 
 **Exercise**: Modify the traceTx function to use Geth's `debug_traceTransaction` with the previously demonstrated callTracer config. Use the sepoliaRpcUrl and a corresponding Sepolia transaction hash for the trace.
 
 You should see a slightly different trace output than the previous one that looks like this:
 
-![Image of Trace Result using Geth's debug_traceTransaction](https://static.wixstatic.com/media/706568_37fa1f5c1c3343aa87a69220ebb45a18~mv2.png/v1/fill/w_592,h_446,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/706568_37fa1f5c1c3343aa87a69220ebb45a18~mv2.png)
+![Image of Trace Result using Geth's debug_traceTransaction](https://cdn.rareskills.io/github-images/fbeb6f55dade224b-706568_37fa1f5c1c3343aa87a69220ebb45a18_mv2.png)
 
 ### 8. Create and send EIP-4844 blob transaction
 
@@ -1263,7 +1263,7 @@ Before running our program, temporarily comment out the sendRawTransaction and t
 
 After doing that, run with **`go run .`**. You should get the transaction hash.
 
-![Terminal Image of a Blob Transaction Hash](https://static.wixstatic.com/media/706568_4f6954ef99784ca581955c5daae32d76~mv2.png/v1/fill/w_592,h_34,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/706568_4f6954ef99784ca581955c5daae32d76~mv2.png)
+![Terminal Image of a Blob Transaction Hash](https://cdn.rareskills.io/github-images/0c7ab1f7c0b54150-706568_4f6954ef99784ca581955c5daae32d76_mv2.png)
 
 You can look it up on Etherscan, here is the one I made:
 

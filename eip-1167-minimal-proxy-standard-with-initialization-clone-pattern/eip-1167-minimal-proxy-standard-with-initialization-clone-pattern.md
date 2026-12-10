@@ -1,6 +1,6 @@
 # EIP-1167: Minimal Proxy Standard with Initialization (Clone pattern)
 
-![clones](https://static.wixstatic.com/media/935a00_ab231f835070402e9b8e73bcc5037668~mv2.jpg/v1/fill/w_740,h_475,al_c,q_80,usm_0.66_1.00_0.01,enc_auto/935a00_ab231f835070402e9b8e73bcc5037668~mv2.jpg)
+![clones](https://cdn.rareskills.io/github-images/8de0a254cdd8f7c9-935a00_ab231f835070402e9b8e73bcc5037668_mv2.jpg)
 Image from https://pixabay.com/photos/stormtrooper-star-wars-lego-storm-2899993/
 
 ## Introduction
@@ -51,7 +51,7 @@ The dummy address: `0xbebebebebebebebebebebebebebebebebebebebe` is replaced with
 
 Let's break it down.
 
-![bytecode of the clone contract with regions of the bytecode highlighted](https://static.wixstatic.com/media/935a00_bbb238c84bbc4100aaf93e61ef956a86~mv2.png/v1/fill/w_740,h_128,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_bbb238c84bbc4100aaf93e61ef956a86~mv2.png)
+![bytecode of the clone contract with regions of the bytecode highlighted](https://cdn.rareskills.io/github-images/eb736256a4c0623a-935a00_bbb238c84bbc4100aaf93e61ef956a86_mv2.png)
 
 ### The init code section
 

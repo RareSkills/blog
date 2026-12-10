@@ -42,7 +42,7 @@ To understand the proposed methodology, the reader should be familiar with the f
 
 If we want to substantially beat ECDSA, we need to find a different cryptographic algorithm that allows for the proof of set membership. ECDSA is actually the newer, cooler version of the original digital signature algorithm, RSA. ECDSA relies on discrete logarithms over elliptic curves being hard (hence the name – elliptic curve digital signature algorithm). RSA (named after its authors, Rivest, Shamir, Adleman) relies on large integers being hard to factor. In terms of age, RSA was published in the 1970s, but ECDSA became a formal specification in the early 2000s.
 
-![Admiral Piett approves of RSA cryptography](https://static.wixstatic.com/media/b09095_e8b9d06bc1134d3f84d29dd2e83c4ce5~mv2.png/v1/fill/w_728,h_493,al_c,lg_1,q_85,enc_auto/b09095_e8b9d06bc1134d3f84d29dd2e83c4ce5~mv2.png)
+![Admiral Piett approves of RSA cryptography](https://cdn.rareskills.io/github-images/6e610f7e6ba751dc-b09095_e8b9d06bc1134d3f84d29dd2e83c4ce5_mv2.png)
 Admiral Piett approves of RSA cryptography
 
 We will not explain RSA in detail here, but some prerequisites are in order.

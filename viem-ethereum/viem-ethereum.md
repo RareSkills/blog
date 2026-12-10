@@ -16,7 +16,7 @@ Here’s an outline of the tutorial:
 
 A showcase of what you’ll build:
 
-![viem typescript demo dapp](https://static.wixstatic.com/media/935a00_f58f30a2b40a4d31aab773b095694c38~mv2.png/v1/fill/w_666,h_439,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_f58f30a2b40a4d31aab773b095694c38~mv2.png)
+![viem typescript demo dapp](https://cdn.rareskills.io/github-images/9525818017df09c6-935a00_f58f30a2b40a4d31aab773b095694c38_mv2.png)
 
 [Full code in Git Repository](https://github.com/AymericRT/viemtutorial.git)
 
@@ -514,11 +514,11 @@ When you click the button, it should initiate a connection to your wallet. Once 
 npm run dev
 ```
 
-![viem connect wallet](https://static.wixstatic.com/media/935a00_87d0b6e917ab4b6d9aa0a5758d39fdd9~mv2.png/v1/fill/w_666,h_454,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_87d0b6e917ab4b6d9aa0a5758d39fdd9~mv2.png)
+![viem connect wallet](https://cdn.rareskills.io/github-images/199ee18053ce6793-935a00_87d0b6e917ab4b6d9aa0a5758d39fdd9_mv2.png)
 
 After the button is clicked, the following will show:
 
-![viem showing connected address](https://static.wixstatic.com/media/935a00_4a990af10c7342349ab08f07a72c0e2d~mv2.png/v1/fill/w_666,h_423,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_4a990af10c7342349ab08f07a72c0e2d~mv2.png)
+![viem showing connected address](https://cdn.rareskills.io/github-images/7bc3fae757da99c9-935a00_4a990af10c7342349ab08f07a72c0e2d_mv2.png)
 
 ## Part 2: Transferring Crypto with React + Viem
 
@@ -613,7 +613,7 @@ export default function Home() {
 
 Your browser should look like this now!
 
-![viem send transaction](https://static.wixstatic.com/media/935a00_7a03df653a83485ebeccac4b0eded604~mv2.png/v1/fill/w_666,h_493,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_7a03df653a83485ebeccac4b0eded604~mv2.png)
+![viem send transaction](https://cdn.rareskills.io/github-images/bc61fdcb32cdd85a-935a00_7a03df653a83485ebeccac4b0eded604_mv2.png)
 
 ## Part 3: Minting an NFT with React + Viem
 
@@ -849,7 +849,7 @@ export default function MintButton() {
 
 Congratulations on finishing this tutorial! Your final product should look like this:
 
-![viem mint NFT](https://static.wixstatic.com/media/935a00_897b17a5855c4b0c8951b673e3e4d8e3~mv2.png/v1/fill/w_666,h_459,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_897b17a5855c4b0c8951b673e3e4d8e3~mv2.png)
+![viem mint NFT](https://cdn.rareskills.io/github-images/329069eb2076ae3d-935a00_897b17a5855c4b0c8951b673e3e4d8e3_mv2.png)
 
 ### Authorship
 

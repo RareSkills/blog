@@ -1,6 +1,6 @@
 # ZK-addition-dapp with Noir and Nextjs
 
-![ZK Dapp Game built with Noir and Next.js](https://static.wixstatic.com/media/6e1afa_d8f9270372b34b4aa443502f98a41aed~mv2.jpg/v1/fill/w_1332,h_697,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/6e1afa_d8f9270372b34b4aa443502f98a41aed~mv2.jpg)
+![ZK Dapp Game built with Noir and Next.js](https://cdn.rareskills.io/github-images/e8d64da250bf8623-6e1afa_d8f9270372b34b4aa443502f98a41aed_mv2.jpg)
 
 We will demonstrate a step-by-step exploration of a basic zk-dapp designed for verifying additions. This application enables users to prove that the sum of two numbers, X and Y, equals Z without disclosing the actual numbers on the blockchain. Although solving this problem does not necessarily demand zero-knowledge proofs, we will utilize them in this example to maintain simplicity and enhance comprehension.
 

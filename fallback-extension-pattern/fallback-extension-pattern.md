@@ -12,7 +12,7 @@ We put `baz()` in the _extension_ contract. When we call `baz()` on the main con
 
 For this pattern to work, both the primary contract and the extension contract need an identical storage layout. A simple way to accomplish this is to put _all_ the storage variables (no exceptions!) into a single contract. Then both the primary contract and the extension contract inherit from that. Here is an example:
 
-![An image of a pattern](https://static.wixstatic.com/media/935a00_a7da77bd1f83444d97d233e0b8de36a5~mv2.png/v1/fill/w_740,h_795,al_c,q_90,usm_0.66_1.00_0.01,enc_auto/935a00_a7da77bd1f83444d97d233e0b8de36a5~mv2.png)
+![An image of a pattern](https://cdn.rareskills.io/github-images/846c9a3516ca15b6-935a00_a7da77bd1f83444d97d233e0b8de36a5_mv2.png)
 
 ## Changing the extension
 

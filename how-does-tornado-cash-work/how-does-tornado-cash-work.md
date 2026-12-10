@@ -1,6 +1,6 @@
 # How Tornado Cash Works (Line by Line for Devs)
 
-![tornado cash tutorial by rareskills](https://static.wixstatic.com/media/935a00_8fb7ab406b7c430dafcdff2f004b56c7~mv2.png/v1/fill/w_740,h_493,al_c,q_90,usm_0.66_1.00_0.01,enc_auto/935a00_8fb7ab406b7c430dafcdff2f004b56c7~mv2.png)
+![tornado cash tutorial by rareskills](https://cdn.rareskills.io/github-images/d9eb1cc071d30c71-935a00_8fb7ab406b7c430dafcdff2f004b56c7_mv2.png)
 
 ## Introduction to Tornado Cash
 
@@ -46,7 +46,7 @@ In the context of RSA, you can think of the public key being the result of the c
 
 The computation and output are public. We agree that we are using a certain hash function and got a certain output. The proof "hides" the input that was used and only proves the hash function was executed and produced the output.
 
-![zero knowledge proof flowchart](https://static.wixstatic.com/media/935a00_84da717f7427457d8018eed3bfc6a9ee~mv2.png/v1/fill/w_740,h_740,al_c,q_90,usm_0.66_1.00_0.01,enc_auto/935a00_84da717f7427457d8018eed3bfc6a9ee~mv2.png)
+![zero knowledge proof flowchart](https://cdn.rareskills.io/github-images/83984d470f1273f5-935a00_84da717f7427457d8018eed3bfc6a9ee_mv2.png)
 
 Given only the proof a verifier can **not** calculate the `public_output`. The verification step does not conduct the calculation, it only verifies that the claimed calculation that produces the public output based on the proof.
 
@@ -58,7 +58,7 @@ Fundamentally, Tornado Cash’s strategy for anonymization is mixing, similar to
 
 Imagine 100 people put one dollar bills into a pile. Then 100 different people show up a day later and each withdraw a one dollar bill. In this scheme, we have no idea who the original depositors were trying to send the money to.
 
-![cryptocurrency mixer](https://static.wixstatic.com/media/935a00_9d9def80d2ed462ead091b08af0b9996~mv2.png/v1/fill/w_740,h_740,al_c,q_90,usm_0.66_1.00_0.01,enc_auto/935a00_9d9def80d2ed462ead091b08af0b9996~mv2.png)
+![cryptocurrency mixer](https://cdn.rareskills.io/github-images/1adb1d0606cfcd00-935a00_9d9def80d2ed462ead091b08af0b9996_mv2.png)
 
 There is an obvious problem that if _anyone_ could take the cash out of the pile, it will quickly get stolen. But if we try to leave some metadata behind about who is allowed to withdraw, then that will give away who the depositor is trying to send money to.
 
@@ -200,7 +200,7 @@ Remember, zero knowledge proof verification cannot compute the nullifier given t
 
 You can see this logic in the Tornado Cash [withdraw function](https://github.com/tornadocash/tornado-core/blob/master/contracts/Tornado.sol#L79) screenshotted below.
 
-![tornado cash withdraw function source code](https://static.wixstatic.com/media/935a00_036bdf19c4094319aac7a3d0b0b5a2f3~mv2.png/v1/fill/w_740,h_408,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_036bdf19c4094319aac7a3d0b0b5a2f3~mv2.png)
+![tornado cash withdraw function source code](https://cdn.rareskills.io/github-images/be2ed952adf861d1-935a00_036bdf19c4094319aac7a3d0b0b5a2f3_mv2.png)
 
 Let’s summarize. The user must prove
 - they know the preimage of the leaf
@@ -221,7 +221,7 @@ An incremental Merkle Tree is a Merkle Tree of fixed depth where each leaf start
 
 The animation below demonstrates an incremental Merkle Tree of depth 3, which can hold up to 8 leaves. In keeping with our domain terminology for Tornado Cash, we call these "commitments" labeled with the variable $C_i$.
 
-![incremental merkle tree animation](https://static.wixstatic.com/media/935a00_b974bc021cd64fb3860ef2d886ea72b8~mv2.gif)
+![incremental merkle tree animation](https://cdn.rareskills.io/github-images/3ab3fb8c0250f4b6-935a00_b974bc021cd64fb3860ef2d886ea72b8_mv2.gif)
 
 Here are some important features of an incremental Merkle tree
 
@@ -243,7 +243,7 @@ Since all of the leaves start off as zero, a significant amount of the work goin
 
 See the image below and note how much computation is repeated when all the leaves are zero:
 
-![numbered leaves for an incremental merkle tree](https://static.wixstatic.com/media/935a00_671a141c39f345e3931bd5b36e3945e9~mv2.png/v1/fill/w_740,h_740,al_c,q_90,usm_0.66_1.00_0.01,enc_auto/935a00_671a141c39f345e3931bd5b36e3945e9~mv2.png)
+![numbered leaves for an incremental merkle tree](https://cdn.rareskills.io/github-images/d726f701847db6a2-935a00_671a141c39f345e3931bd5b36e3945e9_mv2.png)
 
 Most of the leaf-pairs are going to be the concatenation of `bytes32(0)` and `bytes32(0)`. Then that hash is going to be concantenated with an identical hash from the sister subtree, and so forth and so on.
 
@@ -303,7 +303,7 @@ Tornado Cash doesn’t actually use the `hash(bytes32(0))` as the empty value, i
 Consider the case where we add the second deposit. We’ve already computed the hash of the first deposit. That hash gets cached in a mapping Tornado Cash calls `filledSubtrees`. A `filledSubtree` is simply a subtree in the Merkle Tree where all of the leaves are non-zero. We call that fs in the animation below:
 
 
-![incremental merkle tree animation for filled subtrees](https://static.wixstatic.com/media/935a00_f3462b2b97724b6194ec9375062306eb~mv2.gif)
+![incremental merkle tree animation for filled subtrees](https://cdn.rareskills.io/github-images/979e1c8f42981b51-935a00_f3462b2b97724b6194ec9375062306eb_mv2.gif)
 
 The point is, any time you need an intermediate hash on the left, it’s already been computed for you.
 
@@ -325,13 +325,13 @@ For example, we take a new commitment hash and add it as a leaf. In the node abo
 
 Here is the trick: every even indexed node is a left child, and every odd indexed node is a right child. This is true for the leaf nodes and for every level of the tree. You can see this pattern in the diagram below.
 
-![numbered leaves for an incremental merkle tree](https://static.wixstatic.com/media/935a00_ecefba6546ec40e1ab09591d881ec173~mv2.png/v1/fill/w_740,h_416,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_ecefba6546ec40e1ab09591d881ec173~mv2.png)
+![numbered leaves for an incremental merkle tree](https://cdn.rareskills.io/github-images/585d447052b32fdd-935a00_ecefba6546ec40e1ab09591d881ec173_mv2.png)
 
 Let’s get an intuition for the pattern. If the zeroth leaf is being inserted, then we are only going to hash right on the way to the root. `0 ÷ 2` will remain zero, and zero is an even number using the definition above. Because zero is even, we will always hash right on our way to the root.
 
 Now let’s look at the other extreme case. When the last leaf is inserted, one must always hash left on the way to the root. Every node on the way to the top is odd. This pattern generalizes to every node in the middle; starting with the index of the leaf and repeatedly dividing by two as we go up the tree will tell us if we are on a left child or on a right child. The following animation illustrates that we hash left when we are on an odd node and hash right when we are on an even node:
 
-![incremental merkle tree algorithm to hash left or right](https://static.wixstatic.com/media/935a00_f3462b2b97724b6194ec9375062306eb~mv2.gif)
+![incremental merkle tree algorithm to hash left or right](https://cdn.rareskills.io/github-images/979e1c8f42981b51-935a00_f3462b2b97724b6194ec9375062306eb_mv2.gif)
 
 So at any level, we know where are hash goes in relation to the sibling.
 
@@ -341,7 +341,7 @@ Hence, there are two pieces of information we need:
 
 Here is a screenshot of Tornado Cash’s source code using that information. The for loop loops over the levels to regenerate the Merkle root based on the new leaf that was just added.
 
-![screenshot of Tornado Cash _insert() function](https://static.wixstatic.com/media/935a00_a1e81eadb6474efd9473cae6228bafdd~mv2.png/v1/fill/w_740,h_569,al_c,q_90,usm_0.66_1.00_0.01,enc_auto/935a00_a1e81eadb6474efd9473cae6228bafdd~mv2.png)
+![screenshot of Tornado Cash _insert() function](https://cdn.rareskills.io/github-images/a98aaf8a7fec2ce3-935a00_a1e81eadb6474efd9473cae6228bafdd_mv2.png)
 
 In summary, to update the Merkle Root on-chain, we
 - add a leaf at a new index, setting that to `currentIndex`
@@ -359,7 +359,7 @@ To give the withdrawer time to withdraw their transaction, they can refer to up 
 
 The variable roots is a mapping from `uint256` to `bytes32`. When the Merkle proof has reached the root (the loop completes) it is stored in roots. The `currentRootIndex` is increased up to the `ROOT_HISTORY_SIZE`, but once it reaches the maximum value (30) it overwrites the root in index zero. Thus, it behaves like a fixed size queue. Below is a snippet from the `_insert` function of Tornado Cash’s Merkle Tree code. After the root is recomputed, it is stored in the manner described above.
 
-![merkle tree with history lookback](https://static.wixstatic.com/media/935a00_cfacd20521564251b174d35fa15b04dd~mv2.png/v1/fill/w_740,h_553,al_c,q_90,usm_0.66_1.00_0.01,enc_auto/935a00_cfacd20521564251b174d35fa15b04dd~mv2.png)
+![merkle tree with history lookback](https://cdn.rareskills.io/github-images/48bc6385f6f0bea8-935a00_cfacd20521564251b174d35fa15b04dd_mv2.png)
 
 ### Storage variables for the Incremental Merkle Tree
 
@@ -413,7 +413,7 @@ But this creates a funny conundrum that the MiMC must be computed on-chain to re
 
 Therefore, the Tornado Cash team wrote it themselves in raw bytecode. If you look at the Etherscan contract verification for Tornado Cash, you will see a warning:
 
-![etherscan screenshot contains unverified code](https://static.wixstatic.com/media/935a00_28335d1524064fa6affdc8efc409ef2b~mv2.png/v1/fill/w_740,h_96,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_28335d1524064fa6affdc8efc409ef2b~mv2.png)
+![etherscan screenshot contains unverified code](https://cdn.rareskills.io/github-images/31a629508af57e5d-935a00_28335d1524064fa6affdc8efc409ef2b_mv2.png)
 
 Etherscan cannot verify raw bytecode to Solidity, since the MiMC hash was not written in Solidity.
 
@@ -450,7 +450,7 @@ The tornado cash contract will check
 
 Here is a visualization of the above steps:
 
-![tornado cash withdraw workflow diagram](https://static.wixstatic.com/media/935a00_e392067a72614272907a69b012da4898~mv2.png/v1/fill/w_740,h_738,al_c,q_90,usm_0.66_1.00_0.01,enc_auto/935a00_e392067a72614272907a69b012da4898~mv2.png)
+![tornado cash withdraw workflow diagram](https://cdn.rareskills.io/github-images/4a5f5e18f27237ea-935a00_e392067a72614272907a69b012da4898_mv2.png)
 
 With that understanding, the code from Tornado Cash's withdraw function below should be self explanatory.
 
@@ -517,7 +517,7 @@ Nevertheless, we will still try to explain the Circom code at a high level.
 
 Circom is not executed on the blockchain, it is transpiled into terrifying Solidity code which you can see in Tornado Cash’s [Verifier.sol](https://github.com/tornadocash/tornado-core/blob/master/contracts/Verifier.sol) . The reason it looks so scary is that it is actually executing the math for the zk-proof verification. Thankfully, Circom is a lot more readable.
 
-![tornado cash verifier circom](https://static.wixstatic.com/media/935a00_41e1a664adda4ff6948cc479b3219ce9~mv2.png/v1/fill/w_740,h_767,al_c,q_90,usm_0.66_1.00_0.01,enc_auto/935a00_41e1a664adda4ff6948cc479b3219ce9~mv2.png)
+![tornado cash verifier circom](https://cdn.rareskills.io/github-images/20f9994704529d93-935a00_41e1a664adda4ff6948cc479b3219ce9_mv2.png)
 
 Here we have three components: `HashLeftRight` which combines hashes, `DualMux` (which is just a utility for `MerkleTreeChecker`) and `MerkleTreeChecker`. The `MerkleTreeChecker` takes a `leaf`, a `root`, and a `proof`. The `proof` has two parts: the `pathElements` (the Merkle root of the sister subtree) and `pathIndices` (and indicator for the circuit to know which order to concatenate the hashes for that level).
 
@@ -525,11 +525,11 @@ The final line, `root === hashers[levels - 1].hash` is where the root is finally
 
 Recall that the `nullifierHash` is the hash of the `nullifier` and the `commitment` is the hash of the `nullifier` and the `secret`. The Circom representation of this calculation is below. Although it may be hard to read, it should be clear that the inputs are the `nullifier` and `secret`, and the outputs are the `commitment` and the `nullifierHash`.
 
-![tornado cash commitment hasher circom](https://static.wixstatic.com/media/935a00_6d3f3a1eaf144be69cbb8e58852cd576~mv2.png/v1/fill/w_740,h_720,al_c,q_90,usm_0.66_1.00_0.01,enc_auto/935a00_6d3f3a1eaf144be69cbb8e58852cd576~mv2.png)
+![tornado cash commitment hasher circom](https://cdn.rareskills.io/github-images/a1ef59a1195f4949-935a00_6d3f3a1eaf144be69cbb8e58852cd576_mv2.png)
 
 Now we can get to the core of the zero knowledge algorithm
 
-![Tornado Cash withdraw zero knowledge circuit](https://static.wixstatic.com/media/935a00_cdec5c6971c8401c8fc5172766c4d42b~mv2.png/v1/fill/w_740,h_433,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_cdec5c6971c8401c8fc5172766c4d42b~mv2.png)
+![Tornado Cash withdraw zero knowledge circuit](https://cdn.rareskills.io/github-images/6146ecf783da1b4b-935a00_cdec5c6971c8401c8fc5172766c4d42b_mv2.png)
 
 
 A private signal means it is "hidden in the proof" using the nomenclature from earlier.
@@ -544,7 +544,7 @@ Security researchers may have noticed the Solidity code has no defense against f
 
 This is something we glossed over for simplicity, but the `Withdraw.circom` file includes dummy signals that square the recipient (and the other parameters needed for relayers). This means the zk-proof must also demonstrate that the withdrawer squared the recipient’s address and got the square of their address (remember, addresses are just 20 byte numbers). Computing the square of the addresses and the hash of the `nullifier` and `secret` is one computation, so getting any parts of this wrong invalidates the whole proof.
 
-![Tornado Cash withdraw circom](https://static.wixstatic.com/media/935a00_68d3199ac59a4773becba63c5d3ce79d~mv2.png/v1/fill/w_740,h_185,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_68d3199ac59a4773becba63c5d3ce79d~mv2.png)
+![Tornado Cash withdraw circom](https://cdn.rareskills.io/github-images/c30ba1914a941ecc-935a00_68d3199ac59a4773becba63c5d3ce79d_mv2.png)
 
 ### What is a relayer and fee?
 
@@ -574,7 +574,7 @@ There is nothing stopping a user from submitting a nonsense leaf with no known p
 
 The following are the smart contracts that make up Tornado Cash
 
-![tornado cash github source code screenshot](https://static.wixstatic.com/media/935a00_fabb9fadd6c846cb8f0cb75fef6a4da5~mv2.png/v1/fill/w_740,h_439,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_fabb9fadd6c846cb8f0cb75fef6a4da5~mv2.png)
+![tornado cash github source code screenshot](https://cdn.rareskills.io/github-images/8a6482448c7368f6-935a00_fabb9fadd6c846cb8f0cb75fef6a4da5_mv2.png)
 
 `Tornado.sol` is an abstract contract that is actually implemented by `ERC20Tornado.sol` or `ETHTornado.sol` depending on if the deployment is meant to mix ERC20s or a certain denomination of ETH. Different ETH denominations and ERC20 tokens have their own tornado cash instance.
 

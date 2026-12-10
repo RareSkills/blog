@@ -1,6 +1,6 @@
 # ERC20 Votes: ERC5805 and ERC6372
 
-![ERC20 Votes](https://static.wixstatic.com/media/935a00_57a870a4688e424684737ab551a6bf88~mv2.webp/v1/fill/w_666,h_662,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_57a870a4688e424684737ab551a6bf88~mv2.webp)
+![ERC20 Votes](https://cdn.rareskills.io/github-images/63fc46264da18332-935a00_57a870a4688e424684737ab551a6bf88_mv2.webp)
 
 ERC20 Votes
 

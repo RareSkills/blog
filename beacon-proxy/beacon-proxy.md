@@ -1,6 +1,6 @@
 # The Beacon Proxy Pattern Explained
 
-![Beacon Proxy Pattern Banner by RareSkills](https://static.wixstatic.com/media/706568_32adfd3fb5e643bc835fd92d572f75b7~mv2.jpg/v1/fill/w_740,h_416,al_c,q_80,usm_0.66_1.00_0.01,enc_auto/706568_32adfd3fb5e643bc835fd92d572f75b7~mv2.jpg)
+![Beacon Proxy Pattern Banner by RareSkills](https://cdn.rareskills.io/github-images/441ba538d59ae870-706568_32adfd3fb5e643bc835fd92d572f75b7_mv2.jpg)
 
 A Beacon Proxy is a smart contract upgrade pattern where multiple proxies use the same implementation contract, and all the proxies can be upgraded in a single transaction. This article explains how this proxy pattern works.
 
@@ -12,7 +12,7 @@ We are going to assume that you already know how a [minimal proxy](https://rares
 
 Typically, a proxy pattern uses a single implementation contract and a single proxy contract. However, it is possible for multiple proxies to use the same implementation.
 
-![Multiple proxies pointing to a single implementation flowchart](https://static.wixstatic.com/media/706568_6faa10f3a0cf4f5a915778b010187b80~mv2.png/v1/fill/w_740,h_494,al_c,q_90,usm_0.66_1.00_0.01,enc_auto/706568_6faa10f3a0cf4f5a915778b010187b80~mv2.png)
+![Multiple proxies pointing to a single implementation flowchart](https://cdn.rareskills.io/github-images/bf74ea8c3e4ebef3-706568_6faa10f3a0cf4f5a915778b010187b80_mv2.png)
 
 To understand why we would want this, let's imagine a fully on-chain game. This game wants to store each user account as a separate contract, so that accounts can be easily transferred to different wallets and one wallet can own multiple accounts. Each proxy stores account information in its respective storage variables.
 
@@ -43,7 +43,7 @@ Like the name suggests, this standard requires a beacon, which OpenZeppelin refe
 
 When a proxy receives an incoming transaction, the proxy first calls the `view` function `implementation()` on the beacon to fetch the current implementation address, and then the proxy [delegatecalls](https://rareskills.io/post/delegatecall) to that address. This is what allows the beacon to function as the source of truth to where the implementation is.
 
-![Beacon Proxy  step-by-step  delegatecall architecture](https://static.wixstatic.com/media/706568_8eb5ae7b2db340b78b743dfcf67ce4e4~mv2.png/v1/fill/w_740,h_494,al_c,q_90,usm_0.66_1.00_0.01,enc_auto/706568_8eb5ae7b2db340b78b743dfcf67ce4e4~mv2.png)
+![Beacon Proxy  step-by-step  delegatecall architecture](https://cdn.rareskills.io/github-images/8d747039fbc651f2-706568_8eb5ae7b2db340b78b743dfcf67ce4e4_mv2.png)
 
 Any additional proxies will follow the same pattern: they first obtain the implementation address from the beacon using `implementation()` and then `delegatecall` to that address.
 
@@ -51,7 +51,7 @@ Note: the proxies know where to call `implementation()` because they store the b
 
 This pattern is highly scalable because each additional proxy simply reads the implementation address from the beacon and then uses `delegatecall`.
 
-![Beacon proxy getImplementation() function visualized](https://static.wixstatic.com/media/706568_b1b5d3eb8b504f5fa8abc45165c00982~mv2.png/v1/fill/w_740,h_494,al_c,q_90,usm_0.66_1.00_0.01,enc_auto/706568_b1b5d3eb8b504f5fa8abc45165c00982~mv2.png)
+![Beacon proxy getImplementation() function visualized](https://cdn.rareskills.io/github-images/0caeae0b6976cf94-706568_b1b5d3eb8b504f5fa8abc45165c00982_mv2.png)
 
 Although the beacon proxy pattern involves more contracts, the proxy itself is simpler than UUPS or Transparent Upgradeable Proxies.
 
@@ -106,7 +106,7 @@ Now that the implementation address in the beacon's storage is changed, all the 
 
 This way of upgrading is simple because you are just "pointing" the beacon, and in turn the proxies, to a new implementation. You could even point the implementation back to a previous version if you needed to revert changes (be mindful of storage collisions).
 
-![Upgrading a beacon proxy visualized](https://static.wixstatic.com/media/706568_8366adad15e94e65801484f0885364d1~mv2.png/v1/fill/w_740,h_494,al_c,q_90,usm_0.66_1.00_0.01,enc_auto/706568_8366adad15e94e65801484f0885364d1~mv2.png)
+![Upgrading a beacon proxy visualized](https://cdn.rareskills.io/github-images/eb305f5881a41c6a-706568_8366adad15e94e65801484f0885364d1_mv2.png)
 
 ## Code walkthrough of the proxy contract
 
@@ -204,7 +204,7 @@ contract ExampleFactory {
 
 Now that we understand how to deploy proxies with a factory contract, let's see how it fits into the overall structure.
 
-![Beacon proxy with Factory Contract simplified flowchart](https://static.wixstatic.com/media/706568_a1f8369c48294049871160064cb0ab3e~mv2.png/v1/fill/w_740,h_494,al_c,q_90,usm_0.66_1.00_0.01,enc_auto/706568_a1f8369c48294049871160064cb0ab3e~mv2.png)
+![Beacon proxy with Factory Contract simplified flowchart](https://cdn.rareskills.io/github-images/45c4b7c6b992460e-706568_a1f8369c48294049871160064cb0ab3e_mv2.png)
 
 And that's all the contracts needed to design a beacon pattern:
 
@@ -226,7 +226,7 @@ The system can also be deployed manually:
 3. Deploy the factory contract
 4. Use the factory to deploy as many proxies as needed
 
-![Order of deployment for Beacon Proxy with Factory](https://static.wixstatic.com/media/706568_b2aa7acb088b4efdad6c32aaf6a4195c~mv2.png/v1/fill/w_740,h_494,al_c,q_90,usm_0.66_1.00_0.01,enc_auto/706568_b2aa7acb088b4efdad6c32aaf6a4195c~mv2.png)
+![Order of deployment for Beacon Proxy with Factory](https://cdn.rareskills.io/github-images/f44fe71179408201-706568_b2aa7acb088b4efdad6c32aaf6a4195c_mv2.png)
 
 ## A Real World Example
 
@@ -259,13 +259,13 @@ And a diamond proxy was considered but was too complex for this structure.
 
 As an optimization, `FactoryBeacon` combines the `UpgradeableBeacon.sol` and `Factory` contracts. This combination simplifies the setup and reduces the surface area.
 
-![Kwenta's FactoryBeacon Flowchart by RareSkills](https://static.wixstatic.com/media/706568_a59e9f2928d2446daa125a82c3e28372~mv2.png/v1/fill/w_740,h_494,al_c,q_90,usm_0.66_1.00_0.01,enc_auto/706568_a59e9f2928d2446daa125a82c3e28372~mv2.png)
+![Kwenta's FactoryBeacon Flowchart by RareSkills](https://cdn.rareskills.io/github-images/952c0fc2f1bf6132-706568_a59e9f2928d2446daa125a82c3e28372_mv2.png)
 
 This is possible because the factory doesn't need to be a standalone contract: It's just a few lines of code that deploy a new BeaconProxy and sets its beacon address and initialization data.
 
 Here is an example of a combined factory and beacon contract. By inheriting `UpgradeableBeacon`, the contract retains the same functionality as a regular beacon, while the `createBeaconProxy()` function adds the factory functionality. Additionally, there is no longer a need to store the beacon address, as `address(this)` can now be used.
 
-![Combined Factory and Beacon contract Code Snippet](https://static.wixstatic.com/media/706568_0c2b59ac16f94269b83b9f9debda75a6~mv2.png/v1/fill/w_740,h_250,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/706568_0c2b59ac16f94269b83b9f9debda75a6~mv2.png)
+![Combined Factory and Beacon contract Code Snippet](https://cdn.rareskills.io/github-images/3376582b3edb71ca-706568_0c2b59ac16f94269b83b9f9debda75a6_mv2.png)
 
 **Nonetheless, the overall "beacon structure" is still the same.**
 

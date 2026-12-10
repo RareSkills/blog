@@ -1,6 +1,6 @@
 # The Solidity Engineer Salary is a Myth
 
-![Stack of gold bars owned by a blockchain engineer](https://static.wixstatic.com/media/935a00_ba4c2369012948e3a3eb48baa2314a45~mv2.webp/v1/fill/w_740,h_740,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_ba4c2369012948e3a3eb48baa2314a45~mv2.webp)
+![Stack of gold bars owned by a blockchain engineer](https://cdn.rareskills.io/github-images/a96c0fa8caf85622-935a00_ba4c2369012948e3a3eb48baa2314a45_mv2.webp)
 Is gold in your future if you study blockchain?
 
 ## There is no shortcut to a high solidity developer salary

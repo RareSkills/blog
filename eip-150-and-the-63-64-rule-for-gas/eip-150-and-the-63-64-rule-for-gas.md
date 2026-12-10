@@ -98,7 +98,7 @@ Gas available at Stack depth 10  = 3000 * (63/64)^10 = 2562
 Gas available at Stack depth 20  = 3000 * (63/64)^20 = 2189
 ```
 
-![eip 150 ethereum gas at stack call](https://static.wixstatic.com/media/935a00_b4f3701be64e4b54a3e3c585d0e69231~mv2.png/v1/fill/w_666,h_352,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_b4f3701be64e4b54a3e3c585d0e69231~mv2.png)
+![eip 150 ethereum gas at stack call](https://cdn.rareskills.io/github-images/59935ce76997cc7e-935a00_b4f3701be64e4b54a3e3c585d0e69231_mv2.png)
 
 Due to the rapid decrease of gas at each additional depth level, the recursive depth would get limited naturally. Although the limit of stack depth 1024 still exists in the current Ethereum implementation, it is practically unattainable.
 

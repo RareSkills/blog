@@ -2,7 +2,7 @@
 
 The UUPS pattern is a proxy pattern where the upgrade function resides in the implementation contract, but changes the implementation address stored in the proxy contract via a `delegatecall` from the proxy. The high level mechanism is shown in the animation below:
 
-![Upgrade function of the UUPS Proxy Storage](https://static.wixstatic.com/media/706568_5bf2021cb788446c8901e0e14d85f3b5~mv2.gif)
+![Upgrade function of the UUPS Proxy Storage](https://cdn.rareskills.io/github-images/c80b3617f5d3d658-706568_5bf2021cb788446c8901e0e14d85f3b5_mv2.gif)
 
 Similar to the Transparent Upgradeable Proxy, the UUPS pattern solves the problem of function selector clashes by eliminating public functions in the proxy entirely.
 
@@ -20,7 +20,7 @@ The UUPS is a proxy pattern in which the mechanism for changing the address of t
 
 This difference is illustrated in the following simplified code:
 
-![Transparent Proxy and UUPS Proxy simplified code differences](https://static.wixstatic.com/media/706568_5cdcdc0a0a5949d9a4fc254de2f8b938~mv2.png/v1/fill/w_740,h_243,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/706568_5cdcdc0a0a5949d9a4fc254de2f8b938~mv2.png)
+![Transparent Proxy and UUPS Proxy simplified code differences](https://cdn.rareskills.io/github-images/e31da6e5f4e90a7a-706568_5cdcdc0a0a5949d9a4fc254de2f8b938_mv2.png)
 
 
 During an upgrade, the `_upgradeLogic()` function is delegatecalled into the UUPSProxy. Unlike a Transparent Upgradeable Proxy, there is no need for an AdminProxy — a regular EOA can be the admin if desired.
@@ -59,7 +59,7 @@ The idea is to invoke the `proxiableUUID()` function in the new implementation
 
 The process of both a successful migration and a failed migration attempt are illustrated in the figure below.
 
-![How proxiableUUID function works](https://static.wixstatic.com/media/706568_1cd7b368c8254a86bbb8c257f7e05df1~mv2.png/v1/fill/w_670,h_591,al_c,q_90,enc_auto/706568_1cd7b368c8254a86bbb8c257f7e05df1~mv2.png)
+![How proxiableUUID function works](https://cdn.rareskills.io/github-images/17f1aad69896c90e-706568_1cd7b368c8254a86bbb8c257f7e05df1_mv2.png)
 
   
 
@@ -144,7 +144,7 @@ Also, to make the code more concise, we will omit initialization functions and m
 
 Our proxy contract will utilize the [ERC1967Proxy.sol](https://github.com/OpenZeppelin/openzeppelin-contracts/blob/master/contracts/proxy/ERC1967/ERC1967Proxy.sol) library, which implements a minimal proxy scheme compliant with the ERC-1967 standard. The address of the initial implementation contract is passed in the constructor. However, the proxy itself lacks a mechanism for updating to a new implementation; this mechanism must be implemented within the implementation contract itself.
 
-<!--![Utilizing the OpenZeppelin ERC1967 in a UUPSProxy contract](https://static.wixstatic.com/media/706568_b7110aaf64354938afdb35fdf60dcfcb~mv2.png/v1/fill/w_740,h_241,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/706568_b7110aaf64354938afdb35fdf60dcfcb~mv2.png)-->
+<!--![Utilizing the OpenZeppelin ERC1967 in a UUPSProxy contract](https://cdn.rareskills.io/github-images/7beac10ce76695a4-706568_b7110aaf64354938afdb35fdf60dcfcb_mv2.png)-->
 
 ```solidity
 // SPDX-License-Identifier: MIT
@@ -175,7 +175,7 @@ Implementation contracts must inherit from the [**UUPSUpgradeable**](https://gi
 
 **In the code below, we implement this in a highly insecure manner, as anyone is authorized to perform the upgrade.**
 
-![Insecure Implementation of the UUPS Upgradeable contract (For testing purposes)](https://static.wixstatic.com/media/706568_9fd1d980080541228e04905fb11f99ee~mv2.png/v1/fill/w_740,h_389,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/706568_9fd1d980080541228e04905fb11f99ee~mv2.png)
+![Insecure Implementation of the UUPS Upgradeable contract (For testing purposes)](https://cdn.rareskills.io/github-images/935b21a7399117f4-706568_9fd1d980080541228e04905fb11f99ee_mv2.png)
 
 ```solidity
 // SPDX-License-Identifier: MIT
@@ -225,7 +225,7 @@ To test the above contracts in Remix, you must follow the following steps:
 2. Deploy the proxy contract named `MyProxy`. The constructor requires two parameters: the address of the implementation contract (the address of `ImplementationOne`) and an argument of type `bytes` to initialize the implementation contract. This argument can be `0x`, since it will not be used.
 3. To test the contract, open a proxy contract instance using the implementation contract ABI. To do this, in the deployment tab, select the implementation contract, `ImplementationOne`, and enter the proxy contract address in the **At Address** field, as shown in the figure below.
 
-![Deploy at address button in Remix](https://static.wixstatic.com/media/706568_2ac5fdf8f3b141d1b5a1dde9f3e0d1e1~mv2.png/v1/fill/w_451,h_474,al_c,lg_1,q_85,enc_auto/706568_2ac5fdf8f3b141d1b5a1dde9f3e0d1e1~mv2.png)
+![Deploy at address button in Remix](https://cdn.rareskills.io/github-images/6c5610396e0462d8-706568_2ac5fdf8f3b141d1b5a1dde9f3e0d1e1_mv2.png)
 
 You will now be able to execute the `myNumber()` function in the implementation contract through the proxy.
 
@@ -233,7 +233,7 @@ You will now be able to execute the `myNumber()` function in the implementatio
 
 To move to the next implementation, one must first create a new contract that follows the UUPS pattern, similar to the example below.
 
-<!--![New UUPS Upgradeable Contract example](https://static.wixstatic.com/media/706568_0ce4b48ec90a442287e1ba19b02143cd~mv2.png/v1/fill/w_740,h_587,al_c,q_90,usm_0.66_1.00_0.01,enc_auto/706568_0ce4b48ec90a442287e1ba19b02143cd~mv2.png)-->
+<!--![New UUPS Upgradeable Contract example](https://cdn.rareskills.io/github-images/44c7650887087ee2-706568_0ce4b48ec90a442287e1ba19b02143cd_mv2.png)-->
 
 ```solidity
 // SPDX-License-Identifier: MIT
@@ -318,7 +318,7 @@ To clarify, at this point, there will be two owners of the contract:
 1. The owner set through the proxy.
 2. The "owner" set by calling the implementation contract directly.
 
-![The two owner problem of the UUPS Upgradeable Proxy](https://static.wixstatic.com/media/706568_08866e93e72f45efaa3bfe0c29dd734d~mv2.png/v1/fill/w_738,h_402,al_c,lg_1,q_85,enc_auto/706568_08866e93e72f45efaa3bfe0c29dd734d~mv2.png)
+![The two owner problem of the UUPS Upgradeable Proxy](https://cdn.rareskills.io/github-images/0c0c46a2af1228ba-706568_08866e93e72f45efaa3bfe0c29dd734d_mv2.png)
 
 Any function marked as `onlyOwner` will be allowed to be called by either of these two owners. This unintended behavior can pose a risk to the contract, as we will see shortly.
 

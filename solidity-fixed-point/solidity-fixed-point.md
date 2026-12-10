@@ -56,7 +56,7 @@ Thus, if $x$ and $y$ are fixed point numbers with an implied denominator $d^2$ w
 
 The Solady library has a `mulWad` math operation to multiply two fixed point numbers together with an implied Wad denominator ($10^{18}$). Below, we show the code and then explain how it relates to our previous discussion:
 
-![solady mulwad function code](https://static.wixstatic.com/media/706568_22d5fb719d1b4b309663f39aecb1f0af~mv2.png/v1/fill/w_740,h_490,al_c,q_90,usm_0.66_1.00_0.01,enc_auto/706568_22d5fb719d1b4b309663f39aecb1f0af~mv2.png)
+![solady mulwad function code](https://cdn.rareskills.io/github-images/2a3507cfed10fcf3-706568_22d5fb719d1b4b309663f39aecb1f0af_mv2.png)
 
 The core algorithm is at the bottom of the screenshot (inside the green box). We compute $(x \times y)/d$ there where $d$ is `WAD` or $10^{18}$ (as shown at the top of the screenshot where `WAD` is declared).
 
@@ -64,7 +64,7 @@ The core algorithm is at the bottom of the screenshot (inside the green box). We
 
 Suppose a user has 1 DAI (which has 18 decimals) and we wish to compute their balance assuming their deposit has earned 15% interest. This is a clear example of the need for fixed-point arithmetic, since we cannot directly multiply a number by 1.15 in Solidity.
 
-![example contract using the solady mulwad library](https://static.wixstatic.com/media/706568_af9c7cafc7bc4d72a1f71e776a0d5b27~mv2.png/v1/fill/w_740,h_187,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/706568_af9c7cafc7bc4d72a1f71e776a0d5b27~mv2.png)
+![example contract using the solady mulwad library](https://cdn.rareskills.io/github-images/8d6592b58eb36266-706568_af9c7cafc7bc4d72a1f71e776a0d5b27_mv2.png)
 
 The output is 1.15 after dividing by 1e18. Of course, we cannot actually divide by 1e18 because that would erase the decimals. We need a fixed-point representation because 1.15 cannot be represented as an integer. The code above can be [tested on Remix here](https://remix.ethereum.org/#code=aW1wb3J0ICJodHRwczovL2dpdGh1Yi5jb20vVmVjdG9yaXplZC9zb2xhZHkvYmxvYi9tYWluL3NyYy91dGlscy9GaXhlZFBvaW50TWF0aExpYi5zb2wiOwoKY29udHJhY3QgQyB7CgogICAgdXNpbmcgRml4ZWRQb2ludE1hdGhMaWIgZm9yIHVpbnQyNTY7CgogICAgdWludDI1NiB0b2tlbkJhbGFuY2UgPSAxZTE4OwoKICAgIGZ1bmN0aW9uIGNvbXB1dGUxNVBJbnRlcmVzdCgpIHB1YmxpYyB2aWV3IHJldHVybnMgKHVpbnQyNTYpIHsKICAgICAgICByZXR1cm4gdG9rZW5CYWxhbmNlLm11bFdhZCgxLjE1ZTE4KTsKICAgIH0KfQ&lang=en&optimize=false&runs=200&evmVersion=null&version=soljson-v0.8.25+commit.b61c2a91.js).
 
@@ -128,7 +128,7 @@ function divWad(uint256 x, uint256 y) internal pure returns (uint256 z) {
 
 If we put `mulWad()` and `divWad()` side-by-side, we can see the only difference between them (at the computation step, not the overflow check), is that the div case is multiplying by an inverted fraction.
 
-![solady mulwad() and muldiv() code side by side](https://static.wixstatic.com/media/706568_ebdad9cd9eac42bb8b7174008b20cbad~mv2.jpeg/v1/fill/w_740,h_148,al_c,q_80,usm_0.66_1.00_0.01,enc_auto/706568_ebdad9cd9eac42bb8b7174008b20cbad~mv2.jpeg)
+![solady mulwad() and muldiv() code side by side](https://cdn.rareskills.io/github-images/1a2eda331fce4263-706568_ebdad9cd9eac42bb8b7174008b20cbad_mv2.jpeg)
 
 ## Dividing a Fixed Point Number by an Integer
 
@@ -190,13 +190,13 @@ x / 2 ** 112 == x >> 112
 
 The [ABDK library](https://github.com/abdk-consulting/abdk-libraries-solidity/tree/master) converts unsigned integers to fixed point numbers (with an implied $2^{64}$ denominator) using the following function:
 
-![ABDK library fromUInt function code](https://static.wixstatic.com/media/706568_3afa606cd5934a618753eaa9bde76fd5~mv2.png/v1/fill/w_740,h_338,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/706568_3afa606cd5934a618753eaa9bde76fd5~mv2.png)
+![ABDK library fromUInt function code](https://cdn.rareskills.io/github-images/d67ce4e94cf0ffef-706568_3afa606cd5934a618753eaa9bde76fd5_mv2.png)
 
 The require statement ensures that `x` is less than `type(int64).max`, since the ABDK library uses signed fixed point numbers. The left shift by 64 is equivalent to multiplying by $2^{64}$.
 
 Similarly, when ABDK does a multiplication, instead of dividing the product of `x` and `y` by $2^{64}$, it does a right shift by 64 bits:
 
-![ABDK mul function code](https://static.wixstatic.com/media/706568_0696d658a648469086e1b07256603777~mv2.png/v1/fill/w_740,h_410,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/706568_0696d658a648469086e1b07256603777~mv2.png)
+![ABDK mul function code](https://cdn.rareskills.io/github-images/9e32685174d0445a-706568_0696d658a648469086e1b07256603777_mv2.png)
 
 ### Uniswap V2 Fixed Point Library
 
@@ -241,7 +241,7 @@ Uniswap uses this library to accumulate the prices for the TWAP oracle below. Th
 
 The variables `_reserve0` and `_reserve1` hold the most recent token balances of the pool and are uint112. `price0CumulativeLast` and `price1CumulativeLast` are UQ112x112 (fixed point numbers with an implied denominator of $2^{112}$). The code below from Uniswap V2 converts the numerator to a fixed point number (UQ112x112) and divides it by an integer (the denominator is not converted to a UQ112x112). The result is a fixed point number.
 
-![_update() function in uniswap using the UQ112X112 encode function](https://static.wixstatic.com/media/706568_65bc95ef47c64c9e8f3e88cfbb922b37~mv2.png/v1/fill/w_740,h_301,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/706568_65bc95ef47c64c9e8f3e88cfbb922b37~mv2.png)
+![_update() function in uniswap using the UQ112X112 encode function](https://cdn.rareskills.io/github-images/415613610a7a2a8f-706568_65bc95ef47c64c9e8f3e88cfbb922b37_mv2.png)
 
 ## Rounding up vs rounding down
 
@@ -261,7 +261,7 @@ Rounding up simply means adding 1 to the result if the remainder is non-zero. Fo
 
 Here is how the [Solmate library](https://github.com/transmissions11/solmate/blob/main/src/utils/FixedPointMathLib.sol) does it:
 
-![Solmate mulDivUp function](https://static.wixstatic.com/media/706568_92f362641ea849818e7cc8672e38f537~mv2.png/v1/fill/w_740,h_389,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/706568_92f362641ea849818e7cc8672e38f537~mv2.png)
+![Solmate mulDivUp function](https://cdn.rareskills.io/github-images/0799c831dfd96f2e-706568_92f362641ea849818e7cc8672e38f537_mv2.png)
 
 In the green underline, the code checks if the modulo is greater than zero. If it is, then 1 is added to the result (rounding up), otherwise 0 is added (no round up).
 

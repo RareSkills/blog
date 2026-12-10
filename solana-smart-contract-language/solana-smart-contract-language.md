@@ -1,7 +1,7 @@
 # Solana Smart Contract Programming Language
 
 
-![Rust code from the Metaplex library](https://static.wixstatic.com/media/935a00_3f5e8b99b9474c1d9ba116a2ad27ef12~mv2.webp/v1/fill/w_1480,h_878,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_3f5e8b99b9474c1d9ba116a2ad27ef12~mv2.webp)
+![Rust code from the Metaplex library](https://cdn.rareskills.io/github-images/1227d4668f81edfe-935a00_3f5e8b99b9474c1d9ba116a2ad27ef12_mv2.webp)
 
 ## Solana programming language
 

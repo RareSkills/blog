@@ -44,7 +44,7 @@ We could then skip some blocks where we distribute the reward and “catch up”
 
 The plot below illustrates this.
 
-![catch up rewards for staking](https://static.wixstatic.com/media/935a00_d5e0ed34d83a4adb84b85bf5127fcac7~mv2.jpg/v1/fill/w_740,h_555,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_d5e0ed34d83a4adb84b85bf5127fcac7~mv2.jpg)
+![catch up rewards for staking](https://cdn.rareskills.io/github-images/7dc4e3f5854cc363-935a00_d5e0ed34d83a4adb84b85bf5127fcac7_mv2.jpg)
 
 However, we still don’t have a good way to distribute the rewards we just minted to all the stakers according to their stake percentage.
 
@@ -64,7 +64,7 @@ There’s no way for Chad or Bob to “jump in” and increase their balance bec
 
 Consider the plot below showing the changes in balances over time. The only way for those changes to occur is for a transaction with smart contract to have happened.
 
-![hypothetical staking simulation](https://static.wixstatic.com/media/935a00_5cb785b9cda94777b66c279ba1474052~mv2.png/v1/fill/w_740,h_339,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_5cb785b9cda94777b66c279ba1474052~mv2.png)
+![hypothetical staking simulation](https://cdn.rareskills.io/github-images/2b238910de5f8740-935a00_5cb785b9cda94777b66c279ba1474052_mv2.png)
 
 However, this solution doesn’t scale.
 
@@ -116,7 +116,7 @@ The more tokens staked, the less reward **per token** per block. Larger stakes d
 
 The table is plotted visually below. The <span style="color:Red">red</span> plot is the supply of tokens staked. The <span style="color:#8d28a4">purple line</span> is the amount of reward that accrues to a single token in that block. Blocks move to the right on the x-axis. The inverse relationship between the two variables should be clear.
 
-![inverse relationship between rewards per token and amount of tokens staked](https://static.wixstatic.com/media/935a00_7d3ee1afee8f434f8980603ec2fe1739~mv2.jpg/v1/fill/w_740,h_378,al_c,q_80,usm_0.66_1.00_0.01,enc_auto/935a00_7d3ee1afee8f434f8980603ec2fe1739~mv2.jpg)
+![inverse relationship between rewards per token and amount of tokens staked](https://cdn.rareskills.io/github-images/06005c522fd65238-935a00_7d3ee1afee8f434f8980603ec2fe1739_mv2.jpg)
 
 Here is the key
 
@@ -124,7 +124,7 @@ Here is the key
 
 Here is the same plot with the accumulator added.
 
-![reward accumulator overlaid on reward per token staked](https://static.wixstatic.com/media/935a00_ce0b8aff6d0b4e55a4cd1fb53786ab36~mv2.jpg/v1/fill/w_740,h_377,al_c,q_80,usm_0.66_1.00_0.01,enc_auto/935a00_ce0b8aff6d0b4e55a4cd1fb53786ab36~mv2.jpg)
+![reward accumulator overlaid on reward per token staked](https://cdn.rareskills.io/github-images/120c8c778f667a6c-935a00_ce0b8aff6d0b4e55a4cd1fb53786ab36_mv2.jpg)
 
 And here is a table showing the same values:
 
@@ -151,7 +151,7 @@ Here is what Alice and Bob do:
 
 Visually, the share of the stake pool per block would look like the following.
 
-![simple of example of two stakers](https://static.wixstatic.com/media/935a00_3862de4a19474814bceaf13b7c9f4024~mv2.jpg/v1/fill/w_740,h_191,al_c,q_80,usm_0.66_1.00_0.01,enc_auto/935a00_3862de4a19474814bceaf13b7c9f4024~mv2.jpg)
+![simple of example of two stakers](https://cdn.rareskills.io/github-images/8da3f08aa271f3a6-935a00_3862de4a19474814bceaf13b7c9f4024_mv2.jpg)
 
 From block 1 to block 10, the reward per token per block was 10 (1,000 ÷ 100). Over that interval of 10 blocks, each token accumulated 100 reward (10 reward per token per block x 10 blocks).
 
@@ -181,7 +181,7 @@ If Bob claims rewards at block 20, we subtract the 15,000 reward by the reward d
 
 Below we present a stripped down version of the MasterChef algorithm. We have taken some liberty to change the variable names from the original contract for the sake of clarity. We also omit events and implementation details around scaling token decimals.
 
-![masterchef staking contract pseudocode](https://static.wixstatic.com/media/935a00_c7ca4f3e2a094caa8e5115622fea7baa~mv2.png/v1/fill/w_740,h_498,al_c,q_90,usm_0.66_1.00_0.01,enc_auto/935a00_c7ca4f3e2a094caa8e5115622fea7baa~mv2.png)
+![masterchef staking contract pseudocode](https://cdn.rareskills.io/github-images/4da35644acba26c9-935a00_c7ca4f3e2a094caa8e5115622fea7baa_mv2.png)
 
 
 ## Differences between Synthetix and MasterChef
@@ -213,7 +213,7 @@ The graphic below shows the bookkeeping subroutine of Synthetix that is called d
 
 In the graphic below `lastUpdateTime` is the last time any user called one of the three functions. In the example below, the user claiming rewards is not the same one who previously interacted with the contract. The prime ' marker means the value of the variable after the subroutine completes
 
-![An image of bookkeeping subroutine of Synthetix](https://static.wixstatic.com/media/935a00_9032b646643044d496150ef2ad8b645e~mv2.jpg/v1/fill/w_740,h_555,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_9032b646643044d496150ef2ad8b645e~mv2.jpg)
+![An image of bookkeeping subroutine of Synthetix](https://cdn.rareskills.io/github-images/c2d40de026a19d97-935a00_9032b646643044d496150ef2ad8b645e_mv2.jpg)
 
 The interested reader can [consult the Synthetix staking code themselves](https://github.com/Synthetixio/synthetix/blob/develop/contracts/StakingRewards.sol).
 

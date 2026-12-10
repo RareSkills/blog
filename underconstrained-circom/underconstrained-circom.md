@@ -79,7 +79,7 @@ snarkjs wtns export json witness.wtns witness.json
 cat witness.json
 ```
 
-![witness.json output](https://static.wixstatic.com/media/935a00_5747a762d4304c3989927f4a236adfc1~mv2.png/v1/fill/w_740,h_364,al_c,lg_1,q_85,enc_auto/935a00_5747a762d4304c3989927f4a236adfc1~mv2.png)
+![witness.json output](https://cdn.rareskills.io/github-images/1ccd5b726c48d800-935a00_5747a762d4304c3989927f4a236adfc1_mv2.png)
 
 ### Witness signal layout
 
@@ -93,7 +93,7 @@ cat witness.json
 
 We show the output and add the labels to the witness.json file below in <span style="color: #c1c146;">yellow</span>:
 
-![witness signal labels](https://static.wixstatic.com/media/935a00_7d0345e1fc664c74a1d1d76f35550120~mv2.png/v1/fill/w_678,h_620,al_c,q_90,enc_auto/935a00_7d0345e1fc664c74a1d1d76f35550120~mv2.png)
+![witness signal labels](https://cdn.rareskills.io/github-images/eee97ddb84000674-935a00_7d0345e1fc664c74a1d1d76f35550120_mv2.png)
 
 To exploit this circuit, we want to assign a value to `i` that causes `out ≠ c`. However, Circom does not give us a mechanism to write directly to signals that are not input signals, and `i` is not an input signal (maybe to make our hack a little harder?). (snarkjs does provide a fullprove api which seems to do this, but this [code has been broken since 2021](https://github.com/iden3/snarkjs/issues/107)).
 
@@ -126,7 +126,7 @@ Right now, we have a valid witness which snarkjs will create a proof for:
 snarkjs wtns check mul3.r1cs witness.wtns
 ```
 
-![snarkjs witness check](https://static.wixstatic.com/media/935a00_7d37546c94a34d6d9f40c8e15fe81cdc~mv2.png/v1/fill/w_740,h_449,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_7d37546c94a34d6d9f40c8e15fe81cdc~mv2.png)
+![snarkjs witness check](https://cdn.rareskills.io/github-images/efb9d87156a59c0a-935a00_7d37546c94a34d6d9f40c8e15fe81cdc_mv2.png)
 
 Our goal is to create a witness file that satisfies the circuit but violates the expected property that `out = c`.
 
@@ -147,11 +147,11 @@ let data_arr = new Uint8Array(data);
 console.dir(data_arr, {'maxArrayLength': null});
 ```
 
-![witness.wtns binary layout](https://static.wixstatic.com/media/935a00_24f0ffb3fec04d978f341cfc5159923f~mv2.png/v1/fill/w_740,h_554,al_c,q_90,usm_0.66_1.00_0.01,enc_auto/935a00_24f0ffb3fec04d978f341cfc5159923f~mv2.png)
+![witness.wtns binary layout](https://cdn.rareskills.io/github-images/2bb92065ae5f0a69-935a00_24f0ffb3fec04d978f341cfc5159923f_mv2.png)
 
 Without going into the details of how this `witness.wtns` is formatted, we can still see the values of our witness laid out in the same order as the `witness.json`!
 
-![witness binary values displayed](https://static.wixstatic.com/media/935a00_9f8d17fdab314b9ea83ae08963617e37~mv2.jpeg/v1/fill/w_740,h_395,al_c,q_80,usm_0.66_1.00_0.01,enc_auto/935a00_9f8d17fdab314b9ea83ae08963617e37~mv2.jpeg)
+![witness binary values displayed](https://cdn.rareskills.io/github-images/a5d0d05f3560efba-935a00_9f8d17fdab314b9ea83ae08963617e37_mv2.jpeg)
 
 Now we are ready to create a fake witness by overwriting the binary file where the values for these signals `i` and `out` are stored:
 
@@ -175,7 +175,7 @@ fs.writeFileSync('exploit_witness.wtns', data);
 
 After running our code to create the fake witness, we can see the values corresponding to `out` and `i` have been altered as planned (the changed bytes are annotated with a <span style="color: Red;">red</span> box, the rest are unchanged):
 
-![highlighting changed bytes in witness.wtns](https://static.wixstatic.com/media/935a00_06cc72c5a445454c9e71ff54bd543f68~mv2.png/v1/fill/w_740,h_1248,al_c,q_90,usm_0.66_1.00_0.01,enc_auto/935a00_06cc72c5a445454c9e71ff54bd543f68~mv2.png)
+![highlighting changed bytes in witness.wtns](https://cdn.rareskills.io/github-images/61236a9d99609d55-935a00_06cc72c5a445454c9e71ff54bd543f68_mv2.png)
 
 The code above also writes the file `exploit_witness.wtns` for us, which is simply the array of bytes printed above.
 
@@ -185,7 +185,7 @@ When we verify `exploit_witness.wtns` against the circuit using snarkjs:
 snarkjs wtns check mul3.r1cs exploit_witness.wtns
 ```
 
-![snarkjs wtns check](https://static.wixstatic.com/media/935a00_81192f33ba3b4f90bf53a623fafc2cae~mv2.png/v1/fill/w_740,h_384,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_81192f33ba3b4f90bf53a623fafc2cae~mv2.png)
+![snarkjs wtns check](https://cdn.rareskills.io/github-images/21bd4bbe884e396f-935a00_81192f33ba3b4f90bf53a623fafc2cae_mv2.png)
 
 The witness satisfies the circuit!
 

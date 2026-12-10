@@ -109,7 +109,7 @@ Each modifier is only used in a specific scenario and serves a distinct purpose.
 
 Below is a visual diagram illustrating these scenarios. A more detailed explanation of the use of these modifiers will be provided in the following sections.
 
-![Visual diagram showing the purpose of the three core Initializable.sol modifiers: initializer, reinitializer and onlyInitializing.](https://static.wixstatic.com/media/706568_805b0817d9cf42768bf504d5a5b4553a~mv2.png/v1/fill/w_719,h_428,al_c,lg_1,q_85,enc_auto/706568_805b0817d9cf42768bf504d5a5b4553a~mv2.png)
+![Visual diagram showing the purpose of the three core Initializable.sol modifiers: initializer, reinitializer and onlyInitializing.](https://cdn.rareskills.io/github-images/bdda1fe69a8ac4bc-706568_805b0817d9cf42768bf504d5a5b4553a_mv2.png)
 
 **Initializable.sol** implements the [ERC-7201 pattern](https://rareskills.io/post/erc-7201), where state variables are declared within a struct. If you are not aware of this pattern, simply consider `_initializing` and `_initialized` as state variables.
 
@@ -138,7 +138,7 @@ The video below illustrates how these parts work together:
 
 The `initializer` modifier is as follows. Some parts of the code will be explained in more detail later.
 
-![Code snippet of the initializable.sol initializer modifier](https://static.wixstatic.com/media/706568_77b7b566ccf3432889f75a0ea986b382~mv2.png/v1/fill/w_740,h_630,al_c,q_90,usm_0.66_1.00_0.01,enc_auto/706568_77b7b566ccf3432889f75a0ea986b382~mv2.png)
+![Code snippet of the initializable.sol initializer modifier](https://cdn.rareskills.io/github-images/96603cd2164bf5f5-706568_77b7b566ccf3432889f75a0ea986b382_mv2.png)
 
 The code above is not straightforward due to the necessity to address backward compatibility issues with previous versions. However, the main idea is twofold:
 1. Set the `_initialized` variable to `1` to prevent the function from being executed again (<span style="color:Green">green box</span>).
@@ -165,7 +165,7 @@ function _checkInitializing() internal view virtual {
 
 Below is a visual representation of this flow.
 
-![Visual representation of the onlyInitializing modifier flow](https://static.wixstatic.com/media/706568_4bd611d6b66e48b7bfbea85a1d08ef9f~mv2.png/v1/fill/w_697,h_622,al_c,lg_1,q_90,enc_auto/706568_4bd611d6b66e48b7bfbea85a1d08ef9f~mv2.png)
+![Visual representation of the onlyInitializing modifier flow](https://cdn.rareskills.io/github-images/0db6aa25182d9e9b-706568_4bd611d6b66e48b7bfbea85a1d08ef9f_mv2.png)
 
 To summarize, parent initializers are protected by the `onlyInitializing` modifier which prevents them from being called unless the childmost contract's `initializer` is currently executing.
 
@@ -225,7 +225,7 @@ The crucial point is that the initialization function of a contract is public an
 - If `initialize` is called via delegatecall from the proxy, the owner is stored in the proxy's storage.
 - If `initialize` is called *directly* on the implementation, the owner is stored in the implementation's storage.
 
-![Owner in proxy storage and implementation storage calling the initialize function in the proxy and implementation respectively](https://static.wixstatic.com/media/706568_ca39f40c6cc34b8a967401a73e0019fe~mv2.png/v1/fill/w_738,h_402,al_c,lg_1,q_85,enc_auto/706568_ca39f40c6cc34b8a967401a73e0019fe~mv2.png)
+![Owner in proxy storage and implementation storage calling the initialize function in the proxy and implementation respectively](https://cdn.rareskills.io/github-images/7910a932acca520b-706568_ca39f40c6cc34b8a967401a73e0019fe_mv2.png)
 
 Being the owner of the implementation contract should not matter, as executing functions directly on the implementation contract modifies its own storage, which is not the 'real' storage. For this reason, many teams didn't consider executing the initialize function directly on the implementation contract.
 
@@ -233,7 +233,7 @@ The critical issue is that any function defined as `onlyOwner` can then be execu
 
 And it was precisely this scenario that exposed a vulnerability in OpenZeppelin's UUPS contracts from v4.1.0 through v4.3.1. The function responsible for migrating from one implementation contract to the next also executed a delegatecall to that new address.
 
-![Open Zeppelin's UUPS upgradeToAndCall function code snippet with a red box highlighting the if(data.length>0) conditional statement](https://static.wixstatic.com/media/706568_ec1c9915f81e479f8ff924802f654409~mv2.png/v1/fill/w_740,h_309,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/706568_ec1c9915f81e479f8ff924802f654409~mv2.png)
+![Open Zeppelin's UUPS upgradeToAndCall function code snippet with a red box highlighting the if(data.length>0) conditional statement](https://cdn.rareskills.io/github-images/39818aeb77420903-706568_ec1c9915f81e479f8ff924802f654409_mv2.png)
 
 This function was protected by an `onlyOwner` modifier and intended to be executed only by the "rightful owner". However, it could also be executed by the owner of the implementation contract.
 
@@ -325,7 +325,7 @@ The `<Contract Name>_init` function executes `<Contract Name>_init_unchained` **
 
 Let's consider the case of the [GovernorUpgradeable.sol v5](https://github.com/OpenZeppelin/openzeppelin-contracts-upgradeable/blob/master/contracts/governance/GovernorUpgradeable.sol) contract, which needs to initialize itself and one of its parent contracts, the **EIP712Upgradeable** contract.
 
-![Codesnippet of the _Governor_init functioin in GovernorUpgradeable.sol v5 contract](https://static.wixstatic.com/media/706568_6a9ccdc272414479a5a9eac6fba47ac8~mv2.png/v1/fill/w_740,h_251,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/706568_6a9ccdc272414479a5a9eac6fba47ac8~mv2.png)
+![Codesnippet of the _Governor_init functioin in GovernorUpgradeable.sol v5 contract](https://cdn.rareskills.io/github-images/5b08137d065f5bfa-706568_6a9ccdc272414479a5a9eac6fba47ac8_mv2.png)
 
 In general, it is sufficient to execute the `_init` function of a contract, which also initializes the parent contracts. Care must be taken to not initialize the same contract twice, which can occur in an inheritance chain where two contracts share the same parent.
 
@@ -335,7 +335,7 @@ That is the reason why there are two functions, `_init` and `_init_unchained`. I
 
 An example of how to initialize upgradeable contracts can be seen in the image below, showing an upgradeable ERC20 token contract generated by the OpenZeppelin Wizard.
 
-![Upgradeable ERC20 token contract generated by the OpenZeppelin Wizard.](https://static.wixstatic.com/media/706568_485110f33f2147fa972f6d9052275f57~mv2.png/v1/fill/w_740,h_325,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/706568_485110f33f2147fa972f6d9052275f57~mv2.png)
+![Upgradeable ERC20 token contract generated by the OpenZeppelin Wizard.](https://cdn.rareskills.io/github-images/4c160556c837ddcd-706568_485110f33f2147fa972f6d9052275f57_mv2.png)
 
 Note that it calls the `__<Contract Name>_init` on its parents. Regardless of the scheme used to initialize contracts, **it is essential to ensure that all contracts in the inheritance chain are properly initialized and that no contract is initialized twice or the initializers are idempotent.**
 

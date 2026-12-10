@@ -1,6 +1,6 @@
 # The blockchain shortage of developers is not real.
 
-![Typewriter close up](https://static.wixstatic.com/media/935a00_e557785875514318a5b966495650c746~mv2.jpg/v1/fill/w_740,h_662,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_e557785875514318a5b966495650c746~mv2.jpg)
+![Typewriter close up](https://cdn.rareskills.io/github-images/5dd291e7f6b9c746-935a00_e557785875514318a5b966495650c746_mv2.jpg)
 
 Photo by markuswinkler (https://unsplash.com/@markuswinkler)
 
@@ -48,7 +48,7 @@ The point is, companies have a good reason to reject your application if the bes
 
 ### Glass Half Full
 
-![Glass half full](https://static.wixstatic.com/media/935a00_619acafeda054dc287dc81912793027b~mv2.jpeg/v1/fill/w_740,h_494,al_c,lg_1,q_85,enc_auto/935a00_619acafeda054dc287dc81912793027b~mv2.jpeg)
+![Glass half full](https://cdn.rareskills.io/github-images/793096d005a93609-935a00_619acafeda054dc287dc81912793027b_mv2.jpeg)
 
 Photo from https://pixabay.com/photos/optimism-optimistic-pessimism-619018/
 

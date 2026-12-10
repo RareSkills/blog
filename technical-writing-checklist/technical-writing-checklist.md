@@ -1,6 +1,6 @@
 # Checklist for Technical Writing
 
-![An image of a completed checklist and the text ""](https://static.wixstatic.com/media/935a00_3c9bf082e0594f43857063f3602c14b5~mv2.jpg/v1/fill/w_740,h_416,al_c,q_80,usm_0.66_1.00_0.01,enc_auto/935a00_3c9bf082e0594f43857063f3602c14b5~mv2.jpg)
+![An image of a completed checklist and the text ""](https://cdn.rareskills.io/github-images/38ea99965b898991-935a00_3c9bf082e0594f43857063f3602c14b5_mv2.jpg)
 
 ## Fluff
 

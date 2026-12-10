@@ -20,7 +20,7 @@ Compound does not issue rewards if the total amount borrowed or total amount len
 
 Like MasterChef, rewards are not automatically distributed, they must be claimed in a separate transaction. The screenshot below shows the frontend for claiming accumulated COMP tokens, with the action to claim the tokens in the <span style="color:#c1c146">yellow circle</span>.
 
-![claim COMP UI](https://static.wixstatic.com/media/935a00_d692eb35b4064a389c55acb3ea24ed6b~mv2.png/v1/fill/w_666,h_395,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_d692eb35b4064a389c55acb3ea24ed6b~mv2.png)
+![claim COMP UI](https://cdn.rareskills.io/github-images/19897449cc17989c-935a00_d692eb35b4064a389c55acb3ea24ed6b_mv2.png)
 
 ### The Comet Rewards Contract Requires Occasional Topping Up
 
@@ -38,7 +38,7 @@ Because there is a fixed supply, the COMP rewards for ecosystem participation ca
 
 In the Etherscan screenshot below we see most of the transactions with the contract are to claim COMP tokens (<span style="color:#008aff">blue box</span>), and that the contract is currently holding ~73,000 COMP tokens (<span style="color:#008aff">blue arrow</span>).
 
-![Etherscan compound reward contract](https://static.wixstatic.com/media/935a00_37a8a9ea1505419ebbaa7567872fc3bb~mv2.png/v1/fill/w_666,h_458,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_37a8a9ea1505419ebbaa7567872fc3bb~mv2.png)
+![Etherscan compound reward contract](https://cdn.rareskills.io/github-images/ed01b2d416209966-935a00_37a8a9ea1505419ebbaa7567872fc3bb_mv2.png)
 
 ## trackingSupplyIndex and trackingBorrowIndex behave like rewardPerTokenAcc
 
@@ -46,21 +46,21 @@ The plot below should be familiar from MasterChef. The more USDC that is “stak
 
 One noteworthy variation is that if the amount of USDC supplied or borrowed (<span style="color:Pink">pink line</span>) is below the `baseMinForRewards` (<span style="color:Red">red text and dashed line</span>) threshold, then USDC does not accumulate rewards, and the <span style="color:Green">trackingSupplyIndex</span> (or trackingBorrowIndex) does not increase for that state update.
 
-![trackingSupplyIndex growth](https://static.wixstatic.com/media/935a00_96c8e18abb454d1fb310acdb600bfad1~mv2.jpg/v1/fill/w_666,h_499,al_c,q_80,usm_0.66_1.00_0.01,enc_auto/935a00_96c8e18abb454d1fb310acdb600bfad1~mv2.jpg)
+![trackingSupplyIndex growth](https://cdn.rareskills.io/github-images/191eb7255199e093-935a00_96c8e18abb454d1fb310acdb600bfad1_mv2.jpg)
 
 These variables are not public, but can be retrieved via the `totalsBasic()` public function in CometExt. Since CometExt is a separate contract that Comet issues delegatecalls to, we cannot retrieve the values via Etherscan. Instead we use cast from [Foundry](https://rareskills.io/post/foundry-testing-solidity) to retrieve them, as the screenshot below shows.
 
-![totalsBasic() query in foundry cast](https://static.wixstatic.com/media/935a00_c6d6f5cbbc5c4614a8f8045694fd849b~mv2.png/v1/fill/w_666,h_124,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_c6d6f5cbbc5c4614a8f8045694fd849b~mv2.png)
+![totalsBasic() query in foundry cast](https://cdn.rareskills.io/github-images/bde3474dc12faf42-935a00_c6d6f5cbbc5c4614a8f8045694fd849b_mv2.png)
 
 ## baseMinForRewards
 
 baseMinForRewards is defined in [line 86 in Comet.sol](https://github.com/compound-finance/comet/blob/main/contracts/Comet.sol#L86)
 
-![baseMinForRewards variable](https://static.wixstatic.com/media/935a00_5077de1f3c8c4d1bbf088b494916ef1f~mv2.png/v1/fill/w_666,h_63,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_5077de1f3c8c4d1bbf088b494916ef1f~mv2.png)
+![baseMinForRewards variable](https://cdn.rareskills.io/github-images/3de1ec588513a4d0-935a00_5077de1f3c8c4d1bbf088b494916ef1f_mv2.png)
 
 Compound doesn’t issue rewards to lenders or borrowers if there are less than 1 million dollars (1e12 USDC as USDC has 6 decimals) lent out. Similarly, a borrowed USDC will not accumulate COMP rewards if there is less than 1 million dollars borrowed.
 
-![baseMinForRewards query in Etherscan](https://static.wixstatic.com/media/935a00_939dcaecbb994bce91587367eb0b9d56~mv2.png/v1/fill/w_315,h_94,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_939dcaecbb994bce91587367eb0b9d56~mv2.png)
+![baseMinForRewards query in Etherscan](https://cdn.rareskills.io/github-images/6512cbaae19ba5e4-935a00_939dcaecbb994bce91587367eb0b9d56_mv2.png)
 
 ### baseMinRewards exists to prevent accumulator overflow
 
@@ -74,7 +74,7 @@ The `trackingSupplyIndex` and `trackingBorrowIndex` are updated whenever `accr
 
 The code below implements the logic described in the above sections. The `if` conditions in <span style="color:Red">red boxes</span> prevent `trackingSupplyIndex` or `trackingBorrowIndex` from accumulating more rewards if the supply or borrow amount is below `baseMinForRewards`. The `baseTrackingSupplySpeed` and `baseTrackingBorrowSpeed` (blue boxes) are immutable variables, so the amount the indexes are incremented by only depends on `timeElapsed` and (inversely) to `totalSupplyBase` (or `totalBorrowBase`).
 
-![accrueInternal](https://static.wixstatic.com/media/935a00_20d5aa07bc4e40dfb37ac76ab8b0d071~mv2.png/v1/fill/w_666,h_242,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_20d5aa07bc4e40dfb37ac76ab8b0d071~mv2.png)
+![accrueInternal](https://cdn.rareskills.io/github-images/15e65deb7a25f0f9-935a00_20d5aa07bc4e40dfb37ac76ab8b0d071_mv2.png)
 
 You can think of the `baseTrackingSupplySpeed` and `baseTrackingBorrowSpeed` as the “reward per unit time.” When multiplied by `timeElapsed`, that computes the amount of rewards accumulated for a single participating USDC. Finally, dividing that result by `totalSupplyBase` or `totalBorrowBase` dilutes that USDC based on the total amount.
 
@@ -84,11 +84,11 @@ These variables are analogous to the `rewardPerBlock` of MasterChef. They speci
 
 We can retrieve their values from the [Comet Etherscan Proxy contract](https://etherscan.io/address/0xc3d688B66703497DAA19211EEdff47f25384cdc3#readProxyContract).
 
-![baseTrackingBorrowSpeed and baseTrackingSupplySpeed in Etherscan](https://static.wixstatic.com/media/935a00_815e13de31884a94948478651182a591~mv2.png/v1/fill/w_315,h_181,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_815e13de31884a94948478651182a591~mv2.png)
+![baseTrackingBorrowSpeed and baseTrackingSupplySpeed in Etherscan](https://cdn.rareskills.io/github-images/829892d026fbe082-935a00_815e13de31884a94948478651182a591_mv2.png)
 
 Both of these variables use trackingIndexScale for their decimals, and [per Etherscan, trackingIndexScale is 1e15](https://etherscan.io/address/0xc3d688B66703497DAA19211EEdff47f25384cdc3#readProxyContract):
 
-![trackingIndexScale](https://static.wixstatic.com/media/935a00_97f90b95459d4710b35dd8fc9cddc283~mv2.png/v1/fill/w_315,h_194,al_c,lg_1,q_85,enc_auto/935a00_97f90b95459d4710b35dd8fc9cddc283~mv2.png)
+![trackingIndexScale](https://cdn.rareskills.io/github-images/baf7f5e541253c0a-935a00_97f90b95459d4710b35dd8fc9cddc283_mv2.png)
 
 Since they are 15 decimal [fixed point numbers](https://rareskills.io/post/solidity-fixed-point), their values are as follows:
 
@@ -98,7 +98,7 @@ baseTrackingBorrowSpeed = 4.414467592592e-03
 
 The variable definitions (with comments about the scale) from Comet.sol are screenshotted below
 
-![tracking variable definitions](https://static.wixstatic.com/media/935a00_47d0cfc4e2b74c6bbe6481fd4076cb94~mv2.png/v1/fill/w_666,h_215,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_47d0cfc4e2b74c6bbe6481fd4076cb94~mv2.png)
+![tracking variable definitions](https://cdn.rareskills.io/github-images/8637a785a1fcf696-935a00_47d0cfc4e2b74c6bbe6481fd4076cb94_mv2.png)
 
 ## Tracking user-level rewards: baseTrackingAccrued and baseTrackingIndex
 
@@ -106,15 +106,15 @@ Like MasterChef, Compound Rewards accumulates rewards to an account when that ac
 
 Let’s look at the user struct again
 
-![UserBasic struct](https://static.wixstatic.com/media/935a00_86fa5ba62ff749fe8a2332512553f5a2~mv2.png/v1/fill/w_315,h_244,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_86fa5ba62ff749fe8a2332512553f5a2~mv2.png)
+![UserBasic struct](https://cdn.rareskills.io/github-images/53f858521f2e43d4-935a00_86fa5ba62ff749fe8a2332512553f5a2_mv2.png)
 
 `baseTrackingIndex` is the value of `trackingSupplyIndex` or `trackingBorrowIndex` at the time the UserBasic storage struct was last updated, depending on if the account is a lender or borrower respectively. The delta between the current `trackingSupplyIndex` (or `trackingBorrowIndex`) and the user’s stored value of `baseTrackingIndex` determines how many rewards they will accumulate for that transaction. Consider the plot below
 
-![trackingSupplyIndex and baseTrackingIndex for user](https://static.wixstatic.com/media/935a00_50083d76e6614ad3b007123c2d144551~mv2.jpg/v1/fill/w_666,h_499,al_c,q_80,usm_0.66_1.00_0.01,enc_auto/935a00_50083d76e6614ad3b007123c2d144551~mv2.jpg)
+![trackingSupplyIndex and baseTrackingIndex for user](https://cdn.rareskills.io/github-images/445ff88ae1875b5a-935a00_50083d76e6614ad3b007123c2d144551_mv2.jpg)
 
 Whenever a user does something that will change their principal, a call to the internal function `updateBasePrincipal()` is made. The function will determine how much the `trackingSupplyIndex` or `trackingBorrowIndex` has changed since the last update and accumulate rewards to the user’s `baseTrackingAccrued` accordingly. The function is shown below
 
-![updateBasePrincipal() function](https://static.wixstatic.com/media/935a00_72001b68e881448d97c47b5e9dd96dc0~mv2.png/v1/fill/w_666,h_324,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_72001b68e881448d97c47b5e9dd96dc0~mv2.png)
+![updateBasePrincipal() function](https://cdn.rareskills.io/github-images/df895a631b27c8c0-935a00_72001b68e881448d97c47b5e9dd96dc0_mv2.png)
 
 In summary `baseTrackingIndex` is the value of the index when the user last updated. `baseTrackingAccrued` is the total rewards owed to the user since they participated in the protocol regardless of past claims which are negated with reward debt tracked in the reward contract.
 
@@ -128,7 +128,7 @@ This allows both ETH and USDC to be tracked on the same scale. Since ETH has 18 
 
 To claim rewards, a user simply calls the `claim()` function in CometReward.sol. The `rewardsClaimed` mapping (<span style="color:Red">red box</span>) behaves like the rewardDebt from MasterChef.
 
-![claim rewards function](https://static.wixstatic.com/media/935a00_e4cf5e213d7344999fcfdb0e0d167d99~mv2.png/v1/fill/w_666,h_576,al_c,q_90,usm_0.66_1.00_0.01,enc_auto/935a00_e4cf5e213d7344999fcfdb0e0d167d99~mv2.png)
+![claim rewards function](https://cdn.rareskills.io/github-images/975dabec5e5bc408-935a00_e4cf5e213d7344999fcfdb0e0d167d99_mv2.png)
 
 ### What is the shouldAccrue argument for?
 
@@ -138,17 +138,17 @@ If someone is claiming rewards as the only action in a transaction, then `should
 
 In the <span style="color:#008aff">blue box</span> above, `getRewardAccrued` determining how much to pay the user. This simply queries the `baseTrackingAccrued` from the user struct in Comet. CometRewards then subtract it by their reward debt (`rewardsClaimed`) and pay the user the difference.
 
-![getRewardsAccrued function](https://static.wixstatic.com/media/935a00_adebd04e15024b37980b464458fd0daa~mv2.png/v1/fill/w_666,h_183,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_adebd04e15024b37980b464458fd0daa~mv2.png)
+![getRewardsAccrued function](https://cdn.rareskills.io/github-images/763c4857e110e089-935a00_adebd04e15024b37980b464458fd0daa_mv2.png)
 
 ## Quirks in the COMP token itself
 
 The [COMP token](https://etherscan.io/token/0xc00e94Cb662C3520282E6f5717214004A7f26888#code) that the rewards contract distributes does not store balances as a uint256 like most ERC 20 tokens do, but rather as a uint96.
 
-![COMP token balances mapping](https://static.wixstatic.com/media/935a00_a3f280ce42674fb8972c136125f81c03~mv2.png/v1/fill/w_666,h_40,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_a3f280ce42674fb8972c136125f81c03~mv2.png)
+![COMP token balances mapping](https://cdn.rareskills.io/github-images/9e49f77fffbec749-935a00_a3f280ce42674fb8972c136125f81c03_mv2.png)
 
 If you try to `transfer` or `approve` an amount greater than the uint96 maximum value, the transaction will revert.
 
-![COMP transfer function reverts when amount is greater than 96 bits](https://static.wixstatic.com/media/935a00_ea5408c125d84282a803cbe03494f3d5~mv2.png/v1/fill/w_666,h_74,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_ea5408c125d84282a803cbe03494f3d5~mv2.png)
+![COMP transfer function reverts when amount is greater than 96 bits](https://cdn.rareskills.io/github-images/24a2530a2df41952-935a00_ea5408c125d84282a803cbe03494f3d5_mv2.png)
 
 ## Learn More With RareSkills
 

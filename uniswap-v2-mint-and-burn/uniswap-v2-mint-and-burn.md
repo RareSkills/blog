@@ -14,7 +14,7 @@ Before liquidity tokens can be burned, there needs to be liquidity in the pool, 
 
 We've annotated the burn function below, we will explain the parts that aren't totally obvious.
 
-![uniswap v2 burn function](https://static.wixstatic.com/media/935a00_2dd6291bf39345298be8890801358bfb~mv2.png/v1/fill/w_1480,h_730,al_c,q_90,usm_0.66_1.00_0.01,enc_auto/935a00_2dd6291bf39345298be8890801358bfb~mv2.png)
+![uniswap v2 burn function](https://cdn.rareskills.io/github-images/6ee2dd23f4d06845-935a00_2dd6291bf39345298be8890801358bfb_mv2.png)
 
 
 On line 140 (<span style="color: purple">purple box</span>), liquidity is measured by the amount of LP tokens owned by the pool contract. It is assumed that the burner sent in LP tokens before calling burn, but advisably as part of one transaction. (If they are sent as two transactions, someone else can burn your LP tokens and remove your liquidity!) The amount the user sent to the contract will be burned. In general, we can assume that the contract will have a zero balance of LP tokens, because if LP tokens are just sitting in the pair contract, someone will burn them and claim some of the `token0` and `token1` for free. The mechanism of sending tokens as part of the transaction was introduced in the article on [Uniswap V2 Swap](https://rareskills.io/post/uniswap-v2-swap-function).
@@ -27,7 +27,7 @@ The <span style="color: blue">blue box</span> on line 147 to 149 is where the LP
 
 The <span style="color:#CCCC33">yellow box</span> on lines 150-151 updates the balance variables so that the call to `_update` on line 153(green box) can update the `_reserve` variables. Aside from updating the TWAP, the `_update` function simply updates the `_reserve` variables.
 
-![uniswap v2 _update function](https://static.wixstatic.com/media/935a00_7a4116cf8b0d468193d6b29eddba4319~mv2.png/v1/fill/w_1480,h_540,al_c,q_90,usm_0.66_1.00_0.01,enc_auto/935a00_7a4116cf8b0d468193d6b29eddba4319~mv2.png)
+![uniswap v2 _update function](https://cdn.rareskills.io/github-images/e93d92b9ce4f02d9-935a00_7a4116cf8b0d468193d6b29eddba4319_mv2.png)
 
 ### Safety Checks
 
@@ -37,11 +37,11 @@ Suppose the pool has equivalent amounts of `token0` and `token1`. This means the
 
 Here is the mint liquidity function. Much of the functionality is similar to burn, so we will not repeat the parts that should be obvious.
 
-![uniswap v2 mint function](https://static.wixstatic.com/media/935a00_56eab68227d04143a9069541463f42bb~mv2.png/v1/fill/w_1480,h_718,al_c,q_90,usm_0.66_1.00_0.01,enc_auto/935a00_56eab68227d04143a9069541463f42bb~mv2.png)
+![uniswap v2 mint function](https://cdn.rareskills.io/github-images/38fad15341980e7a-935a00_56eab68227d04143a9069541463f42bb_mv2.png)
 
 If the pool is empty, that is, liquidity tokens have a total supply of zero, then no liquidity has been provided yet. This is checked on line 119 (The <span style="color:#CCCC33">yellow box</span>). In this section, we focus on the case where liquidity has already been provided (<span style="color:#CCCC33">yellow box</span> on line 123). The liquidity that is credited to the user, and later minted to them on line 126 (<span style="color: green">green box</span>), is the lesser of two values.
 
-![liquidity calculation](https://static.wixstatic.com/media/935a00_59707ada357d4b1caafae749d59b8cf5~mv2.png/v1/fill/w_1480,h_34,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_59707ada357d4b1caafae749d59b8cf5~mv2.png)
+![liquidity calculation](https://cdn.rareskills.io/github-images/f0624fbac2d668fc-935a00_59707ada357d4b1caafae749d59b8cf5_mv2.png)
 
 The ratio that this line of code is measuring is `amount0 / _reserve0` - scaled by the `totalSupply` of LP tokens.
 
@@ -68,13 +68,13 @@ Just like the burn case, the `totalSupply` of LP tokens could change at the time
 
 Like any LP pool, Uniswap V2 needs defense against the "inflation attack." We've described this problem, and defense against it, in our article on [ERC4626](https://rareskills.io/post/erc4626), so we won't repeat it here. Uniswap V2's defense is to burn first `MINIMUM_LIQUIDITY` tokens to ensure no-one owns the entire supply of LP tokens and can easily manipulate the price. Again, please refer to the other article if you are unfamiliar with this attack vector.
 
-![minimum liquidity](https://static.wixstatic.com/media/935a00_0df0a44406254e09803828cdf9a520b6~mv2.png/v1/fill/w_1424,h_62,al_c,lg_1,q_85,enc_auto/935a00_0df0a44406254e09803828cdf9a520b6~mv2.png)
+![minimum liquidity](https://cdn.rareskills.io/github-images/465779f322b7a5ce-935a00_0df0a44406254e09803828cdf9a520b6_mv2.png)
 
 ## Why Uniswap Calculates Liquidity as Square Root K
 
 The more interesting question is why Uniswap V2 takes the square root of the product of the tokens supplied to calculate the amount of LP shares to mint.
 
-![liquidity as square root k](https://static.wixstatic.com/media/935a00_7b77ed55888b43a6bdb1aae90fb890bd~mv2.png/v1/fill/w_1480,h_108,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_7b77ed55888b43a6bdb1aae90fb890bd~mv2.png)
+![liquidity as square root k](https://cdn.rareskills.io/github-images/529514d7de8e27ea-935a00_7b77ed55888b43a6bdb1aae90fb890bd_mv2.png)
 
 Specifically, `liquidity = sqrt(amount0*amount)` after subtracting the `MINIMUM_LIQUIDITY`.
 

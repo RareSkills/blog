@@ -18,31 +18,31 @@ The reader should already be familiar with how [Compound V3 defines principal an
 
 Let’s revisit the [UserBasic struct in CometStorage.sol](https://github.com/compound-finance/comet/blob/main/contracts/CometStorage.sol#L29-L35).
 
-![UserBasic struct](https://static.wixstatic.com/media/935a00_7c29ee89b4c348dc91cde68a0c6aab32~mv2.png/v1/fill/w_315,h_191,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_7c29ee89b4c348dc91cde68a0c6aab32~mv2.png)
+![UserBasic struct](https://cdn.rareskills.io/github-images/80301ad269cc035a-935a00_7c29ee89b4c348dc91cde68a0c6aab32_mv2.png)
 
 If the `principal` (<span style="color:#008aff">blue box</span>) is negative, it means the user is a borrower, and the negative value will be the **_principal_** value of their debt.
 
 `assetsIn` (<span style="color:Red">red box</span>) is a bitmap to indicate whether they’ve deposited a certain collateral asset or not. At this time of writing, the bitmap is laid out as follows:
 
-![compound collateral asset bitmap](https://static.wixstatic.com/media/935a00_7995fe43f6c0485e9dc5c9d68aad8327~mv2.png/v1/fill/w_315,h_231,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_7995fe43f6c0485e9dc5c9d68aad8327~mv2.png)
+![compound collateral asset bitmap](https://cdn.rareskills.io/github-images/cf481730cbc86011-935a00_7995fe43f6c0485e9dc5c9d68aad8327_mv2.png)
 
 The variables `baseTrackingIndex` and `baseTrackingAccrued` are for bookkeeping the distribution of rewards, and will be discussed in a separate article. The variable `_reserved` is unused.
 
 Note that this struct does not tell us how much collateral the user is holding. That is held in `balance` variable in the [UserCollateral struct](https://github.com/compound-finance/comet/blob/main/contracts/CometStorage.sol#L37-L40) which is stored in the `userCollateral` nested mapping. The `_reserved` variable is unused.
 
-![UserCollateral struct](https://static.wixstatic.com/media/935a00_8d35628663774b9fb71c33534eae994a~mv2.png/v1/fill/w_666,h_220,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_8d35628663774b9fb71c33534eae994a~mv2.png)
+![UserCollateral struct](https://cdn.rareskills.io/github-images/129c0c45178ffedf-935a00_8d35628663774b9fb71c33534eae994a_mv2.png)
 
 To list out the collateral a user has supplied, we loop through `0…numAssets` Compound stores and check if that bit is set to one for that user. If it is, we obtain the token address associated with that bit and check the user balance in `userCollateral[user][collateralAsset]` to see how much of that collateral the user holds.
 
 By multiplying the `balance` with the oracle price, we know the dollar value of the user’s collateral. The following table gives an example of summing up the total value of a user’s collateral.
 
-![example total collateral value](https://static.wixstatic.com/media/935a00_4baade0264c34566aeeeebd619c41392~mv2.png/v1/fill/w_666,h_167,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_4baade0264c34566aeeeebd619c41392~mv2.png)
+![example total collateral value](https://cdn.rareskills.io/github-images/a4bc3ef988c5155f-935a00_4baade0264c34566aeeeebd619c41392_mv2.png)
 
 ## AssetInfo
 
 The address of the oracle where Compound obtains the collateral price from is stored in the AssetInfo struct (<span style="color:#008aff">blue box</span>).
 
-![AssetInfo struct](https://static.wixstatic.com/media/935a00_6d525717eee34f6ea4deaef6078d6719~mv2.png/v1/fill/w_315,h_201,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_6d525717eee34f6ea4deaef6078d6719~mv2.png)
+![AssetInfo struct](https://cdn.rareskills.io/github-images/c6543bb71838d91f-935a00_6d525717eee34f6ea4deaef6078d6719_mv2.png)
 
 Observe the `AssetInfo` struct above is 432 bits large — it takes 2 slots to store it. We will revisit this in a following section.
 
@@ -54,7 +54,7 @@ The documents and code do not tell us what the variable `scale` is used for, bu
 
 The meaning of these variables was explained in the article on [liquidations and collateral](https://rareskills.io/post/defi-liquidations-collateral).
 
-![AssetInfo side by side with the Compound V3 markets UI](https://static.wixstatic.com/media/935a00_8695faaefe664a8387eae61085051a33~mv2.jpg/v1/fill/w_666,h_195,al_c,q_80,usm_0.66_1.00_0.01,enc_auto/935a00_8695faaefe664a8387eae61085051a33~mv2.jpg)
+![AssetInfo side by side with the Compound V3 markets UI](https://cdn.rareskills.io/github-images/0a07317c49d88388-935a00_8695faaefe664a8387eae61085051a33_mv2.jpg)
 
 When we query the current values for the token UNI (assetId 3) ([https://etherscan.io/address/0xc3d688B66703497DAA19211EEdff47f25384cdc3#readProxyContract#F16](https://etherscan.io/address/0xc3d688B66703497DAA19211EEdff47f25384cdc3#readProxyContract)), we can compare the values to the ones displayed on the marketplace. The relationship should be clear. Of note: the liquidation penalty is `1 - liquidation factor`. The `liquidateCollateralFactor` is the LTV at which the loan gets liquidated. The `liquidationFactor` encodes the liquidation penalty. The fact that the `liquidationFactor` in the struct does not mean the same thing as the `liquidationFactor` in the UI is confusing.
 
@@ -62,7 +62,7 @@ The top image is the screenshot, and the values below is a screenshot from Ether
 
 Below we show the relationship between the UNI collateral parameters on the Compound UI and Etherscan querying `getAssetInfo()` for token UNI.
 
-![Compound V3 Market data screenshot on top of the function return from getAssetInfo()](https://static.wixstatic.com/media/935a00_85288f90ec4f436da0ba0280ab52ff21~mv2.jpg/v1/fill/w_666,h_432,al_c,q_80,usm_0.66_1.00_0.01,enc_auto/935a00_85288f90ec4f436da0ba0280ab52ff21~mv2.jpg)
+![Compound V3 Market data screenshot on top of the function return from getAssetInfo()](https://cdn.rareskills.io/github-images/79e74243bb55c92d-935a00_85288f90ec4f436da0ba0280ab52ff21_mv2.jpg)
 
 The obvious next question is, “where does Compound store the `AssetInfo` structs?”
 
@@ -70,11 +70,11 @@ The obvious next question is, “where does Compound store the `AssetInfo` stru
 
 Each asset’s info is packed into immutable variables — it is not kept in storage for gas efficiency purposes. Since it takes two 32 byte words to store the `AssetInfo` struct, Comet numbers off the uint256 words with `assetXX_a, assetXX_b`. The `XX` here indicates the asset index. So `asset00_a` and `asset00_b` collectively hold the `AssetInfo` struct for asset 0. Remember, it takes two 256 bit variables to store AssetInfo, which is 432 bits large.
 
-![AssetInfo immutable variable layout](https://static.wixstatic.com/media/935a00_2c0947b8f34648c988799fa9b01e2b5a~mv2.png/v1/fill/w_666,h_300,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_2c0947b8f34648c988799fa9b01e2b5a~mv2.png)
+![AssetInfo immutable variable layout](https://cdn.rareskills.io/github-images/6ba89608665727a4-935a00_2c0947b8f34648c988799fa9b01e2b5a_mv2.png)
 
 We can now show the implementation of `getAssetInfo()` from [Comet.sol:280-356](https://github.com/compound-finance/comet/blob/main/contracts/Comet.sol#L280-L356). It simply unpacks the immutable variable into the `AccountInfo` struct and returns it. The bitshifting and packing it uses is straightforward, so we will not explain it here.
 
-![getAssetInfo function](https://static.wixstatic.com/media/935a00_12c8bb252ece4700a73e53f189160e76~mv2.png/v1/fill/w_666,h_1406,al_c,q_90,usm_0.66_1.00_0.01,enc_auto/935a00_12c8bb252ece4700a73e53f189160e76~mv2.png)
+![getAssetInfo function](https://cdn.rareskills.io/github-images/3f7359768fbccec7-935a00_12c8bb252ece4700a73e53f189160e76_mv2.png)
 
 Because these variables are immutable, [governance](https://rareskills.io/post/governance-contract-solidity) must deploy a new implementation and update the proxy if it wishes to add another collateral asset or change the parameters of one of the assets. Care must be taken to only append assets and not interfere with previous definitions.
 
@@ -82,7 +82,7 @@ Because these variables are immutable, [governance](https://rareskills.io/post/g
 
 The Comet.sol [isLiquidatable() function](https://github.com/compound-finance/comet/blob/main/contracts/Comet.sol#L541-L581) sums up the collateral assets held by a user multiplied by their liquidationFactor. If this sum is less than the present value of their debt (which is a negative number), then the user is liquidatable.
 
-![isLiquidatable formula](https://static.wixstatic.com/media/935a00_b3a8256e666c453cbb62e180ec8cd0d4~mv2.png/v1/fill/w_666,h_60,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_b3a8256e666c453cbb62e180ec8cd0d4~mv2.png)
+![isLiquidatable formula](https://cdn.rareskills.io/github-images/6c00e69e7623b184-935a00_b3a8256e666c453cbb62e180ec8cd0d4_mv2.png)
 
 This means a borrower might have one asset below the liquidation threshold, but if other collateral assets balance it out the deficit, then the user is not liquidatable.
 
@@ -90,7 +90,7 @@ The full value of the collateral does not “count” towards the user’s colla
 
 Here is the same example from earlier showing the true value of the user’s collateral assets.
 
-![User collateral value scaled by liquidation threshold](https://static.wixstatic.com/media/935a00_279fe8efdaac4c32bafbc96342cd0771~mv2.png/v1/fill/w_666,h_173,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_279fe8efdaac4c32bafbc96342cd0771~mv2.png)
+![User collateral value scaled by liquidation threshold](https://cdn.rareskills.io/github-images/8de9450e640ef574-935a00_279fe8efdaac4c32bafbc96342cd0771_mv2.png)
 
 In the example above, the hypothetical borrower will get liquidated if their loan balance exceeds $8,360.
 
@@ -144,15 +144,15 @@ In other words, it is `usdc_balance + totalBorrow - totalSupply`.
 
 As you can see in the function below, `totalSupply` is assigned a negative sign because that is what Compound owes to the lenders. The positive factors — the amount of held USDC and the net amount of USDC owed to Compound from borrowers — are the amount of USDC “owned” by the Compound.
 
-![getReserves() function](https://static.wixstatic.com/media/935a00_2efd83b300b24ef08b0d5582bad438c1~mv2.png/v1/fill/w_666,h_187,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_2efd83b300b24ef08b0d5582bad438c1~mv2.png)
+![getReserves() function](https://cdn.rareskills.io/github-images/960ff4a9769c5a98-935a00_2efd83b300b24ef08b0d5582bad438c1_mv2.png)
 
 If we look at the [getReserves() function on Etherscan](https://etherscan.io/address/0xc3d688B66703497DAA19211EEdff47f25384cdc3#readProxyContract), we will see the reserves at the time of writing are 3.47 million USD (6 decimals).
 
-![getReserves showing 3.47 million dollars on Etherscan](https://static.wixstatic.com/media/935a00_fc421dd1eb8d40b39be25916093a0b57~mv2.png/v1/fill/w_315,h_108,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_fc421dd1eb8d40b39be25916093a0b57~mv2.png)
+![getReserves showing 3.47 million dollars on Etherscan](https://cdn.rareskills.io/github-images/8d0bf927aa2c0af1-935a00_fc421dd1eb8d40b39be25916093a0b57_mv2.png)
 
 When we look at the [USDC / Mainnet Compound market](https://app.compound.finance/markets/usdc-mainnet), we also see the front-end displaying the current reserves as 3.47 million.
 
-![Compound V3 Markets UI showing 3.47 million dollars in reserve](https://static.wixstatic.com/media/935a00_ae2f77c7ddde4622b2be1129cc43b752~mv2.png/v1/fill/w_666,h_405,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_ae2f77c7ddde4622b2be1129cc43b752~mv2.png)
+![Compound V3 Markets UI showing 3.47 million dollars in reserve](https://cdn.rareskills.io/github-images/6a95a6be3478ffa7-935a00_ae2f77c7ddde4622b2be1129cc43b752_mv2.png)
 
 If we call `getReserves()` before and after an `absorb()` we would notice that the reserves decreased. This happens for two reasons:
 
@@ -164,17 +164,17 @@ If we call `getReserves()` before and after an `absorb()` we would notice that
 
 The excess reserve is for use by governance and can be withdrawn using the function below.
 
-![withdrawReserves() function](https://static.wixstatic.com/media/935a00_0e5d11011eb3446e8650401daf84af81~mv2.png/v1/fill/w_666,h_336,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_0e5d11011eb3446e8650401daf84af81~mv2.png)
+![withdrawReserves() function](https://cdn.rareskills.io/github-images/d4c6a9fc3fcd633b-935a00_0e5d11011eb3446e8650401daf84af81_mv2.png)
 
 ## Target Reserves
 
 Compound has a public immutable variable [targetReserves defined in Comet.sol](https://github.com/compound-finance/comet/blob/22cf923b6263177555272dde8b0791703895517d/contracts/Comet.sol#L91-L92)
 
-![targetReserves immutable variable](https://static.wixstatic.com/media/935a00_4229141b7255415ea0c07b5221f4b617~mv2.png/v1/fill/w_666,h_103,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_4229141b7255415ea0c07b5221f4b617~mv2.png)
+![targetReserves immutable variable](https://cdn.rareskills.io/github-images/b68dea0cb133bd1c-935a00_4229141b7255415ea0c07b5221f4b617_mv2.png)
 
 When we look at the [targetReserves on Etherscan](https://etherscan.io/address/0xc3d688B66703497DAA19211EEdff47f25384cdc3#readProxyContract), we see it is 5 million USDC.
 
-![An image of targetReserves on Etherscan](https://static.wixstatic.com/media/935a00_520ffababb864d359d0ac192a78fd118~mv2.png/v1/fill/w_315,h_80,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_520ffababb864d359d0ac192a78fd118~mv2.png)
+![An image of targetReserves on Etherscan](https://cdn.rareskills.io/github-images/aba72a6efac25b0c-935a00_520ffababb864d359d0ac192a78fd118_mv2.png)
 
 Target reserves has only one use in the protocol: to determine if the protocol has enough “margin of safety” to not sell absorbed collateral. Note that governance could change this value by deploying a new Comet instance.
 
@@ -197,7 +197,7 @@ There are two crucial pieces of business logic in this function:
 
 The rest of the code should be self-explanatory.
 
-![buyCollateral function](https://static.wixstatic.com/media/935a00_d70b9c7935e94bd5830da8f10f687bce~mv2.png/v1/fill/w_666,h_399,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_d70b9c7935e94bd5830da8f10f687bce~mv2.png)
+![buyCollateral function](https://cdn.rareskills.io/github-images/4186cc594c9436c0-935a00_d70b9c7935e94bd5830da8f10f687bce_mv2.png)
 
 ## Liquidation bot
 

@@ -1,6 +1,6 @@
 # Zero knowledge programming languages
 
-![Zero knowledge proof moon math](https://static.wixstatic.com/media/935a00_dca926dacdd24cdea8a84fa35d9740bd~mv2.webp/v1/fill/w_740,h_725,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_dca926dacdd24cdea8a84fa35d9740bd~mv2.webp)   
+![Zero knowledge proof moon math](https://cdn.rareskills.io/github-images/2e2bd54b3ce9f3f4-935a00_dca926dacdd24cdea8a84fa35d9740bd_mv2.webp)   
 Zero knowledge proof moon math
 
 [Zero knowledge proofs](https://rareskills.io/courses/zk-bootcamp) demonstrate you executed a computation correctly without revealing the inputs to the computation. A zero knowledge programming language is a convenient way to represent that computation.
@@ -96,7 +96,7 @@ Obviously, proving you know the sum of two numbers without revealing those numbe
 
 ### Zero knowledge ID card in Zokrates
 
-![zero knowledge proof id card algorithm](https://static.wixstatic.com/media/935a00_3bfce68347c24e8bb6ef7733ef242a81~mv2.webp/v1/fill/w_740,h_740,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_3bfce68347c24e8bb6ef7733ef242a81~mv2.webp)   
+![zero knowledge proof id card algorithm](https://cdn.rareskills.io/github-images/8c1a751f83c9e829-935a00_3bfce68347c24e8bb6ef7733ef242a81_mv2.webp)   
 zero knowledge proof id card algorithm
 
 With some modifications, we can make our zero knowledge ID card work.
